@@ -31,6 +31,7 @@ test("pause, extra time, skip, mute, remove a player and merge a spelling", asyn
   await expect(host.getByText("1 pelaaja", { exact: true })).toBeVisible();
 
   await host.getByRole("button", { name: "5", exact: true }).click();
+  await host.getByRole("button", { name: "Harjoitushyppy" }).click();
   await host.getByRole("button", { name: "Aloita peli" }).click();
   await expect(aino.getByLabel("Vastauksesi")).toBeVisible();
 

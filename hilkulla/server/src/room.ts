@@ -2,10 +2,11 @@
 import { randomBytes, timingSafeEqual } from "node:crypto";
 import type { Socket } from "socket.io";
 import type { Avatar } from "../../shared/avatar.ts";
-import type { HostCommand, SubmitReply } from "../../shared/protocol.ts";
+import type { Claps, HostCommand, SubmitReply } from "../../shared/protocol.ts";
 import type { Content } from "../core/content.ts";
 import * as G from "../core/game.ts";
 import { fold, normalize } from "../core/normalize.ts";
+import { nextResultAt } from "../core/order.ts";
 import { hostView, playerView, type RoomInfo } from "../core/views.ts";
 import type { LanAddress } from "./network.ts";
 import { Bucket } from "./rate-limit.ts";
@@ -19,6 +20,9 @@ export interface RoomDeps {
   joinPort: () => number;
   addresses: () => LanAddress[];
 }
+
+/** Claps are gathered for this long before the host hears of them. */
+const CLAP_BATCH_MS = 150;
 
 export type JoinResult =
   | { ok: true; playerId: string }
@@ -35,7 +39,12 @@ export class Room {
   private readonly tokens = new Map<string, string>();
   private readonly banned = new Set<string>();
   private readonly submitLimits = new Map<string, Bucket>();
+  private readonly clapLimits = new Map<string, Bucket>();
+  private readonly clappers = new Set<string>();
+  private taps = 0;
+  private clapTimer: NodeJS.Timeout | undefined;
   private timer: NodeJS.Timeout | undefined;
+  private resultTimer: NodeJS.Timeout | undefined;
   private flushQueued = false;
   private closed = false;
   /** When the last socket left; null while somebody is there. */
@@ -128,6 +137,23 @@ export class Room {
     return reply;
   }
 
+  /** Claps travel on their own, not with the game state: there can be two hundred a second. */
+  clap(playerId: string, n: number) {
+    if (this.game.phase !== "reveal") return;
+    let bucket = this.clapLimits.get(playerId);
+    if (!bucket) this.clapLimits.set(playerId, (bucket = new Bucket(5, 4)));
+    if (!bucket.take()) return;
+    this.taps += n;
+    this.clappers.add(playerId);
+    this.clapTimer ??= setTimeout(() => {
+      const claps: Claps = { taps: this.taps, players: this.clappers.size };
+      this.taps = 0;
+      this.clappers.clear();
+      this.clapTimer = undefined;
+      for (const socket of this.hosts) socket.emit("host:claps", claps);
+    }, CLAP_BATCH_MS);
+  }
+
   private note(kind: string, text: string) {
     const question = this.game.round?.question;
     if (question) this.deps.log([kind, question.dataset, question.id, text]);
@@ -212,9 +238,21 @@ export class Room {
         this.changed();
       }, Math.max(0, deadline - Date.now()) + 5);
     }
+    this.armResults();
     if (this.flushQueued) return;
     this.flushQueued = true;
     setImmediate(() => this.flush());
+  }
+
+  /** Tells the phones again when the next jumper's own result may be shown to them. */
+  private armResults() {
+    clearTimeout(this.resultTimer);
+    const at = nextResultAt(this.game, this.deps.content, Date.now());
+    if (at === null) return;
+    this.resultTimer = setTimeout(() => {
+      this.flushPlayers(this.info());
+      this.armResults();
+    }, Math.max(0, at - Date.now()) + 5);
   }
 
   private flush() {
@@ -225,6 +263,10 @@ export class Room {
       const view = hostView(this.game, this.deps.content, room);
       for (const socket of this.hosts) socket.emit("host:view", view);
     }
+    this.flushPlayers(room);
+  }
+
+  private flushPlayers(room: RoomInfo) {
     for (const [playerId, socket] of this.sockets) {
       const view = playerView(this.game, this.deps.content, playerId, room);
       if (view) socket.emit("player:view", view);
@@ -234,6 +276,8 @@ export class Room {
   close() {
     this.closed = true;
     clearTimeout(this.timer);
+    clearTimeout(this.resultTimer);
+    clearTimeout(this.clapTimer);
     for (const socket of [...this.hosts, ...this.sockets.values()]) socket.emit("player:gone", { reason: "closed" });
   }
 }

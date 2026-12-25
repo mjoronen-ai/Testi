@@ -1,5 +1,8 @@
+import { useState } from "react";
 import { fi } from "../../../shared/i18n/fi.ts";
 import type { HostCommand, HostView } from "../../../shared/protocol.ts";
+import { musicLevel, setMusicLevel } from "../audio/music.ts";
+import { unlockAudio } from "../audio/sound.ts";
 import { Button } from "../ui/common.tsx";
 
 interface Props {
@@ -15,7 +18,7 @@ interface Props {
 
 export function Controls({ view, send, onPlayers, onQuit, onNewRoom, onFullscreen, muted, onMute }: Props) {
   const { phase, paused } = view;
-  const timed = phase === "question" || phase === "answering" || (phase === "reveal" && !view.reveal?.done);
+  const timed = ["intro", "question", "answering"].includes(phase) || (phase === "reveal" && !view.reveal?.done);
   const asking = phase === "question" || phase === "answering";
   return (
     <nav className="controls">
@@ -30,8 +33,9 @@ export function Controls({ view, send, onPlayers, onQuit, onNewRoom, onFullscree
         </>
       )}
       <span className="controls-gap" />
-      <span className="controls-code">{fi.lobby.code} <strong>{view.code}</strong></span>
+      <span className="controls-code">{fi.lobby.codeShort} <strong>{view.code}</strong></span>
       <Button onClick={onPlayers} disabled={view.players.length === 0}>{fi.host.players} ({view.players.length})</Button>
+      <MusicVolume />
       <Button onClick={onMute} aria-pressed={muted}>{muted ? `🔇 ${fi.host.unmute}` : `🔊 ${fi.host.mute}`}</Button>
       <Button onClick={onFullscreen}>{fi.host.fullscreen}</Button>
       {phase === "lobby" ? (
@@ -40,6 +44,25 @@ export function Controls({ view, send, onPlayers, onQuit, onNewRoom, onFullscree
         <Button onClick={onQuit}>{fi.host.endGame}</Button>
       )}
     </nav>
+  );
+}
+
+function MusicVolume() {
+  const [level, setLevel] = useState(musicLevel);
+  return (
+    <label className="music">
+      <span aria-hidden="true">♫</span>
+      <input
+        type="range" min={0} max={1} step={0.1} value={level} aria-label={fi.host.music} title={fi.host.music}
+        onChange={(e) => {
+          unlockAudio();
+          setMusicLevel(Number(e.target.value));
+          setLevel(Number(e.target.value));
+        }}
+        // Give the keys back, so that space moves the game on again.
+        onPointerUp={(e) => e.currentTarget.blur()}
+      />
+    </label>
   );
 }
 

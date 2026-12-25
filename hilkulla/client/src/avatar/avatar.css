@@ -1,12 +1,14 @@
 .avatar .figure { transform-box: view-box; transform-origin: 50px 122px; }
 .avatar.pose-wait .figure { animation: breathe 2.6s ease-in-out infinite; }
 .avatar.pose-think .figure { animation: ponder 1.8s ease-in-out infinite; }
+.avatar.pose-nervous .figure { animation: jitter 0.22s linear infinite; }
 .avatar.pose-done .figure { animation: hop 0.5s ease-out 1; }
 .avatar.pose-celebrate .figure { animation: cheer 0.8s ease-in-out infinite; }
 .avatar.pose-knock .figure { transform: rotate(14deg); }
 .avatar.pose-limbo .figure { transform: rotate(-24deg); }
 @keyframes breathe { 50% { transform: scale(1.02, 0.98); } }
 @keyframes ponder { 25% { transform: rotate(-3deg); } 75% { transform: rotate(3deg); } }
+@keyframes jitter { 25% { transform: translateX(-1.6px) rotate(-1deg); } 75% { transform: translateX(1.6px) rotate(1deg); } }
 @keyframes hop { 40% { transform: translateY(-12px); } }
 @keyframes cheer { 30% { transform: translateY(-10px) scale(0.98, 1.03); } 60% { transform: scale(1.05, 0.94); } }
 @media (prefers-reduced-motion: reduce) {

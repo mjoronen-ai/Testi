@@ -32,6 +32,16 @@ Tekniset ja suunnittelulliset ratkaisut sekä poikkeamat määrittelystä, lyhyi
 - **Lakanneen kunnan seuraaja nimetään vain**, jos liitos on tehty 1967 jälkeen ja seuraajia on tasan yksi. Vanhempia kuntia on usein jaettu, eikä lähteistä voi päätellä, mihin ne päätyivät.
 - **Kattavuustesti** (`tests/unit/coverage.test.ts`): 30 todennäköistä vastausta jokaiselle aineistolle sekä määrittelyn taulukko. Jokaisen on löydyttävä tai saatava selitys.
 
+## Harjoituskierros, taputus ja lukusuora
+
+- **Harjoitushyppy on oma vaiheensa** (INTRO, 20 s, välilyönti ohittaa), ja sen jälkeen kysytään helpoin mahdollinen ylityskysymys numerolla 0. Siitä ei kerry pisteitä eikä mainintoja. Asetus on päällä uudessa huoneessa ja sammuu, kun peli on pelattu loppuun.
+- **Puhelin kuulee tuloksensa, kun oma hyppy on nähty** päälaitteella (neljännessekunti sen jälkeen). Monta hylkäystä saanut kuulee vasta viimeisen jälkeen, vastaamatta jättänyt vasta lopussa. Sijoitus ja erot muihin näytetään vasta, kun koko esitys on ohi.
+- **Taputukset kulkevat omana viestinään**, enintään neljä nippua sekunnissa puhelinta kohti, eivätkä ne lähetä pelitilaa kenellekään. Palvelin niputtaa ne päälaitteelle 150 ms välein.
+- **Katsomo tehtiin jo nyt** (luku 6), koska taputukset tarvitsivat näkyvän yleisön.
+- **Riman tuntumassa on pystysuora asteikko** eikä vaakasuora: nimet mahtuvat kokonaisina, ja ylitys näkyy riman yläpuolella. Se avautuu 3,5 sekuntia esityksen jälkeen.
+- **Vertaus** ("noin yksi Qatar") haetaan vain suureille, joilla on tuttu vertailukohde samasta suureesta: pinta-ala, väkiluku (myös puhujamäärät), pituus, korkeus ja lipputulot.
+- **Sydänääni korvaa viimeisen viiden sekunnin piippaukset**, ja taustamusiikki vaikenee sen tieltä.
+
 ## Pisteytys (poikkeamat luvun 4 kaavasta)
 
 Satunnaistestit löysivät kaksi kohtaa, joissa kaava rikkoi omat sääntönsä:

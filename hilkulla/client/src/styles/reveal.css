@@ -146,3 +146,69 @@
   .tally-row { animation: none; }
 }
 @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- the stand ---------- */
+.stand {
+  position: absolute; left: 0; right: 0; bottom: 158px; padding: 0 12px; z-index: 0;
+  display: flex; flex-wrap: wrap-reverse; justify-content: center; align-content: flex-start; row-gap: 2px;
+}
+.stand .seat { width: 70px; height: 91px; border-bottom: 8px solid var(--ink); box-sizing: content-box; display: block; }
+.stand.full .seat { width: 49px; height: 64px; }
+.stand .avatar, .stand .seat-empty { width: 100%; height: 100%; }
+/* Fifty breathing characters would cost more than they give. */
+.stand .avatar .figure { animation: none; }
+.seat-empty path { fill: var(--ink); opacity: 0.16; }
+.stand.cheer .seat > * { animation: seat-cheer 0.6s ease-in-out infinite; animation-delay: calc(var(--i) * -0.09s); }
+.stand.wince .seat > * { animation: seat-wince 0.5s ease-out 2; animation-delay: calc(var(--i) * 0.02s); }
+@keyframes seat-cheer { 50% { transform: translateY(-9px); } }
+@keyframes seat-wince { 40% { transform: translateY(7px) rotate(-6deg); } }
+
+.call-compare { font: 700 30px/1.2 var(--body); margin-top: 4px; }
+
+/* ---------- by the bar ---------- */
+.line-panel {
+  position: absolute; inset: 0; z-index: 20; padding: 8px 40px; display: flex; flex-direction: column; justify-content: center;
+  background: var(--chalk); animation: appear 400ms ease-out both;
+}
+.line-panel h2 { font: 900 40px var(--display); text-transform: uppercase; text-align: center; margin: 0; }
+.line-side { display: grid; grid-template-columns: 150px 1fr; align-items: center; }
+.line-label { font: 900 40px var(--display); text-transform: uppercase; }
+.line-side.passes .line-label { color: var(--good); }
+.line-side.fails .line-label { color: var(--bad); }
+.line-side ol { display: flex; flex-direction: column; gap: 4px; }
+.line-item {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto 300px; gap: 18px; align-items: center; height: 48px;
+  padding: 0 18px; border: 3px solid #c9c0a8; border-radius: 10px; background: var(--paper);
+}
+.line-item.chosen { background: var(--sun); border-color: var(--ink); }
+.line-panel.roomy .line-item { height: 66px; }
+.line-panel.roomy .line-name, .line-panel.roomy .line-value { font-size: 44px; }
+.line-panel.roomy .line-player .avatar { width: 42px; height: 55px; }
+.line-panel.roomy .line-who { font-size: 32px; }
+.line-name { font: 800 34px var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.line-who { display: flex; gap: 14px; justify-content: flex-end; white-space: nowrap; overflow: hidden; font: 700 28px var(--body); max-width: 560px; }
+.line-player { display: flex; align-items: center; gap: 4px; }
+.line-player .avatar { width: 32px; height: 42px; }
+.line-player .avatar .figure { animation: none; }
+.line-value { font: 800 34px var(--display); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.line-bar {
+  position: relative; display: flex; justify-content: center; margin: 8px 0 8px 150px; height: 56px; align-items: center;
+}
+.line-bar::before {
+  content: ""; position: absolute; left: 0; right: 0; height: 18px; border: 4px solid var(--ink); border-radius: 10px;
+  background: repeating-linear-gradient(90deg, var(--sun) 0 34px, var(--ink) 34px 68px);
+}
+.line-bar strong { position: relative; font: 900 46px var(--display); background: var(--ink); color: var(--sun); border-radius: 10px; padding: 0 22px; }
+
+/* ---------- the lesson before the first round ---------- */
+.intro .reveal-head { top: 40px; }
+.intro .reveal-bar { font-size: 90px; }
+.intro-rules { position: absolute; left: 1462px; right: 24px; top: 196px; height: 690px; display: flex; flex-direction: column; gap: 10px; justify-content: center; }
+.intro-rules li { background: var(--chalk); border: 4px solid var(--ink); border-radius: 12px; padding: 10px 16px; font: 700 30px/1.2 var(--body); }
+.intro-rules li.now { background: var(--sun); }
+.intro-rules li.ahead { visibility: hidden; }
+.intro-skip { position: absolute; left: 30px; top: 912px; font: 700 28px var(--body); color: var(--chalk); background: var(--ink); border-radius: 10px; padding: 6px 18px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .stand.cheer .seat > *, .stand.wince .seat > *, .line-panel { animation: none; }
+}

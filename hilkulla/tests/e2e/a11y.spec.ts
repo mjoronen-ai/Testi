@@ -57,6 +57,20 @@ test("screens pass WCAG AA checks, also with reduced motion", async ({ browser }
 
   await host.getByRole("button", { name: "5", exact: true }).click();
   await host.getByRole("button", { name: "Aloita peli" }).click();
+  await host.getByRole("heading", { name: "Näin hypätään" }).waitFor();
+  await scan(host, "host intro");
+  await scan(phone, "phone intro");
+  await host.keyboard.press("Space"); // skip the lesson
+  await host.getByText("Harjoituskierros").first().waitFor();
+  await host.keyboard.press("Space"); // open answering
+  await phone.getByLabel("Vastauksesi").waitFor();
+  await host.keyboard.press("Space"); // end answering
+  await phone.getByRole("button", { name: "Taputa!" }).waitFor();
+  await scan(phone, "phone clapping");
+  await host.keyboard.press("Space"); // finish the show
+  await host.getByRole("heading", { name: "Riman tuntumassa" }).waitFor();
+  await scan(host, "host line by the bar");
+  await host.keyboard.press("Space");
   await host.getByText("Kierros 1/5").waitFor();
   await scan(host, "host question");
   await scan(phone, "phone question");

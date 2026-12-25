@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { randomAvatar } from "../../shared/avatar.ts";
 import { awards, deal } from "../../server/core/awards.ts";
-import type { Award, AwardId } from "../../shared/protocol.ts";
+import { DEFAULT_SETTINGS, type Award, type AwardId } from "../../shared/protocol.ts";
 import * as G from "../../server/core/game.ts";
 import { createRng } from "../../server/core/random.ts";
 import { loadContent } from "../../server/src/data-loader.ts";
@@ -10,8 +10,10 @@ const content = loadContent();
 const avatar = randomAvatar(createRng(3));
 
 /** A game in the answering phase of the area question, players a, b, c. */
+const noPractice = { ...DEFAULT_SETTINGS, practice: false };
+
 function setup(players = ["a", "b", "c"]) {
-  const game = G.createGame(42);
+  const game = G.createGame(42, noPractice);
   for (const id of players) G.addPlayer(game, id, id.toUpperCase(), avatar);
   G.start(game, content, 0);
   force(game);
@@ -29,7 +31,7 @@ const say = (game: G.Game, player: string, text: string, now: number) =>
 
 describe("state machine", () => {
   it("walks through a whole game", () => {
-    const game = G.createGame(1, { rounds: 5, answerSeconds: 20, categories: [], difficulty: "mixed", doubleLast: true });
+    const game = G.createGame(1, { ...noPractice, rounds: 5, answerSeconds: 20 });
     G.addPlayer(game, "a", "Aino", avatar);
     let now = 0;
     expect(G.start(game, content, now)).toBe(true);
@@ -56,7 +58,7 @@ describe("state machine", () => {
   });
 
   it("allows only the listed transitions", () => {
-    expect(G.TRANSITIONS.lobby).toEqual(["question"]);
+    expect(G.TRANSITIONS.lobby).toEqual(["intro", "question"]);
     expect(G.TRANSITIONS.answering).not.toContain("scoreboard");
   });
 

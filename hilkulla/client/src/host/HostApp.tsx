@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { fi } from "../../../shared/i18n/fi.ts";
-import type { HostCommand, HostView, Settings } from "../../../shared/protocol.ts";
+import { DEFAULT_SETTINGS, type HostCommand, type HostView, type Settings } from "../../../shared/protocol.ts";
 import { request, storage, useRemaining, useSocket } from "../net.ts";
 import { Controls, PlayersDialog } from "./Controls.tsx";
+import { Intro } from "./Intro.tsx";
 import { Lobby } from "./Lobby.tsx";
 import { Reveal } from "./Reveal.tsx";
 import { AnsweringScreen, PodiumScreen, QuestionScreen, ScoreboardScreen } from "./Screens.tsx";
@@ -10,6 +11,9 @@ import { useStageScale } from "./stage.ts";
 import { useGameSounds } from "./useSounds.ts";
 import { isMuted, setMuted, unlockAudio } from "../audio/sound.ts";
 import "../styles/host.css";
+
+/** Fields that keep their own keys. The volume slider is not one of them. */
+const TYPING = "input:not([type=range]), textarea, select";
 
 interface Session {
   code: string;
@@ -31,8 +35,12 @@ export function HostApp() {
     const ack = await request<Session>(socket, "host:create");
     if (!ack.ok) return;
     storage.set("host", { code: ack.code, hostToken: ack.hostToken });
-    const settings = storage.get<Settings>("settings");
-    if (settings) await request(socket, "host:command", { type: "settings", settings });
+    const saved = storage.get<Partial<Settings>>("settings");
+    // A new room starts with the lesson on, whatever the last one ended with.
+    if (saved) {
+      const settings = { ...DEFAULT_SETTINGS, ...saved, practice: true };
+      await request(socket, "host:command", { type: "settings", settings });
+    }
   }, [socket]);
 
   useEffect(() => {
@@ -78,7 +86,7 @@ export function HostApp() {
   useEffect(() => {
     const down = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement;
-      if (target.closest("input, textarea, select")) return;
+      if (target.closest(TYPING)) return;
       if (event.code === "Space") {
         // Space always means "next", whichever button happens to have focus.
         event.preventDefault();
@@ -89,7 +97,7 @@ export function HostApp() {
       else if (event.key === "Escape") setDialog(null);
     };
     const up = (event: KeyboardEvent) => {
-      if (event.code === "Space" && !(event.target as HTMLElement).closest("input, textarea, select")) event.preventDefault();
+      if (event.code === "Space" && !(event.target as HTMLElement).closest(TYPING)) event.preventDefault();
     };
     window.addEventListener("keydown", down);
     window.addEventListener("keyup", up);
@@ -102,6 +110,7 @@ export function HostApp() {
   function screen(v: HostView) {
     switch (v.phase) {
       case "lobby": return <Lobby view={v} send={send} />;
+      case "intro": return <Intro view={v} />;
       case "question": return <QuestionScreen view={v} remainingMs={remainingMs} />;
       case "answering": return <AnsweringScreen view={v} remainingMs={remainingMs} />;
       case "reveal": return <Reveal key={v.question!.id} view={v} send={send} socket={socket} />;

@@ -1,16 +1,19 @@
-import { useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
 import type { Socket } from "socket.io-client";
 import { formatNumber } from "../../../shared/format.ts";
 import { fi } from "../../../shared/i18n/fi.ts";
-import type { BestAnswer, HostCommand, HostView, RevealJump } from "../../../shared/protocol.ts";
-import { revealTimeline, SUSPENSE_MS } from "../../../shared/reveal.ts";
+import type { BestAnswer, Claps, HostCommand, HostView, RevealJump } from "../../../shared/protocol.ts";
+import { clapBeat, REJECT_MS, revealTimeline, SUSPENSE_MS } from "../../../shared/reveal.ts";
 import { sounds } from "../audio/sound.ts";
-import { Avatar, type Pose } from "../avatar/Avatar.tsx";
+import { Avatar } from "../avatar/Avatar.tsx";
 import { request } from "../net.ts";
 import { Button } from "../ui/common.tsx";
+import { BarLinePanel } from "./BarLine.tsx";
+import { useCue, useShowClock } from "./clock.ts";
+import { Jumper } from "./Jumper.tsx";
+import { Stand, type Mood } from "./Stand.tsx";
 import "../styles/reveal.css";
 
-const REJECT_MS = 900;
 /** Athletes drawn for one group; more than this are only listed by name. */
 const MAX_TOGETHER = 5;
 /** Names longer than this are set smaller, and may wrap, so that they stay whole. */
@@ -19,18 +22,46 @@ const LONG_TALLY_NAME = 17;
 /** How many times the result list can tighten before rows have to be left out. */
 const FIT_LEVELS = 3;
 
-/** Milliseconds into the show: the server's figure, then counted locally. */
-function useShowClock(view: HostView): number {
-  const reveal = view.reveal!;
-  const [, frame] = useReducer((n: number) => n + 1, 0);
-  const anchor = useMemo(() => ({ at: performance.now() }), [reveal]);
+/** How long after the show the line by the bar takes over the arena. */
+const LINE_DELAY_MS = 3500;
+/** Claps older than this no longer keep the crowd going. */
+const CLAP_MEMORY_MS = 800;
+
+/**
+ * The crowd: phones clap, the stand bounces and the host claps along on a beat that speeds
+ * up before the best jump. `untilBest` says how far away that jump is.
+ */
+function useCrowd(socket: Socket, stand: RefObject<HTMLDivElement | null>, untilBest: () => number | null) {
+  const until = useRef(untilBest);
+  until.current = untilBest;
   useEffect(() => {
-    if (reveal.done || view.paused) return;
-    const id = window.setInterval(frame, 40);
-    return () => window.clearInterval(id);
-  }, [reveal.done, view.paused]);
-  if (reveal.done) return Number.POSITIVE_INFINITY;
-  return reveal.elapsedMs + (view.paused ? 0 : performance.now() - anchor.at);
+    const recent: { at: number; players: number }[] = [];
+    const heard = (claps: Claps) => recent.push({ at: performance.now(), players: claps.players });
+    socket.on("host:claps", heard);
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let id = 0;
+    const beat = () => {
+      const since = performance.now() - CLAP_MEMORY_MS;
+      while (recent.length > 0 && recent[0]!.at < since) recent.shift();
+      const people = Math.max(0, ...recent.map((c) => c.players));
+      if (people > 0) {
+        sounds.clap(people);
+        if (!still.matches) {
+          const height = Math.min(16, 4 + people);
+          stand.current?.animate(
+            [{ transform: "translateY(0)" }, { transform: `translateY(-${height}px)` }, { transform: "translateY(0)" }],
+            { duration: 160, easing: "ease-out" },
+          );
+        }
+      }
+      id = window.setTimeout(beat, clapBeat(until.current()));
+    };
+    beat();
+    return () => {
+      window.clearTimeout(id);
+      socket.off("host:claps", heard);
+    };
+  }, [socket]);
 }
 
 /**
@@ -50,17 +81,6 @@ function useFit(layout: string) {
   return [ref, fit] as const;
 }
 
-/** Plays `sound` once when `key` first becomes non-null. */
-function useCue(key: string | null, sound: () => void, delayMs = 0) {
-  const played = useRef(new Set<string>());
-  useEffect(() => {
-    if (key === null || played.current.has(key)) return;
-    played.current.add(key);
-    const id = window.setTimeout(sound, delayMs);
-    return () => window.clearTimeout(id);
-  }, [key]);
-}
-
 const lastStarted = (times: number[], t: number) => times.filter((at) => at <= t).length - 1;
 
 export function Reveal({ view, send, socket }: { view: HostView; send: (c: HostCommand) => void; socket: Socket }) {
@@ -68,7 +88,8 @@ export function Reveal({ view, send, socket }: { view: HostView; send: (c: HostC
   const question = view.question!;
   const limbo = question.direction === "max";
   const timeline = useMemo(() => revealTimeline(reveal.rejected.length, reveal.jumps.length), [reveal.rejected.length, reveal.jumps.length]);
-  const t = useShowClock(view);
+  const clock = useShowClock(reveal.elapsedMs, !reveal.done && !view.paused, reveal);
+  const t = reveal.done ? Number.POSITIVE_INFINITY : clock;
   const outro = reveal.done || t >= timeline.outroAt;
   const players = new Map(view.players.map((p) => [p.id, p]));
 
@@ -93,48 +114,60 @@ export function Reveal({ view, send, socket }: { view: HostView; send: (c: HostC
   const dropped = outro ? reveal.rejected : reveal.rejected.filter((_, i) => t >= timeline.rejectAt[i]! + 400);
 
   /** Everyone of one group who is currently moving. */
-  function athletes(ids: string[], kind: "clear" | "fail", local: number, style: CSSProperties, key: string) {
+  function athletes(ids: string[], kind: "clear" | "fail", local: number, clearance: number, key: string) {
     return ids.slice(0, MAX_TOGETHER).map((id, i) => {
       const player = players.get(id);
-      if (!player) return null;
-      const duration = kind === "clear" ? timeline.jumpMs : REJECT_MS;
-      const p = local / duration;
-      const pose: Pose =
-        kind === "fail" ? (p < 0.45 ? (limbo ? "limbo" : "jump") : "knock")
-        : limbo ? (p < 0.85 ? "limbo" : "celebrate")
-        : p < 0.3 ? "wait" : p < 0.9 ? "jump" : "celebrate";
-      return (
-        <div
-          key={`${key}-${id}`}
-          className={`jumper ${limbo ? "limbo" : "high"} ${kind}`}
-          style={{ ...style, "--lag": i, animationDuration: `${duration}ms` } as CSSProperties}
-        >
-          <div className="jumper-body" style={{ animationDuration: `${duration}ms` }}>
-            <Avatar avatar={player.avatar} pose={pose} />
-          </div>
-        </div>
+      return player && (
+        <Jumper
+          key={`${key}-${id}`} avatar={player.avatar} kind={kind} limbo={limbo} local={local}
+          duration={kind === "clear" ? timeline.jumpMs : REJECT_MS} clearance={clearance} lag={i}
+        />
       );
     });
   }
 
   const moving: React.ReactNode[] = [];
+  /** Who is out on the field, and so not in their seat. */
+  const away: string[] = [];
   if (!outro) {
     if (!jumping) {
       reveal.rejected.forEach((r, i) => {
         const local = t - timeline.rejectAt[i]!;
         if (local >= 0 && (local < REJECT_MS || i === rejectNow)) {
-          moving.push(...athletes(r.playerIds, "fail", local, {}, `r${i}`));
+          moving.push(...athletes(r.playerIds, "fail", local, 0, `r${i}`));
+          away.push(...r.playerIds);
         }
       });
     }
     reveal.jumps.forEach((j, i) => {
       const local = t - timeline.jumpAt[i]!;
       if (local >= 0 && (local < timeline.jumpMs || i === jumpNow)) {
-        const style = { "--clearance": j.clearance } as CSSProperties;
-        moving.push(...athletes(j.players.map((p) => p.id), "clear", local, style, `j${i}`));
+        const ids = j.players.map((p) => p.id);
+        moving.push(...athletes(ids, "clear", local, j.clearance, `j${i}`));
+        away.push(...ids);
       }
     });
-  }
+  } else away.push(...(reveal.jumps.at(-1)?.players.map((p) => p.id) ?? []));
+
+  const knockedFor = !jumping && rejectNow >= 0 ? t - timeline.rejectAt[rejectNow]! : -1;
+  const landedFor = jumping ? t - timeline.jumpAt[jumpNow]! - timeline.jumpMs : -1;
+  const mood: Mood = outro ? (reveal.jumps.length > 0 ? "cheer" : "")
+    : knockedFor > 380 && knockedFor < 1400 ? "wince"
+    : landedFor >= 0 && landedFor < 900 ? "cheer" : "";
+
+  const seats = useMemo(
+    () => view.players.map((p) => ({ id: p.id, avatar: p.avatar })),
+    [view.players.map((p) => `${p.id}${Object.values(p.avatar).join("")}`).join()],
+  );
+  const stand = useRef<HTMLDivElement>(null);
+  useCrowd(socket, stand, () => (outro || bestIndex < 0 ? null : timeline.jumpAt[bestIndex]! - t));
+
+  const [showLine, setShowLine] = useState(false);
+  useEffect(() => {
+    if (!outro) return;
+    const id = window.setTimeout(() => setShowLine(true), LINE_DELAY_MS);
+    return () => window.clearTimeout(id);
+  }, [outro]);
 
   const winners = reveal.jumps.at(-1);
   const names = (ids: string[], max = 4) => {
@@ -154,7 +187,9 @@ export function Reveal({ view, send, socket }: { view: HostView; send: (c: HostC
   return (
     <div className="screen-host reveal">
       <header className="reveal-head">
-        <p className="reveal-question">{question.text}</p>
+        <p className="reveal-question">
+          {question.practice && <span className="badge">{fi.reveal.practice}</span>} {question.text}
+        </p>
         <p className="reveal-bar">
           <span aria-hidden="true">{limbo ? "▼ " : "▲ "}</span>
           {limbo ? fi.reveal.atMost : fi.reveal.atLeast} <strong>{question.bar}</strong>
@@ -162,6 +197,7 @@ export function Reveal({ view, send, socket }: { view: HostView; send: (c: HostC
       </header>
 
       <div className={`arena ${limbo ? "limbo" : "high"}`}>
+        <Stand ref={stand} players={seats} away={away.join(" ")} mood={mood} />
         <div className="upright left" />
         <div className="upright right" />
         <div className="mat" />
@@ -174,6 +210,7 @@ export function Reveal({ view, send, socket }: { view: HostView; send: (c: HostC
             <p className={nameClass("call-name", card.name, LONG_CARD_NAME)}>{card.name}</p>
             <p className="call-value">{card.value}</p>
             <p className="call-diff">{card.difference}</p>
+            {card.compare && <p className="call-compare">{fi.reveal.compare(card.compare)}</p>}
             <p className="call-who">{names(card.playerIds)}</p>
             {current.jump?.perfect && <p className="call-perfect">★ {fi.reveal.exact}</p>}
           </div>
@@ -196,10 +233,12 @@ export function Reveal({ view, send, socket }: { view: HostView; send: (c: HostC
             <p className={nameClass("call-name", winners.name, LONG_CARD_NAME)}>{winners.name}</p>
             <p className="call-value">{winners.value}</p>
             <p className="call-diff">{winners.difference}</p>
+            {winners.compare && <p className="call-compare">{fi.reveal.compare(winners.compare)}</p>}
             <p className="call-who">{names(winners.playerIds)}</p>
           </div>
         )}
         {outro && !winners && <div className="call failed"><p className="call-name">{fi.reveal.noAnswers}</p></div>}
+        {showLine && <BarLinePanel line={reveal.line} bar={question.bar} limbo={limbo} players={view.players} />}
       </div>
 
       <aside className="tally">
@@ -208,7 +247,7 @@ export function Reveal({ view, send, socket }: { view: HostView; send: (c: HostC
             <li key={r.key} className={`tally-row ${r.failed ? "failed" : ""}`}>
               <span className="tally-diff">{r.difference}</span>
               <span className={nameClass("tally-name", r.name, LONG_TALLY_NAME)}>{r.failed && "✕ "}{r.name}</span>
-              <span className="tally-points">{formatNumber(r.points)}</span>
+              <span className="tally-points">{question.practice ? "" : formatNumber(r.points)}</span>
               <span className="tally-who">{names(r.playerIds, 3)}</span>
             </li>
           ))}

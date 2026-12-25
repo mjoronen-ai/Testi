@@ -7,6 +7,7 @@ import { Avatar } from "../avatar/Avatar.tsx";
 import { random, randomToken, request, storage, useRemaining, useSocket } from "../net.ts";
 import { Button } from "../ui/common.tsx";
 import { Answer } from "./Answer.tsx";
+import { Audience } from "./Audience.tsx";
 import { Join, type Profile } from "./Join.tsx";
 import "../styles/player.css";
 
@@ -195,11 +196,20 @@ function Game({ view, remainingMs, socket, onEdit, onLeave }: {
     );
   }
 
+  if (phase === "intro") {
+    return (
+      <div className="screen center">
+        <div className="hero"><Avatar avatar={me.avatar} /></div>
+        <h2>{fi.player.watchIntro}</h2>
+      </div>
+    );
+  }
+
   if (phase === "question") {
     return (
       <div className="screen">
         {header}
-        <p className="round">{fi.common.round(question!.number, question!.total)}</p>
+        <p className="round">{question!.practice ? fi.common.practice : fi.common.round(question!.number, question!.total)}</p>
         {question!.double && <p className="badge">{fi.common.double}</p>}
         <p className="question-text large">{question!.text}</p>
         {question!.definition && <p className="definition">{question!.definition}</p>}
@@ -226,7 +236,7 @@ function Game({ view, remainingMs, socket, onEdit, onLeave }: {
   return (
     <div className="screen">
       {header}
-      {view.result ? <Result view={view} /> : <p className="watch">{fi.player.watchScreen}</p>}
+      <Audience view={view} socket={socket}>{view.result ? <Result view={view} /> : null}</Audience>
     </div>
   );
 }
@@ -238,36 +248,39 @@ const PARTS: (keyof Omit<Breakdown, "total">)[] = [
 function Result({ view }: { view: PlayerView }) {
   const { result, me } = view;
   if (!result) return null;
-  const { breakdown } = result;
+  const { breakdown, cleared, practice, final } = result;
   return (
-    <section className="result">
-      {breakdown ? (
+    <section className="result" aria-live="polite">
+      {result.name ? (
         <>
-          <p className="outcome-line good"><span aria-hidden="true">✓ </span>{result.name}</p>
+          <p className={`outcome-line ${cleared ? "good" : "bad"}`}><span aria-hidden="true">{cleared ? "✓ " : "✕ "}</span>{result.name}</p>
           <p className="result-value">{result.value} <span className="diff">{result.difference}</span></p>
-          <p className="gained">{fi.player.gained(formatNumber(breakdown.total))}</p>
-          <dl className="breakdown">
-            {PARTS.filter((k) => breakdown[k] !== 0).map((k) => (
-              <div key={k}>
-                <dt>{fi.player.breakdown[k]}</dt>
-                <dd>{formatNumber(breakdown[k])}</dd>
-              </div>
-            ))}
-          </dl>
-        </>
-      ) : result.name ? (
-        <>
-          <p className="outcome-line bad"><span aria-hidden="true">✕ </span>{result.name}</p>
-          <p className="result-value">{result.value} <span className="diff">{result.difference}</span></p>
-          <p className="gained">{fi.player.gained("0")}</p>
+          {result.compare && <p className="result-compare">{fi.reveal.compare(result.compare)}</p>}
+          {!practice && <p className="gained">{fi.player.gained(formatNumber(breakdown?.total ?? 0))}</p>}
         </>
       ) : (
         <p className="outcome-line">{fi.player.noAnswer}</p>
       )}
-      <p className="standing">{fi.player.rank(me.rank, me.players)}</p>
-      <p className="standing-gap">
-        {me.ahead ? fi.player.ahead(formatNumber(me.ahead.points), me.ahead.name) : me.rank === 1 && me.score > 0 ? fi.player.leading : ""}
-      </p>
+      {practice && <p className="hint">{fi.player.practiceDone}</p>}
+      {breakdown && (
+        <dl className="breakdown">
+          {PARTS.filter((k) => breakdown[k] !== 0).map((k) => (
+            <div key={k}>
+              <dt>{fi.player.breakdown[k]}</dt>
+              <dd>{formatNumber(breakdown[k])}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      {/* Ranks would give away how the others did, so they wait for the end of the show. */}
+      {final && !practice && (
+        <>
+          <p className="standing">{fi.player.rank(me.rank, me.players)}</p>
+          <p className="standing-gap">
+            {me.ahead ? fi.player.ahead(formatNumber(me.ahead.points), me.ahead.name) : me.rank === 1 && me.score > 0 ? fi.player.leading : ""}
+          </p>
+        </>
+      )}
     </section>
   );
 }

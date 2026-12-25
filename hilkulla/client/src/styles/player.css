@@ -70,6 +70,18 @@ body { background: var(--chalk); }
 .standing { font: 900 38px var(--display); margin-top: 8px; }
 .standing-gap { font-weight: 700; }
 .award { font-size: 20px; }
+.result-compare { font-weight: 700; }
+
+/* The whole lower screen claps: a thumb finds it without looking. */
+.clap {
+  flex: 1; min-height: 240px; width: 100%; margin-top: 4px; cursor: pointer;
+  font: 900 64px var(--display); text-transform: uppercase; color: var(--ink); background: var(--sun);
+  border: 5px solid var(--ink); border-radius: 28px; box-shadow: 0 8px 0 var(--ink);
+  touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.clap:active { translate: 0 6px; box-shadow: 0 2px 0 var(--ink); }
+.clap.small-clap { flex: none; min-height: 110px; font-size: 40px; margin-top: auto; }
+.clap-hint { text-align: center; }
 
 /* Keyboard open: only what is needed to answer. */
 .keyboard .answer { gap: 6px; padding-top: 8px; }

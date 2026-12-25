@@ -3,12 +3,13 @@ import { fi } from "../../../shared/i18n/fi.ts";
 import type { HostCommand, HostView } from "../../../shared/protocol.ts";
 import { Avatar } from "../avatar/Avatar.tsx";
 import { Button, TimeBar } from "../ui/common.tsx";
+import { URGENT_MS } from "./useSounds.ts";
 
 function RoundHeader({ view }: { view: HostView }) {
   const q = view.question!;
   return (
     <header className="round-header">
-      <span className="round">{fi.common.round(q.number, q.total)}</span>
+      <span className="round">{q.practice ? fi.common.practice : fi.common.round(q.number, q.total)}</span>
       <span className="dataset">{q.dataset}</span>
       {q.double && <span className="badge">{fi.common.double}</span>}
     </header>
@@ -38,6 +39,7 @@ export function QuestionScreen({ view, remainingMs }: { view: HostView; remainin
 
 export function AnsweringScreen({ view, remainingMs }: { view: HostView; remainingMs: number | null }) {
   const done = view.players.filter((p) => p.status === "done").length;
+  const urgent = remainingMs !== null && remainingMs <= URGENT_MS;
   return (
     <div className="screen-host answering-screen">
       <RoundHeader view={view} />
@@ -49,7 +51,7 @@ export function AnsweringScreen({ view, remainingMs }: { view: HostView; remaini
       <ul className={`athletes ${view.players.length > 24 ? "crowded" : ""}`}>
         {view.players.map((p) => (
           <li key={p.id} className={`athlete ${p.status ?? ""} ${p.connected ? "" : "away"}`}>
-            <Avatar avatar={p.avatar} pose={p.status === "done" ? "done" : "think"} />
+            <Avatar avatar={p.avatar} pose={p.status === "done" ? "done" : urgent ? "nervous" : "think"} />
             <span className="athlete-name">{p.name}</span>
             <span className="athlete-status">{!p.connected ? "⚠" : p.status === "done" ? "✓" : "…"}</span>
           </li>

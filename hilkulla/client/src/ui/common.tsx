@@ -28,9 +28,10 @@ export function QrCode({ text, label }: { text: string; label: string }) {
 }
 
 export function TimeBar({ remainingMs, totalMs }: { remainingMs: number; totalMs: number }) {
+  const urgent = remainingMs > 0 && remainingMs <= 10_000;
   const share = Math.max(0, Math.min(1, remainingMs / totalMs));
   return (
-    <div className="timebar" role="timer" aria-label={`${Math.ceil(remainingMs / 1000)} s`}>
+    <div className={urgent ? "timebar urgent" : "timebar"} role="timer" aria-label={`${Math.ceil(remainingMs / 1000)} s`}>
       <div className="timebar-fill" style={{ transform: `scaleX(${share})` }} />
       <span className="timebar-number" aria-hidden="true">{Math.ceil(remainingMs / 1000)}</span>
     </div>

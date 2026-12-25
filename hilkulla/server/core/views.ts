@@ -4,13 +4,16 @@
  */
 import { formatDifference, formatThreshold, formatValue } from "../../shared/format.ts";
 import type {
-  BestAnswer, HostView, PlayerView, QuestionView, RevealAttempt, RevealJump, RevealView, Standing,
+  BarLine, BestAnswer, HostView, LineItem, PlayerView, QuestionView, RevealAttempt, RevealJump, RevealView, Standing,
 } from "../../shared/protocol.ts";
+import { CLAP_BUILD_MS, revealTimeline } from "../../shared/reveal.ts";
 import { awards } from "./awards.ts";
+import { comparison } from "./compare.ts";
 import type { Content } from "./content.ts";
 import { categoriesOf, isDone, type Game, type Round } from "./game.ts";
+import { resultMoments, revealOrder, showElapsed, type RevealOrder } from "./order.ts";
 import { MAX_REJECTIONS } from "./scoring.ts";
-import { metricOf, qualifiers } from "./threshold.ts";
+import { metricOf, qualifiers, qualify } from "./threshold.ts";
 
 export interface RoomInfo {
   code: string;
@@ -36,6 +39,7 @@ export function questionView(game: Game, content: Content): QuestionView | null 
   return {
     id: round.id,
     number: round.number,
+    practice: round.practice,
     total: game.settings.rounds,
     double: round.double,
     text: round.question.text.replace("{raja}", bar),
@@ -77,64 +81,77 @@ export function standings(game: Game): Standing[] {
     .sort((a, b) => a.rank - b.rank || a.name.localeCompare(b.name, "fi"));
 }
 
+/** How many familiar things, and how many of the players' own, the line shows per side. */
+const LINE_FAMILIAR = 3;
+const LINE_EXTRA = 2;
+
+function barLine(content: Content, round: Round, order: RevealOrder): BarLine {
+  const dataset = datasetOf(content, round);
+  const metric = metricOf(dataset, round.question.metric);
+  const { direction } = round.question;
+  const answered = new Map<string, string[]>();
+  for (const g of [...order.rejected, ...order.jumps]) {
+    answered.set(g.entityId, [...(answered.get(g.entityId) ?? []), ...g.playerIds]);
+  }
+  const all = dataset.entities.flatMap((entity) => {
+    const q = qualify(entity, metric, direction, round.bar);
+    return q ? [{ entity, actual: q.actual }] : [];
+  });
+  /** A value right on the bar stands on the side that passes. */
+  const isOver = (v: number) => v > round.bar || (v === round.bar && direction === "min");
+  const side = (over: boolean): LineItem[] => {
+    const here = all
+      .filter((x) => isOver(x.actual) === over)
+      .sort((a, b) => Math.abs(a.actual - round.bar) - Math.abs(b.actual - round.bar)
+        || b.entity.familiarity - a.entity.familiarity);
+    const known = here.filter((x) => x.entity.familiarity === 3).slice(0, LINE_FAMILIAR);
+    // The players' own answers are shown when they land among those.
+    const reach = known.length < LINE_FAMILIAR ? Infinity : Math.abs(known.at(-1)!.actual - round.bar);
+    const own = here
+      .filter((x) => !known.includes(x) && answered.has(x.entity.id) && Math.abs(x.actual - round.bar) <= reach)
+      .slice(0, LINE_EXTRA);
+    return [...known, ...own]
+      .sort((a, b) => b.actual - a.actual)
+      .map((x) => ({
+        key: x.entity.id,
+        name: x.entity.name,
+        value: formatValue(x.actual, metric),
+        playerIds: answered.get(x.entity.id) ?? [],
+      }));
+  };
+  return { over: side(true), under: side(false) };
+}
+
 export function revealView(game: Game, content: Content, now: number): RevealView {
   const round = game.round!;
   const dataset = datasetOf(content, round);
   const metric = metricOf(dataset, round.question.metric);
   const { direction } = round.question;
   const bar = round.bar;
-  /** Sorts worse answers first. */
-  const worseFirst = (a: number, b: number) => (direction === "min" ? b - a : a - b);
+  const order = revealOrder(game, content, round);
 
-  const attempt = (entityId: string, actual: number, playerIds: string[]): RevealAttempt => ({
-    key: entityId,
-    name: entityOf(content, round, entityId).name,
-    value: formatValue(actual, metric),
-    difference: formatDifference(actual, bar, metric),
-    playerIds,
+  const attempt = (entityId: string, actual: number, playerIds: string[]): RevealAttempt => {
+    const name = entityOf(content, round, entityId).name;
+    return {
+      key: entityId,
+      name,
+      value: formatValue(actual, metric),
+      difference: formatDifference(actual, bar, metric),
+      compare: comparison(content, metric.id, actual - bar, name),
+      playerIds,
+    };
+  };
+
+  const jumps: RevealJump[] = order.jumps.map((g) => {
+    const players = g.playerIds.map((id) => ({ id, points: round.scores.get(id)?.total ?? 0 }));
+    const score = round.scores.get(players[0]!.id);
+    return {
+      ...attempt(g.entityId, g.actual, g.playerIds),
+      players,
+      clearance: 1 - (score?.closeness ?? 0),
+      perfect: (score?.perfect ?? 0) > 0,
+    };
   });
-
-  const rejected = new Map<string, { actual: number; ids: string[] }>();
-  const accepted = new Map<string, { actual: number; scored: number; ids: string[] }>();
-  const noAnswer: string[] = [];
-  for (const id of game.players.keys()) {
-    const answer = round.answers.get(id);
-    for (const r of answer?.rejected ?? []) {
-      const group = rejected.get(r.entityId) ?? { actual: r.actual, ids: [] };
-      group.ids.push(id);
-      rejected.set(r.entityId, group);
-    }
-    if (answer?.accepted) {
-      const { entityId, actual, value } = answer.accepted;
-      const group = accepted.get(entityId) ?? { actual, scored: value, ids: [] };
-      group.ids.push(id);
-      accepted.set(entityId, group);
-    } else if (!answer?.rejected.length) {
-      noAnswer.push(id);
-    }
-  }
-
-  const nameSort = (a: string, b: string) =>
-    entityOf(content, round, a).name.localeCompare(entityOf(content, round, b).name, "fi");
-
-  const jumps: RevealJump[] = [...accepted]
-    // Worst first. Among equal values the group with fewer points goes first.
-    .sort(([ka, a], [kb, b]) => {
-      const points = (g: { ids: string[] }) => Math.max(...g.ids.map((id) => round.scores.get(id)?.total ?? 0));
-      return worseFirst(a.scored, b.scored) || points(a) - points(b) || nameSort(ka, kb);
-    })
-    .map(([entityId, group]) => {
-      const players = group.ids
-        .map((id) => ({ id, points: round.scores.get(id)?.total ?? 0 }))
-        .sort((a, b) => b.points - a.points);
-      const score = round.scores.get(players[0]!.id);
-      return {
-        ...attempt(entityId, group.actual, players.map((p) => p.id)),
-        players,
-        clearance: 1 - (score?.closeness ?? 0),
-        perfect: (score?.perfect ?? 0) > 0,
-      };
-    });
 
   const truly = qualifiers(dataset, metric, direction, bar).filter((x) => !x.q.benefit);
   const pool = truly.length > 0 ? truly : qualifiers(dataset, metric, direction, bar);
@@ -157,18 +174,56 @@ export function revealView(game: Game, content: Content, now: number): RevealVie
   const familiar = best[0]!.entity.familiarity < 3 && known.length > 0 ? bestOf(known) : null;
 
   return {
-    rejected: [...rejected]
-      .sort(([ka, a], [kb, b]) => worseFirst(a.actual, b.actual) || nameSort(ka, kb))
-      .map(([entityId, g]) => attempt(entityId, g.actual, g.ids)),
+    rejected: order.rejected.map((g) => attempt(g.entityId, g.actual, g.playerIds)),
     jumps,
-    noAnswer,
+    noAnswer: order.noAnswer,
     best: describe(best),
     familiar: familiar ? describe(familiar) : null,
+    line: barLine(content, round, order),
     source: { name: metric.source.name, url: metric.source.url, date: metric.source.date },
     definition: metric.definition,
-    elapsedMs: Math.max(0, (game.pausedMs !== null ? game.pausedAt : now) - round.revealStartedAt),
+    elapsedMs: showElapsed(game, now),
     done: game.revealDone,
   };
+}
+
+/** What a phone may know about its own round so far. */
+function resultOf(game: Game, content: Content, playerId: string, now: number): PlayerView["result"] {
+  const round = game.round;
+  if (!round || (game.phase !== "reveal" && game.phase !== "scoreboard")) return null;
+  const final = game.phase === "scoreboard" || game.revealDone;
+  if (!final && showElapsed(game, now) < resultMoments(game, content).get(playerId)!) return null;
+
+  const a = round.answers.get(playerId);
+  const metric = metricOf(datasetOf(content, round), round.question.metric);
+  const last = a?.accepted ?? a?.rejected.at(-1);
+  const name = last ? entityOf(content, round, last.entityId).name : null;
+  const score = round.practice ? undefined : round.scores.get(playerId);
+  let breakdown: NonNullable<PlayerView["result"]>["breakdown"] = null;
+  if (score) {
+    const { playerId: _id, closeness: _closeness, ...parts } = score;
+    breakdown = parts;
+  }
+  return {
+    name,
+    value: last ? formatValue(last.actual, metric) : null,
+    difference: last ? formatDifference(last.actual, round.bar, metric) : null,
+    compare: last ? comparison(content, metric.id, last.actual - round.bar, name!) : null,
+    cleared: !!a?.accepted,
+    breakdown,
+    practice: round.practice,
+    final,
+  };
+}
+
+/** When the clapping should start to speed up: before the best jump of the round. */
+function crowdOf(game: Game, content: Content, now: number): PlayerView["crowd"] {
+  if (game.phase !== "reveal" || game.revealDone) return null;
+  const { rejected, jumps } = revealOrder(game, content, game.round!);
+  const best = revealTimeline(rejected.length, jumps.length).jumpAt.at(-1);
+  if (best === undefined) return { buildInMs: null };
+  const buildInMs = best - CLAP_BUILD_MS - showElapsed(game, now);
+  return { buildInMs: buildInMs + CLAP_BUILD_MS > 0 ? buildInMs : null };
 }
 
 export function hostView(game: Game, content: Content, room: RoomInfo): HostView {
@@ -191,7 +246,10 @@ export function hostView(game: Game, content: Content, room: RoomInfo): HostView
       connected: p.connected,
       status: answering ? (isDone(round?.answers.get(p.id)) ? "done" : "thinking") : null,
     })),
-    question: game.phase === "lobby" || game.phase === "podium" ? null : questionView(game, content),
+    question: ["lobby", "intro", "podium"].includes(game.phase) ? null : questionView(game, content),
+    intro: game.phase === "intro"
+      ? { elapsedMs: Math.max(0, (game.pausedMs !== null ? game.pausedAt : room.now) - game.introStartedAt) }
+      : null,
     reveal: inReveal ? revealView(game, content, room.now) : null,
     unrecognized:
       inReveal && game.revealDone
@@ -226,21 +284,6 @@ export function playerView(game: Game, content: Content, playerId: string, room:
     };
   }
 
-  let result: PlayerView["result"] = null;
-  if (round && ((game.phase === "reveal" && game.revealDone) || game.phase === "scoreboard")) {
-    const a = round.answers.get(playerId);
-    const metric = metricOf(datasetOf(content, round), round.question.metric);
-    const last = a?.accepted ?? a?.rejected.at(-1);
-    const score = round.scores.get(playerId);
-    const { playerId: _id, closeness: _closeness, ...breakdown } = score ?? { playerId: "", closeness: 0 };
-    result = {
-      name: last ? entityOf(content, round, last.entityId).name : null,
-      value: last ? formatValue(last.actual, metric) : null,
-      difference: last ? formatDifference(last.actual, round.bar, metric) : null,
-      breakdown: score ? (breakdown as NonNullable<PlayerView["result"]>["breakdown"]) : null,
-    };
-  }
-
   return {
     code: room.code,
     phase: game.phase,
@@ -255,9 +298,10 @@ export function playerView(game: Game, content: Content, playerId: string, room:
       players: game.players.size,
       ahead: above ? { name: above.name, points: above.score - player.score } : null,
     },
-    question: game.phase === "lobby" || game.phase === "podium" ? null : questionView(game, content),
+    question: ["lobby", "intro", "podium"].includes(game.phase) ? null : questionView(game, content),
     answer,
-    result,
+    crowd: crowdOf(game, content, room.now),
+    result: resultOf(game, content, playerId, room.now),
     awards: game.phase === "podium" ? awards(game, content).filter((a) => a.playerId === playerId) : [],
   };
 }

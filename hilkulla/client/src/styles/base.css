@@ -64,6 +64,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .timebar { position: relative; height: 1.6em; background: var(--paper); border: 3px solid var(--ink); border-radius: 99px; overflow: hidden; }
 .timebar-fill { position: absolute; inset: 0; background: var(--sun); transform-origin: left; transition: transform 0.1s linear; }
+/* The last seconds throb; the number stays readable on the lighter fill. */
+.timebar.urgent { animation: throb 1s ease-in-out infinite; }
+.timebar.urgent .timebar-fill { background: #ff9d5c; }
+@keyframes throb { 12% { transform: scale(1.035); } 24% { transform: scale(1); } 36% { transform: scale(1.02); } 48% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .timebar.urgent { animation: none; } }
 .timebar-number {
   position: absolute; inset: 0; display: grid; place-items: center;
   font: 900 1.2em/1 var(--display); font-variant-numeric: tabular-nums;

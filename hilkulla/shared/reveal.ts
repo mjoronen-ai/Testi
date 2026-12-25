@@ -18,6 +18,20 @@ const REJECT_BUDGET = 3200;
 const JUMP_BUDGET = 6000;
 /** A held breath before the best one takes off. */
 export const SUSPENSE_MS = 1100;
+/** How long a failing run takes to reach and knock the bar. */
+export const REJECT_MS = 900;
+/** A phone hears of a jump this much after the host screen has finished showing it. */
+export const SEEN_MARGIN_MS = 250;
+/** The clapping beats at this pace, and speeds up towards the best jump of the round. */
+export const CLAP_BEAT_MS = 520;
+export const CLAP_FAST_MS = 180;
+export const CLAP_BUILD_MS = 2400;
+
+/** Time between two claps, when the best jump takes off in `untilBest` ms. */
+export function clapBeat(untilBest: number | null): number {
+  if (untilBest === null || untilBest <= 0 || untilBest >= CLAP_BUILD_MS) return CLAP_BEAT_MS;
+  return Math.round(CLAP_FAST_MS + ((CLAP_BEAT_MS - CLAP_FAST_MS) * untilBest) / CLAP_BUILD_MS);
+}
 const BEST_JUMP_MS = 1600;
 
 export function revealTimeline(rejected: number, groups: number): RevealTimeline {

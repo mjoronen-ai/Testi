@@ -107,7 +107,10 @@ async function loadTest() {
   await until((v) => v.players.length === count, "liittyminen");
   console.log(`${count} bottia liittyi ${ms(performance.now() - joinStart)} aikana.`);
 
-  await command({ type: "settings", settings: { rounds: 5, answerSeconds: 20, difficulty: "mixed", categories: [], doubleLast: true } });
+  await command({
+    type: "settings",
+    settings: { rounds: 5, answerSeconds: 20, difficulty: "mixed", categories: [], doubleLast: true, practice: false },
+  });
   await command({ type: "start" });
   const phaseChange: number[] = [];
   for (let round = 1; round <= 5; round++) {
@@ -121,6 +124,10 @@ async function loadTest() {
     await Promise.race([until((v) => v.phase === "reveal", "paljastus").catch(() => {}), sleep(5000)]);
     if (view!.phase === "answering") await command({ type: "next" });
     await until((v) => v.phase === "reveal", "paljastus");
+    // Everybody claps for a moment: that must not slow anything else down.
+    const stops = bots.map((bot) => bot.clapAlong());
+    await sleep(1000);
+    stops.forEach((stop) => stop());
     await command({ type: "next" }); // to the end of the show
     await command({ type: "next" });
     await until((v) => v.phase === "scoreboard", "tilanne");

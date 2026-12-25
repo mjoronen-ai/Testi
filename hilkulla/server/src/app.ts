@@ -7,7 +7,7 @@ import Fastify from "fastify";
 import { Server, type Socket } from "socket.io";
 import { z } from "zod";
 import {
-  ConfirmSchema, HostCommandSchema, HostResumeSchema, PlayerJoinSchema, PlayerProfileSchema,
+  ClapSchema, ConfirmSchema, HostCommandSchema, HostResumeSchema, PlayerJoinSchema, PlayerProfileSchema,
   ROOM_CODE_LENGTH, ROOM_CODE_LETTERS, SearchSchema, SubmitSchema,
 } from "../../shared/protocol.ts";
 import type { Content } from "../core/content.ts";
@@ -176,6 +176,13 @@ export async function createApp(options: AppOptions) {
       if (!room || !playerId) return { ok: false, error: "forbidden" };
       const reply = room.confirm(playerId, round, entityId);
       return reply === "rate" ? { ok: false, error: "rate" } : { ok: true, reply };
+    });
+
+    // No reply and no share of the other messages' allowance: a clap that is lost is lost.
+    socket.on("player:clap", (payload: unknown) => {
+      if (!room || !playerId) return;
+      const parsed = ClapSchema.safeParse(payload);
+      if (parsed.success) room.clap(playerId, parsed.data.n);
     });
 
     on("player:leave", z.object({}).optional(), () => {

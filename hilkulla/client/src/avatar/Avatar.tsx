@@ -2,7 +2,7 @@ import type { Avatar as AvatarData } from "../../../shared/avatar.ts";
 import { ACCESSORIES, BODIES, COLORS, EYES, HATS, INK, MOUTHS } from "./parts.tsx";
 import "./avatar.css";
 
-export type Pose = "wait" | "think" | "done" | "jump" | "limbo" | "knock" | "celebrate";
+export type Pose = "wait" | "think" | "nervous" | "done" | "jump" | "limbo" | "knock" | "celebrate";
 
 /** Arms as [left, right] paths, relative to the body's edges at shoulder height. */
 function arms(pose: Pose, l: number, r: number): [string, string] {
@@ -16,6 +16,9 @@ function arms(pose: Pose, l: number, r: number): [string, string] {
       return [`M${l + 4} ${y}q-14 -2 -20 6`, `M${r - 4} ${y}q14 -2 20 6`];
     case "knock":
       return [`M${l + 4} ${y}q-18 -18 -6 -30`, `M${r - 4} ${y}q20 2 12 22`];
+    case "nervous":
+      // Hands together, biting nails.
+      return [`M${l + 4} ${y + 4}q6 6 ${44 - l} -8`, `M${r - 4} ${y + 4}q-6 6 ${56 - r} -8`];
     case "think":
       return [`M${l + 3} ${y}q-10 8 -6 22`, `M${r - 4} ${y + 6}q14 14 -16 6`];
     case "done":
@@ -29,6 +32,7 @@ function arms(pose: Pose, l: number, r: number): [string, string] {
 const LEGS: Record<Pose, { d: string; feet: [number, number][] }> = {
   wait: { d: "M40 101v19M60 101v19", feet: [[40, 120], [60, 120]] },
   think: { d: "M40 101v19M60 101v19", feet: [[40, 120], [60, 120]] },
+  nervous: { d: "M40 101q6 10 0 19M60 101q-6 10 0 19", feet: [[40, 120], [60, 120]] },
   done: { d: "M40 101v19M60 101v19", feet: [[40, 120], [60, 120]] },
   celebrate: { d: "M40 101l-7 19M60 101l7 19", feet: [[33, 120], [67, 120]] },
   jump: { d: "M40 100q-4 14 -18 12M60 100q14 6 8 20", feet: [[22, 112], [68, 120]] },
@@ -40,7 +44,7 @@ export function Avatar({ avatar, pose = "wait", title }: { avatar: AvatarData; p
   const body = BODIES[avatar.body]!;
   const color = COLORS[avatar.color]!;
   const [left, right] = arms(pose, body.left, body.right);
-  const look: [number, number] = pose === "think" ? [2.5, -3] : [0, 0];
+  const look: [number, number] = pose === "think" ? [2.5, -3] : pose === "nervous" ? [-3, 0] : [0, 0];
   const mouthY = body.eyes + 15;
   const limb = { fill: "none", strokeLinecap: "round", strokeLinejoin: "round" } as const;
   const legs = LEGS[pose];

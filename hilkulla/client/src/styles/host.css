@@ -20,12 +20,14 @@
 
 .controls {
   position: absolute; left: 0; right: 0; bottom: 0; height: 84px; z-index: 10;
-  display: flex; align-items: center; gap: 10px; padding: 0 16px;
+  display: flex; align-items: center; gap: 8px; padding: 0 12px;
   background: var(--ink); color: var(--chalk); font-size: 28px;
 }
 .controls .button { box-shadow: none; border-color: var(--chalk); background: transparent; color: var(--chalk); padding: 0.35em 0.45em; white-space: nowrap; }
 .controls .button:hover:not(:disabled) { background: rgb(251 246 234 / 0.16); }
 .controls-gap { flex: 1; }
+.music { display: flex; align-items: center; gap: 6px; font-size: 32px; }
+.music input { width: 90px; accent-color: var(--sun); cursor: pointer; }
 .controls-code { white-space: nowrap; margin-right: 4px; }
 .controls-code strong { font: 900 40px var(--display); letter-spacing: 0.1em; color: var(--sun); vertical-align: -4px; margin-left: 6px; }
 

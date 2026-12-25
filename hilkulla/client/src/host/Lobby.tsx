@@ -28,6 +28,14 @@ function Choice<T extends string | number | boolean>({ label, value, options, on
   );
 }
 
+function Toggle({ on, label, onPick }: { on: boolean; label: string; onPick: (on: boolean) => void }) {
+  return (
+    <Button aria-pressed={on} onClick={() => onPick(!on)}>
+      <span aria-hidden="true">{on ? "✓ " : "○ "}</span>{label}
+    </Button>
+  );
+}
+
 export function Lobby({ view, send }: { view: HostView; send: (c: HostCommand) => void }) {
   const { settings, join, players } = view;
   const [lonely, setLonely] = useState(false);
@@ -116,9 +124,13 @@ export function Lobby({ view, send }: { view: HostView; send: (c: HostCommand) =
             ))}
           </div>
         </fieldset>
-        <Choice label={fi.lobby.doubleLast} value={settings.doubleLast}
-          options={[{ value: true, label: fi.lobby.on }, { value: false, label: fi.lobby.off }]}
-          onPick={(doubleLast) => change({ doubleLast })} />
+        <fieldset className="choice">
+          <legend>{fi.lobby.extras}</legend>
+          <div>
+            <Toggle on={settings.practice} label={fi.lobby.practice} onPick={(practice) => change({ practice })} />
+            <Toggle on={settings.doubleLast} label={fi.lobby.doubleLast} onPick={(doubleLast) => change({ doubleLast })} />
+          </div>
+        </fieldset>
         <Button className="primary start" disabled={empty} onClick={() => send({ type: "start" })}>
           {fi.lobby.start}
         </Button>

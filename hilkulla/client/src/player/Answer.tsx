@@ -80,6 +80,7 @@ export function Answer({ view, socket, remainingMs }: { view: PlayerView; socket
       <p className="question-text">{question.text}</p>
       {question.definition && <p className="definition">{question.definition}</p>}
       {question.double && <p className="badge">{fi.common.double}</p>}
+      {question.practice && <p className="badge">{fi.common.practice}</p>}
 
       {answer.lastCall && answer.state === "confirm" && <p className="notice warn" role="alert">{fi.player.lastCall}</p>}
       {answer.lastCall && answer.state === "open" && <p className="notice warn" role="status">{fi.player.timeUp}</p>}

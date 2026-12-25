@@ -2,7 +2,7 @@
 import { io, type Socket } from "socket.io-client";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { randomAvatar } from "../../shared/avatar.ts";
-import type { HostView, PlayerView, SubmitReply } from "../../shared/protocol.ts";
+import { DEFAULT_SETTINGS, type HostView, type PlayerView, type SubmitReply } from "../../shared/protocol.ts";
 import type { Content } from "../../server/core/content.ts";
 import { createApp } from "../../server/src/app.ts";
 import { loadContent } from "../../server/src/data-loader.ts";
@@ -80,6 +80,8 @@ async function room(names: string[]) {
     players.push(p);
   }
   await host.until((v: HostView) => v.players.length === names.length);
+  // These tests start at the first question; the practice round has tests of its own.
+  await command(host, { type: "settings", settings: { ...DEFAULT_SETTINGS, practice: false } });
   return { host, players, code: created.code as string, hostToken: created.hostToken as string };
 }
 
@@ -132,6 +134,54 @@ describe("a game over the network", () => {
     const board = await host.until((v: HostView) => v.phase === "scoreboard");
     expect(board.standings.map((s: any) => s.name)).toEqual(["Aino", "Bertta", "Cecilia"]);
   });
+
+  it("passes the crowd's claps to the host in bundles, and only during the reveal", async () => {
+    const { host, players: [a, b] } = await room(["Aino", "Bertta"]);
+    await command(host, { type: "start" });
+    const heard = () => host.received.filter((m) => m.startsWith('["host:claps"')).map((m) => JSON.parse(m)[1]);
+    a!.socket.emit("player:clap", { n: 3 });
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    expect(heard()).toEqual([]);
+
+    await command(host, { type: "next" });
+    await command(host, { type: "next" });
+    await host.until((v: HostView) => v.phase === "reveal");
+    const views = () => host.received.filter((m) => m.startsWith('["host:view"')).length;
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    const before = views();
+    a!.socket.emit("player:clap", { n: 3 });
+    b!.socket.emit("player:clap", { n: 2 });
+    a!.socket.emit("player:clap", { n: 999 }); // not a believable count
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    expect(heard().reduce((sum, c) => sum + c.taps, 0)).toBe(5);
+    expect(Math.max(...heard().map((c) => c.players))).toBe(2);
+    // Clapping does not send the whole game state around.
+    expect(views()).toBe(before);
+    // A phone that hammers away is cut off.
+    for (let i = 0; i < 100; i++) a!.socket.emit("player:clap", { n: 20 });
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    expect(heard().reduce((sum, c) => sum + c.taps, 0)).toBeLessThanOrEqual(5 + 6 * 20);
+  });
+
+  it("tells a phone its result when its jump has been seen, not before", async () => {
+    const { host, players: [a, b] } = await room(["Aino", "Bertta"]);
+    await command(host, { type: "start" });
+    await command(host, { type: "next" });
+    await a!.until((v: PlayerView) => v.phase === "answering");
+    await b!.until((v: PlayerView) => v.phase === "answering");
+    await a!.submit("Saksa");
+    await b!.submit("Venäjä");
+    await a!.until((v: PlayerView) => v.phase === "reveal");
+    const started = Date.now();
+    expect(a!.view.result).toBeNull();
+    // Two jumps: Russia first, Germany last. Each phone hears on its own, without the host doing anything.
+    await b!.until((v: PlayerView) => v.result !== null);
+    const first = Date.now() - started;
+    expect(a!.view.result).toBeNull();
+    await a!.until((v: PlayerView) => v.result !== null);
+    expect(Date.now() - started).toBeGreaterThan(first + 500);
+    expect(a!.view.result).toMatchObject({ name: "Saksa", final: false });
+  }, 20_000);
 
   it("gives a returning phone its place, points and the running phase", async () => {
     const { host, players: [a, b], code } = await room(["Aino", "Bertta"]);

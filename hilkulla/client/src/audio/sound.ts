@@ -20,6 +20,9 @@ export function unlockAudio() {
   if (context.state === "suspended") void context.resume();
 }
 
+/** For the background music, which schedules its own notes. */
+export const audioGraph = () => (context && master && !muted ? { context, master } : null);
+
 export const isMuted = () => muted;
 export function setMuted(value: boolean) {
   muted = value;
@@ -87,7 +90,6 @@ const note = (from: number, at: number, length = 0.22, volume = 0.22) =>
 export const sounds = {
   join: () => { note(523, 0, 0.1); note(784, 0.09, 0.14); },
   answered: () => tone({ from: 600, to: 1100, length: 0.1, volume: 0.25 }),
-  tick: () => tone({ type: "square", from: 1400, length: 0.05, volume: 0.08 }),
   /** Referee's whistle: answering opens. */
   whistle: () => {
     for (const f of [2350, 2420]) tone({ type: "triangle", from: f, to: f + 60, length: 0.45, volume: 0.12 });
@@ -95,6 +97,18 @@ export const sounds = {
   },
   timeUp: () => { tone({ type: "sawtooth", from: 220, to: 180, length: 0.45, volume: 0.15 }); },
   rise: () => tone({ type: "triangle", from: 180, to: 520, length: 0.9, volume: 0.16 }),
+  /** Loppukiri: two thumps. */
+  heartbeat: () => {
+    tone({ from: 90, to: 45, length: 0.14, volume: 0.5 });
+    tone({ from: 80, to: 40, at: 0.17, length: 0.16, volume: 0.35 });
+  },
+  /** One beat of the crowd; more phones clapping make it fuller. */
+  clap: (people: number) => {
+    const hands = Math.min(9, Math.max(1, people));
+    for (let i = 0; i < hands; i++) {
+      noise({ at: Math.random() * 0.035, length: 0.06, filter: "bandpass", from: 1100 + Math.random() * 900, volume: 0.07 + 0.09 / hands });
+    }
+  },
   jump: () => noise({ length: 0.4, filter: "bandpass", from: 300, to: 2200, volume: 0.22, attack: 0.15 }),
   land: () => { tone({ from: 140, to: 50, length: 0.22, volume: 0.35 }); noise({ length: 0.12, filter: "lowpass", from: 500, volume: 0.15 }); },
   /** The bar rattling down. */

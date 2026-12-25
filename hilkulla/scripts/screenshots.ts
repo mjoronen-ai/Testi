@@ -73,6 +73,43 @@ async function showDone(host: Page) {
   await sleep(700);
 }
 
+/** The tutorial, the practice round and what only a reveal shows. */
+async function lesson(host: Page, phone: Page, bots: Bot[]) {
+  await host.getByRole("heading", { name: "Näin hypätään" }).waitFor();
+  await sleep(6000);
+  await shot(host, "40-host-intro-far");
+  await shot(phone, "41-phone-intro");
+  await sleep(10_000);
+  await shot(host, "42-host-intro-knock");
+  await next(host);
+  await host.getByText("Harjoituskierros").first().waitFor();
+  await sleep(300);
+  await shot(host, "43-host-practice-question");
+  await next(host);
+  await phone.getByLabel("Vastauksesi").waitFor();
+  const answers = ["Saksa", "Japani", "Japani", "Brasilia", "Egypti", "Venäjä", "Norja"];
+  for (const [i, bot] of bots.entries()) await bot.submit(answers[i]!);
+  await answer(phone, "Suomi");
+  await phone.getByRole("alert").waitFor();
+  await next(host);
+  await host.locator(".reveal").waitFor();
+  await sleep(1200);
+  await shot(phone, "44-phone-clap");
+  const stop = bots.map((bot) => bot.clapAlong());
+  await sleep(2600);
+  await shot(host, "45-host-practice-reveal");
+  await shot(phone, "46-phone-practice-result-early");
+  stop.forEach((s) => s());
+  await next(host);
+  await sleep(4600);
+  await shot(host, "47-host-line");
+  await shot(phone, "48-phone-practice-result");
+  await next(host);
+}
+
+/** Turns the lesson off, where a screenshot is of something else. */
+const noLesson = (host: Page) => host.getByRole("button", { name: "Harjoitushyppy" }).click();
+
 async function fullGame(browser: Browser) {
   const { app, url } = await server("area-classic", [350000]);
   const { page: host, code } = await openHost(browser, url);
@@ -94,6 +131,7 @@ async function fullGame(browser: Browser) {
 
   await host.getByRole("button", { name: "5", exact: true }).click();
   await host.getByRole("button", { name: "Aloita peli" }).click();
+  await lesson(host, phone, bots);
   await host.getByText("Kierros 1/5").waitFor();
   await sleep(600);
   await shot(host, "06-host-question");
@@ -174,6 +212,7 @@ async function limbo(browser: Browser) {
   const { app, url } = await server("area-max", [50000]);
   const { page: host, code } = await openHost(browser, url);
   const bots = await joinBots(url, code, 5);
+  await noLesson(host);
   await host.getByRole("button", { name: "Aloita peli" }).click();
   await host.getByText("Kierros 1/10").waitFor();
   await next(host);
@@ -199,6 +238,8 @@ async function crowd(browser: Browser) {
   await host.getByText("50 pelaajaa").waitFor();
   await sleep(500);
   await shot(host, "25-host-lobby-50");
+  await noLesson(host);
+  await host.getByRole("button", { name: "20 s" }).click();
   await host.getByRole("button", { name: "Aloita peli" }).click();
   await host.getByText("Kierros 1/10").waitFor();
   await next(host);
@@ -210,14 +251,20 @@ async function crowd(browser: Browser) {
   for (const [i, bot] of bots.slice(0, 40).entries()) await bot.submit(answers[i % answers.length]!);
   await sleep(600);
   await shot(host, "26-host-answering-50");
+  await sleep(10_000);
+  await shot(host, "49-host-answering-urgent-50");
   for (const [i, bot] of bots.slice(40).entries()) await bot.submit(answers[i]!);
   await next(host); // those rejected could still retry; end the round for them
   await host.locator(".reveal").waitFor();
   const { timeline, at } = revealClock(4, 18);
+  const stop = bots.map((bot) => bot.clapAlong());
   await at(timeline.jumpAt[9]! + 200);
   await shot(host, "27-host-reveal-50");
   await showDone(host);
   await shot(host, "28-host-reveal-50-done");
+  stop.forEach((s) => s());
+  await sleep(3500);
+  await shot(host, "50-host-line-50");
   await next(host);
   await host.getByRole("heading", { name: "Tilanne" }).waitFor();
   await sleep(300);
@@ -254,6 +301,7 @@ async function longNames(browser: Browser) {
     await phone.getByRole("button", { name: "Mukaan", exact: true }).click();
     await phone.getByText("Olet mukana!").waitFor();
     const bots = await joinBots(url, code, 4);
+    await noLesson(host);
     await host.getByRole("button", { name: "Aloita peli" }).click();
     await host.getByText("Kierros 1/10").waitFor();
     await next(host);

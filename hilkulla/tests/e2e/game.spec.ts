@@ -38,6 +38,23 @@ test("a whole game with one host and three phones", async ({ browser }) => {
   await expect(host.getByText("3 pelaajaa")).toBeVisible();
   await host.getByRole("button", { name: "5", exact: true }).click();
   await host.getByRole("button", { name: "Aloita peli" }).click();
+
+  // A new room starts with the lesson and a round without points.
+  await expect(host.getByRole("heading", { name: "Näin hypätään" })).toBeVisible();
+  await expect(aino.getByText("Katso päälaitetta: näin peli toimii.")).toBeVisible();
+  await next(host);
+  await expect(host.getByText("Harjoituskierros").first()).toBeVisible();
+  await expect(aino.getByLabel("Vastauksesi")).toBeVisible();
+  await answer(aino, "Venäjä");
+  await next(host);
+  await expect(host.locator(".reveal")).toBeVisible();
+  // The phone is a seat in the stand while the others jump.
+  await bertta.getByRole("button", { name: "Taputa!" }).click();
+  await next(host);
+  await expect(aino.getByText("Harjoitus – pisteitä ei lasketa.")).toBeVisible();
+  await expect(host.getByRole("heading", { name: "Riman tuntumassa" })).toBeVisible();
+  await next(host);
+
   await expect(host.getByText("Kierros 1/5")).toBeVisible();
   await expect(aino.getByText("Lue kysymys. Kohta saa vastata.")).toBeVisible();
   // Answering opens by itself after four seconds.

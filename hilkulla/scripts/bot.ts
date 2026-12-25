@@ -38,6 +38,12 @@ export class Bot {
     return ack.ok ? (ack.reply as SubmitReply) : null;
   }
 
+  /** Claps a few times a second until told to stop. */
+  clapAlong(): () => void {
+    const id = setInterval(() => this.socket.emit("player:clap", { n: 1 + Math.floor(Math.random() * 3) }), 280);
+    return () => clearInterval(id);
+  }
+
   close() {
     this.socket.disconnect();
   }

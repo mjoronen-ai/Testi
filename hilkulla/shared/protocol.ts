@@ -7,7 +7,7 @@ export const ANSWER_MAX = 60;
 export const ROOM_CODE_LETTERS = "ABCDEFGHJKLMNPRSTUVXYZ";
 export const ROOM_CODE_LENGTH = 4;
 
-export const PHASES = ["lobby", "question", "answering", "reveal", "scoreboard", "podium"] as const;
+export const PHASES = ["lobby", "intro", "question", "answering", "reveal", "scoreboard", "podium"] as const;
 export type Phase = (typeof PHASES)[number];
 
 export const SettingsSchema = z.strictObject({
@@ -17,6 +17,8 @@ export const SettingsSchema = z.strictObject({
   categories: z.array(z.string().max(30)).max(30),
   difficulty: z.enum(["easy", "mixed", "hard"]),
   doubleLast: z.boolean(),
+  /** A tutorial and a round without points before the first real one. */
+  practice: z.boolean(),
 });
 export type Settings = z.infer<typeof SettingsSchema>;
 
@@ -26,6 +28,7 @@ export const DEFAULT_SETTINGS: Settings = {
   categories: [],
   difficulty: "mixed",
   doubleLast: true,
+  practice: true,
 };
 
 const code = z.string().trim().toUpperCase().length(ROOM_CODE_LENGTH);
@@ -45,6 +48,14 @@ export const PlayerJoinSchema = z.strictObject({ code, token, name: playerName, 
 export const PlayerProfileSchema = z.strictObject({ name: playerName, avatar: AvatarSchema });
 export const SubmitSchema = z.strictObject({ round: z.number().int(), text: z.string().trim().min(1).max(ANSWER_MAX) });
 export const ConfirmSchema = z.strictObject({ round: z.number().int(), entityId: z.string().max(80).nullable() });
+/** Taps since the last message; a phone sends at most four of these a second. */
+export const ClapSchema = z.strictObject({ n: z.number().int().min(1).max(20) });
+export const CLAP_SEND_MS = 250;
+/** What the host hears of the crowd: taps and how many phones they came from. */
+export interface Claps {
+  taps: number;
+  players: number;
+}
 export const SearchSchema = z.strictObject({ q: z.string().trim().min(1).max(ANSWER_MAX) });
 export const LookupSchema = z.strictObject({ code });
 
@@ -89,7 +100,9 @@ export type AnswerStatus = "thinking" | "done";
 export interface QuestionView {
   /** Increases with every question, also skipped ones. */
   id: number;
+  /** 0 is the practice round. */
   number: number;
+  practice: boolean;
   total: number;
   double: boolean;
   text: string;
@@ -115,7 +128,23 @@ export interface RevealAttempt {
   name: string;
   value: string;
   difference: string;
+  /** Something familiar about the size of the difference, or null. */
+  compare: string | null;
   playerIds: string[];
+}
+
+export interface LineItem {
+  key: string;
+  name: string;
+  value: string;
+  /** Who answered this, rightly or not. */
+  playerIds: string[];
+}
+
+/** What stands closest to the bar; both sides run from the largest value down. */
+export interface BarLine {
+  over: LineItem[];
+  under: LineItem[];
 }
 
 export interface RevealJump extends RevealAttempt {
@@ -140,6 +169,7 @@ export interface RevealView {
   best: BestAnswer;
   /** The best answer everybody knows, when the best possible one is something rarer. */
   familiar: BestAnswer | null;
+  line: BarLine;
   source: { name: string; url: string; date: string };
   definition: string;
   /** How far into the show we are, when this view was sent. */
@@ -174,6 +204,7 @@ export interface HostView {
   join: { url: string; addresses: { address: string; label: string }[]; address: string | null };
   players: (PublicPlayer & { status: AnswerStatus | null })[];
   question: QuestionView | null;
+  intro: { elapsedMs: number } | null;
   reveal: RevealView | null;
   unrecognized: { id: number; playerId: string; text: string }[];
   standings: Standing[];
@@ -207,12 +238,20 @@ export interface PlayerView {
     /** Only confirming is possible: time is up. */
     lastCall: boolean;
   } | null;
-  /** Only once the reveal is over. */
+  /** During the reveal: when the rhythm of the clapping picks up, counted from now. */
+  crowd: { buildInMs: number | null } | null;
+  /** Only once the player's own jump has been seen on the host screen. */
   result: {
     name: string | null;
     value: string | null;
     difference: string | null;
+    compare: string | null;
+    cleared: boolean;
+    /** Null when nothing was accepted, and always in the practice round. */
     breakdown: Breakdown | null;
+    practice: boolean;
+    /** The show is over: points are on the board and ranks can be told. */
+    final: boolean;
   } | null;
   awards: Award[];
 }

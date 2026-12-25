@@ -2,6 +2,9 @@
  * The game as an explicit state machine:
  * lobby → question → answering → reveal → scoreboard → (next question) → podium.
  *
+ * With practice on, a tutorial (intro) and one round without points come first; its reveal
+ * leads straight to the first real question.
+ *
  * No clock, no network: every function that depends on time takes `now` (ms).
  */
 import type { Avatar } from "../../shared/avatar.ts";
@@ -15,18 +18,21 @@ import { MAX_REJECTIONS, scoreRound, type PlayerScore } from "./scoring.ts";
 import { barKey, drawBar, fairBars, metricOf, qualifiers, qualify } from "./threshold.ts";
 
 export const QUESTION_MS = 4000;
+export const INTRO_MS = 20_000;
 export const EXTEND_MS = 15_000;
 /** Extra time, after the deadline, only for confirming a suggested spelling. */
 export const CONFIRM_GRACE_MS = 6000;
 export const MAX_PLAYERS = 50;
 
 export const TRANSITIONS: Record<Phase, readonly Phase[]> = {
-  lobby: ["question"],
+  lobby: ["intro", "question"],
+  intro: ["question", "lobby"],
   question: ["answering", "question", "lobby"],
   answering: ["reveal", "question", "lobby"],
-  reveal: ["scoreboard", "lobby"],
+  // Straight to a question only after the practice round.
+  reveal: ["scoreboard", "question", "lobby"],
   scoreboard: ["question", "podium", "lobby"],
-  podium: ["question", "lobby"],
+  podium: ["intro", "question", "lobby"],
 };
 
 export interface Player {
@@ -54,7 +60,9 @@ export interface Unrecognized {
 
 export interface Round {
   id: number;
+  /** 0 for the practice round. */
   number: number;
+  practice: boolean;
   question: Question;
   bar: number;
   double: boolean;
@@ -88,6 +96,7 @@ export interface Game {
   usedQuestions: Set<string>;
   usedBars: Set<string>;
   seed: number;
+  introStartedAt: number;
 }
 
 export function createGame(seed: number, settings: Settings = DEFAULT_SETTINGS): Game {
@@ -106,6 +115,7 @@ export function createGame(seed: number, settings: Settings = DEFAULT_SETTINGS):
     usedQuestions: new Set(),
     usedBars: new Set(),
     seed,
+    introStartedAt: 0,
   };
 }
 
@@ -171,8 +181,8 @@ export function categoriesOf(content: Content): { id: string; questions: number 
   return [...counts].map(([id, questions]) => ({ id, questions }));
 }
 
-function questionPool(game: Game, content: Content): Question[] {
-  const { categories, difficulty } = game.settings;
+function questionPool(game: Game, content: Content, difficulty: Settings["difficulty"]): Question[] {
+  const { categories } = game.settings;
   let pool = content.questions.filter(
     (q) => categories.length === 0 || categories.includes(content.datasets.get(q.dataset)!.dataset.category),
   );
@@ -193,9 +203,17 @@ function questionPool(game: Game, content: Content): Question[] {
  * Picks a question that has not been used, preferring another dataset than the last one and
  * the datasets used least, so that one big dataset does not fill the whole game.
  */
-function drawQuestion(game: Game, content: Content): { question: Question; bar: number } {
+function drawQuestion(game: Game, content: Content, practice: boolean): { question: Question; bar: number } {
   const rng = createRng(game.seed);
-  const pool = questionPool(game, content);
+  const difficulty = practice ? "easy" : game.settings.difficulty;
+  let pool = questionPool(game, content, difficulty);
+  if (practice) {
+    // The simplest kind there is: clearing a bar, with the easiest questions.
+    for (const simpler of [(q: Question) => q.difficulty === 1, (q: Question) => q.direction === "min"]) {
+      const narrowed = pool.filter(simpler);
+      if (narrowed.length > 0) pool = narrowed;
+    }
+  }
   let fresh = pool.filter((q) => !game.usedQuestions.has(q.id));
   if (fresh.length === 0) {
     for (const q of pool) game.usedQuestions.delete(q.id);
@@ -213,20 +231,23 @@ function drawQuestion(game: Game, content: Content): { question: Question; bar: 
   const fewest = Math.min(...datasetIds.map((id) => uses.get(id) ?? 0));
   const dataset = pick(datasetIds.filter((id) => (uses.get(id) ?? 0) === fewest), rng);
   const question = pick(candidates.filter((q) => q.dataset === dataset), rng);
-  const bar = drawBar(content.datasets.get(question.dataset)!.dataset, question, rng, game.settings.difficulty, game.usedBars);
+  const bar = drawBar(content.datasets.get(question.dataset)!.dataset, question, rng, difficulty, game.usedBars);
   game.seed = rng.seed();
   if (bar === null) throw new Error(`no bar for question ${question.id}`);
   return { question, bar };
 }
 
+/** Question number 0 is the practice round. */
 function openQuestion(game: Game, content: Content, number: number, now: number) {
-  const { question, bar } = drawQuestion(game, content);
+  const practice = number === 0;
+  const { question, bar } = drawQuestion(game, content, practice);
   game.usedQuestions.add(question.id);
   game.usedBars.add(barKey(question.id, bar));
   goto(game, "question");
   game.round = {
     id: ++game.roundSeq,
     number,
+    practice,
     question,
     bar,
     double: game.settings.doubleLast && number === game.settings.rounds,
@@ -248,7 +269,11 @@ export function start(game: Game, content: Content, now: number): boolean {
   for (const p of game.players.values()) p.score = 0;
   game.history = [];
   game.round = null;
-  openQuestion(game, content, 1, now);
+  if (game.settings.practice) {
+    goto(game, "intro");
+    game.introStartedAt = now;
+    game.deadline = now + INTRO_MS;
+  } else openQuestion(game, content, 1, now);
   return true;
 }
 
@@ -456,16 +481,22 @@ function openReveal(game: Game, content: Content, now: number) {
   game.deadline = now + revealTimeline(rejected, groups).outroAt;
 }
 
+/** Adds a round's points to the totals, or takes them back. Practice never counts. */
+function addScores(game: Game, round: Round, sign: 1 | -1) {
+  if (round.practice) return;
+  for (const [id, score] of round.scores) {
+    const player = game.players.get(id);
+    if (player) player.score += sign * score.total;
+  }
+}
+
 function finishReveal(game: Game) {
   const round = game.round!;
   game.revealDone = true;
   game.deadline = null;
   game.pausedMs = null;
   if (!round.applied) {
-    for (const [id, score] of round.scores) {
-      const player = game.players.get(id);
-      if (player) player.score += score.total;
-    }
+    addScores(game, round, 1);
     round.applied = true;
   }
 }
@@ -486,19 +517,9 @@ export function merge(game: Game, content: Content, unrecognizedId: number, enti
     answer.rejected = answer.rejected.filter((r) => r.elapsedMs < item.elapsedMs);
     answer.out = false;
   }
-  if (round.applied) {
-    for (const [id, score] of round.scores) {
-      const player = game.players.get(id);
-      if (player) player.score -= score.total;
-    }
-  }
+  if (round.applied) addScores(game, round, -1);
   round.scores = computeScores(game, content, round);
-  if (round.applied) {
-    for (const [id, score] of round.scores) {
-      const player = game.players.get(id);
-      if (player) player.score += score.total;
-    }
-  }
+  if (round.applied) addScores(game, round, 1);
   return true;
 }
 
@@ -508,16 +529,24 @@ export function merge(game: Game, content: Content, unrecognizedId: number, enti
 export function next(game: Game, content: Content, now: number) {
   if (game.pausedMs !== null) return resume(game, now);
   switch (game.phase) {
+    case "intro":
+      return openQuestion(game, content, 0, now);
     case "question":
       return openAnswering(game, now);
     case "answering":
       return openReveal(game, content, now);
     case "reveal":
       if (!game.revealDone) return finishReveal(game);
+      if (game.round!.practice) return openQuestion(game, content, 1, now);
       game.history.push(game.round!);
       return goto(game, "scoreboard");
     case "scoreboard":
-      if (game.round!.number >= game.settings.rounds) return goto(game, "podium");
+      if (game.round!.number >= game.settings.rounds) {
+        goto(game, "podium");
+        // A rematch with the same people needs no lesson.
+        game.settings = { ...game.settings, practice: false };
+        return;
+      }
       return openQuestion(game, content, game.round!.number + 1, now);
     case "lobby":
     case "podium":
@@ -538,6 +567,7 @@ export function resume(game: Game, now: number) {
   const paused = now - game.pausedAt;
   game.deadline = now + game.pausedMs;
   game.pausedMs = null;
+  if (game.phase === "intro") game.introStartedAt += paused;
   if (game.round) {
     if (game.phase === "answering") game.round.startedAt += paused;
     if (game.phase === "reveal") game.round.revealStartedAt += paused;
@@ -560,6 +590,8 @@ export function skip(game: Game, content: Content, now: number) {
 export function tick(game: Game, content: Content, now: number) {
   if (game.deadline === null || now < game.deadline) return;
   switch (game.phase) {
+    case "intro":
+      return openQuestion(game, content, 0, now);
     case "question":
       return openAnswering(game, now);
     case "answering": {
