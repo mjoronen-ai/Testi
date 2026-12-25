@@ -4,13 +4,27 @@
 .avatar.pose-nervous .figure { animation: jitter 0.22s linear infinite; }
 .avatar.pose-done .figure { animation: hop 0.5s ease-out 1; }
 .avatar.pose-celebrate .figure { animation: cheer 0.8s ease-in-out infinite; }
+.avatar .arm { transform-box: view-box; }
+.avatar.cheer-1 .figure { transform-origin: 50px 76px; animation: spin 1.4s cubic-bezier(0.5, 0, 0.4, 1) infinite; }
+.avatar.cheer-2 .figure { animation: dab 1.3s ease-in-out infinite; }
+.avatar.cheer-3 .figure { animation: breathe 1.2s ease-in-out infinite; }
+.avatar.cheer-3 .arm-1 { animation: wave 0.55s ease-in-out infinite alternate; }
+.avatar.cheer-4 .figure { animation: flex 0.9s ease-in-out infinite; }
+.avatar.cheer-5 .figure { animation: dance 0.9s ease-in-out infinite; }
+.avatar.pose-rub .arm-1 { animation: rub 0.45s ease-in-out infinite alternate; }
 .avatar.pose-knock .figure { transform: rotate(14deg); }
 .avatar.pose-limbo .figure { transform: rotate(-24deg); }
 @keyframes breathe { 50% { transform: scale(1.02, 0.98); } }
 @keyframes ponder { 25% { transform: rotate(-3deg); } 75% { transform: rotate(3deg); } }
 @keyframes jitter { 25% { transform: translateX(-1.6px) rotate(-1deg); } 75% { transform: translateX(1.6px) rotate(1deg); } }
+@keyframes spin { 0%, 15% { transform: none; } 75%, 100% { transform: rotate(360deg); } }
+@keyframes dab { 0%, 100% { transform: none; } 30%, 70% { transform: rotate(-13deg) translateY(2px); } }
+@keyframes wave { from { transform: rotate(-12deg); } to { transform: rotate(16deg); } }
+@keyframes flex { 50% { transform: scale(1.07, 0.96); } }
+@keyframes dance { 25% { transform: translate(-6px, -5px) rotate(-9deg); } 75% { transform: translate(6px, -5px) rotate(9deg); } }
+@keyframes rub { from { transform: rotate(-5deg); } to { transform: rotate(7deg); } }
 @keyframes hop { 40% { transform: translateY(-12px); } }
 @keyframes cheer { 30% { transform: translateY(-10px) scale(0.98, 1.03); } 60% { transform: scale(1.05, 0.94); } }
 @media (prefers-reduced-motion: reduce) {
-  .avatar .figure { animation: none !important; }
+  .avatar .figure, .avatar .arm { animation: none !important; }
 }

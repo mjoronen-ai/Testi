@@ -42,6 +42,13 @@ Tekniset ja suunnittelulliset ratkaisut sekä poikkeamat määrittelystä, lyhyi
 - **Vertaus** ("noin yksi Qatar") haetaan vain suureille, joilla on tuttu vertailukohde samasta suureesta: pinta-ala, väkiluku (myös puhujamäärät), pituus, korkeus ja lipputulot.
 - **Sydänääni korvaa viimeisen viiden sekunnin piippaukset**, ja taustamusiikki vaikenee sen tieltä.
 
+## Ulkoasu, toinen kierros
+
+- **Valaistus riippuu kierroksesta**: ensimmäinen kolmannes aamussa, seuraava päivässä, sitten ilta, ja viimeinen kierros sekä palkintokoroke aina yössä. Aula, harjoitushyppy ja harjoituskierros ovat aamussa. Radalla ja taivaalla ei ole koskaan tekstiä ilman omaa pohjaa, ja testi tarkistaa sen, joten kontrasti ei riipu valosta.
+- **Kierroksen paras hyppy näytetään hidastettuna** (2 s), ja muita hyppyjä lyhennettiin, jotta paljastus pysyy 15 sekunnissa. Rima tärisee sitä enemmän, mitä niukempi ylitys. Täysosumassa (paras mahdollinen vastaus) musiikki ja taputukset vaikenevat, ruutu hämärtyy, rima jää heilumaan ja juhlaääni tulee vasta sitten.
+- **Tulostaulu** näyttää ensin edellisen järjestyksen, sitten rivit vaihtavat paikkaa ja pisteet juoksevat. Vähennetyllä liikkeellä näytetään suoraan lopputulos.
+- **Tuuletus on seitsemäs hahmovalinta** (hyppy, pyörähdys, dab, vilkutus, hauikset, tanssi). Vanhat tallennetut hahmot hyppäävät kuten ennenkin.
+
 ## Pisteytys (poikkeamat luvun 4 kaavasta)
 
 Satunnaistestit löysivät kaksi kohtaa, joissa kaava rikkoi omat sääntönsä:

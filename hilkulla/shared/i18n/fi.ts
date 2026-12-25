@@ -151,7 +151,8 @@ export const fi = {
     save: "Tallenna",
     editAvatar: "Muokkaa hahmoa",
     reroll: "Arvo uusi",
-    parts: { body: "Vartalo", color: "Väri", eyes: "Silmät", mouth: "Suu", hat: "Päähine", accessory: "Asuste" },
+    parts: { body: "Vartalo", color: "Väri", eyes: "Silmät", mouth: "Suu", hat: "Päähine", accessory: "Asuste", cheer: "Tuuletus" },
+    cheers: ["Hyppy", "Pyörähdys", "Dab", "Vilkutus", "Hauikset", "Tanssi"],
     option: (part: string, n: number) => `${part} ${n}`,
     errors: {
       "not-found": "Huonetta ei löydy. Tarkista koodi.",

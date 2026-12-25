@@ -16,7 +16,7 @@ const LEVELS: Difficulty[] = ["easy", "mixed", "hard"];
 /** Plays a whole game on space bar alone and returns what was asked. */
 function play(seed: number, difficulty: Difficulty, chosen: string[]) {
   const game = G.createGame(seed, { ...DEFAULT_SETTINGS, rounds: 15, difficulty, categories: chosen, practice: false });
-  G.addPlayer(game, "p1", "Aino", { body: 0, color: 0, eyes: 0, mouth: 0, hat: 0, accessory: 0 });
+  G.addPlayer(game, "p1", "Aino", { body: 0, color: 0, eyes: 0, mouth: 0, hat: 0, accessory: 0, cheer: 0 });
   const asked: { question: (typeof content.questions)[number]; bar: number }[] = [];
   let now = 0;
   G.start(game, content, now);
@@ -50,7 +50,7 @@ describe("three thousand simulated games", () => {
   it("still starts when the only question has no fair bar", () => {
     const only = content.questions.find((q) => q.id === "municipality-max")!;
     const game = G.createGame(5, { ...DEFAULT_SETTINGS, practice: false });
-    G.addPlayer(game, "p1", "Aino", { body: 0, color: 0, eyes: 0, mouth: 0, hat: 0, accessory: 0 });
+    G.addPlayer(game, "p1", "Aino", { body: 0, color: 0, eyes: 0, mouth: 0, hat: 0, accessory: 0, cheer: 0 });
     expect(G.start(game, { datasets: content.datasets, questions: [only] }, 0)).toBe(true);
     expect(game.round!.question.id).toBe("municipality-max");
   });

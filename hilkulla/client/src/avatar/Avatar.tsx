@@ -2,14 +2,34 @@ import type { Avatar as AvatarData } from "../../../shared/avatar.ts";
 import { ACCESSORIES, BODIES, COLORS, EYES, HATS, INK, MOUTHS } from "./parts.tsx";
 import "./avatar.css";
 
-export type Pose = "wait" | "think" | "nervous" | "done" | "jump" | "limbo" | "knock" | "celebrate";
+export type Pose = "wait" | "think" | "nervous" | "done" | "jump" | "limbo" | "knock" | "rub" | "celebrate";
+
+const SHOULDER = 72;
+
+/** The six celebrations: hop, spin, dab, wave, flex and dance. */
+function cheerArms(cheer: number, l: number, r: number): [string, string] {
+  const y = SHOULDER;
+  const left = l + 4;
+  const right = r - 4;
+  switch (cheer) {
+    case 1: return [`M${left} ${y - 2}q-12 2 -24 -4`, `M${right} ${y - 2}q12 2 24 -4`];
+    case 2: return [`M${left} ${y - 4}q-14 -10 -22 -30`, `M${right} ${y - 2}q-6 -16 -34 -14`];
+    case 3: return [`M${left - 1} ${y}q-10 8 -6 22`, `M${right} ${y - 4}q18 -6 14 -34`];
+    case 4: return [`M${left} ${y}q-20 6 -16 -20`, `M${right} ${y}q20 6 16 -20`];
+    case 5: return [`M${left} ${y - 4}q-14 -10 -8 -32`, `M${right} ${y}q18 6 14 20`];
+    default: return [`M${left} ${y - 4}q-16 -8 -12 -32`, `M${right} ${y - 4}q16 -8 12 -32`];
+  }
+}
 
 /** Arms as [left, right] paths, relative to the body's edges at shoulder height. */
-function arms(pose: Pose, l: number, r: number): [string, string] {
-  const y = 72;
+function arms(pose: Pose, l: number, r: number, cheer: number, head: number): [string, string] {
+  const y = SHOULDER;
   switch (pose) {
     case "celebrate":
-      return [`M${l + 4} ${y - 4}q-16 -8 -12 -32`, `M${r - 4} ${y - 4}q16 -8 12 -32`];
+      return cheerArms(cheer, l, r);
+    case "rub":
+      // One hand up on the sore spot.
+      return [`M${l + 3} ${y}q-10 8 -6 22`, `M${r - 4} ${y - 6}Q${r + 20} ${head - 4} 58 ${head}`];
     case "jump":
       return [`M${l + 4} ${y - 8}q-10 -16 -4 -34`, `M${r - 4} ${y - 8}q10 -16 4 -34`];
     case "limbo":
@@ -33,6 +53,7 @@ const LEGS: Record<Pose, { d: string; feet: [number, number][] }> = {
   wait: { d: "M40 101v19M60 101v19", feet: [[40, 120], [60, 120]] },
   think: { d: "M40 101v19M60 101v19", feet: [[40, 120], [60, 120]] },
   nervous: { d: "M40 101q6 10 0 19M60 101q-6 10 0 19", feet: [[40, 120], [60, 120]] },
+  rub: { d: "M40 101v19M60 101v19", feet: [[40, 120], [60, 120]] },
   done: { d: "M40 101v19M60 101v19", feet: [[40, 120], [60, 120]] },
   celebrate: { d: "M40 101l-7 19M60 101l7 19", feet: [[33, 120], [67, 120]] },
   jump: { d: "M40 100q-4 14 -18 12M60 100q14 6 8 20", feet: [[22, 112], [68, 120]] },
@@ -43,14 +64,15 @@ const LEGS: Record<Pose, { d: string; feet: [number, number][] }> = {
 export function Avatar({ avatar, pose = "wait", title }: { avatar: AvatarData; pose?: Pose; title?: string }) {
   const body = BODIES[avatar.body]!;
   const color = COLORS[avatar.color]!;
-  const [left, right] = arms(pose, body.left, body.right);
+  const cheer = avatar.cheer ?? 0;
+  const [left, right] = arms(pose, body.left, body.right, cheer, body.eyes - 18);
   const look: [number, number] = pose === "think" ? [2.5, -3] : pose === "nervous" ? [-3, 0] : [0, 0];
   const mouthY = body.eyes + 15;
   const limb = { fill: "none", strokeLinecap: "round", strokeLinejoin: "round" } as const;
   const legs = LEGS[pose];
 
   return (
-    <svg className={`avatar pose-${pose}`} viewBox="0 0 100 130" role={title ? "img" : undefined} aria-hidden={title ? undefined : true} aria-label={title}>
+    <svg className={`avatar pose-${pose}${pose === "celebrate" ? ` cheer-${cheer}` : ""}`} viewBox="0 0 100 130" role={title ? "img" : undefined} aria-hidden={title ? undefined : true} aria-label={title}>
       <g className="figure">
         <path d={legs.d} {...limb} stroke={INK} strokeWidth={9} />
         <path d={legs.d} {...limb} stroke={color} strokeWidth={4} />
@@ -58,7 +80,7 @@ export function Avatar({ avatar, pose = "wait", title }: { avatar: AvatarData; p
           <ellipse key={i} cx={x + (i === 0 ? -3 : 3)} cy={y + 1.5} rx={9} ry={5} fill="#fff" stroke={INK} strokeWidth={3} />
         ))}
         {[left, right].map((d, i) => (
-          <g key={i} className={`arm arm-${i}`}>
+          <g key={i} className={`arm arm-${i}`} style={{ transformOrigin: `${i === 0 ? body.left + 4 : body.right - 4}px ${SHOULDER}px` }}>
             <path d={d} {...limb} stroke={INK} strokeWidth={10} />
             <path d={d} {...limb} stroke={color} strokeWidth={4.5} />
           </g>
@@ -77,7 +99,7 @@ export function Avatar({ avatar, pose = "wait", title }: { avatar: AvatarData; p
         ) : (
           EYES[avatar.eyes]!(body.eyes, look)
         )}
-        {pose === "knock" ? MOUTHS[4]!(mouthY) : pose === "celebrate" ? MOUTHS[1]!(mouthY) : MOUTHS[avatar.mouth]!(mouthY)}
+        {pose === "knock" || pose === "rub" ? MOUTHS[4]!(mouthY) : pose === "celebrate" ? MOUTHS[1]!(mouthY) : MOUTHS[avatar.mouth]!(mouthY)}
         {ACCESSORIES[avatar.accessory]!(body)}
         {HATS[avatar.hat]!(body)}
       </g>

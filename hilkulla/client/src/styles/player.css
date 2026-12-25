@@ -71,6 +71,20 @@ body { background: var(--chalk); }
 .standing-gap { font-weight: 700; }
 .award { font-size: 20px; }
 .result-compare { font-weight: 700; }
+.result .hero { width: 116px; height: 150px; }
+
+/* Waiting on the runway for the others. */
+.runway {
+  position: relative; flex: 1; min-height: 170px; border: 3px solid var(--ink); border-radius: 14px; overflow: hidden;
+  background: linear-gradient(var(--sky) 0 62%, var(--brick) 62%);
+}
+.runway::after { content: ""; position: absolute; left: 0; right: 0; bottom: 16%; height: 4px; background: var(--chalk); }
+.runway .avatar { position: absolute; left: 12%; bottom: 12%; height: 68%; z-index: 1; }
+/* A light jog on the spot, until the others are ready. */
+.runway.ready .avatar { animation: jog 0.7s ease-in-out infinite; }
+@keyframes jog { 50% { translate: 0 -9px; } }
+@media (prefers-reduced-motion: reduce) { .runway.ready .avatar { animation: none; } }
+.keyboard .runway { display: none; }
 
 /* The whole lower screen claps: a thumb finds it without looking. */
 .clap {
@@ -94,10 +108,13 @@ body { background: var(--chalk); }
 .editor { display: flex; flex-direction: column; gap: 12px; }
 .editor-top { display: flex; align-items: center; justify-content: center; gap: 18px; background: var(--sky); border: 3px solid var(--ink); border-radius: 14px; padding: 8px; }
 .editor-top .avatar { width: 120px; height: 156px; }
-.editor-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.editor-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .editor-tabs .button { font-size: 16px; box-shadow: none; padding: 0.55em 0.3em; }
 .editor-options { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .editor-option { aspect-ratio: 1; min-width: 0; padding: 4px; background: var(--paper); border: 3px solid #c9c0a8; border-radius: 12px; cursor: pointer; display: grid; place-items: center; }
 .editor-option[aria-pressed="true"] { border-color: var(--ink); background: var(--sun); box-shadow: 0 0 0 2px var(--ink); }
 .editor-option .avatar { width: 100%; height: 100%; }
+.editor-options.three { grid-template-columns: repeat(3, 1fr); }
+.cheer-option { display: flex; flex-direction: column; align-items: center; width: 100%; height: 100%; min-height: 0; font-weight: 700; font-size: 15px; }
+.cheer-option .avatar { flex: 1; min-height: 0; }
 .swatch { display: block; width: 70%; aspect-ratio: 1; border-radius: 50%; border: 3px solid var(--ink); }

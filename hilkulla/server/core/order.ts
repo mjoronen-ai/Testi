@@ -2,7 +2,7 @@
  * The order of the reveal: who is shown when. The host screen follows it, and each phone is
  * told its own result only after its own jump has been seen.
  */
-import { REJECT_MS, revealTimeline, SEEN_MARGIN_MS } from "../../shared/reveal.ts";
+import { jumpDuration, REJECT_MS, revealTimeline, SEEN_MARGIN_MS } from "../../shared/reveal.ts";
 import type { Content } from "./content.ts";
 import type { Game, Round } from "./game.ts";
 
@@ -74,7 +74,7 @@ export function resultMoments(game: Game, content: Content): Map<string, number>
     }
   });
   jumps.forEach((g, i) => {
-    for (const id of g.playerIds) moments.set(id, timeline.jumpAt[i]! + timeline.jumpMs + SEEN_MARGIN_MS);
+    for (const id of g.playerIds) moments.set(id, timeline.jumpAt[i]! + jumpDuration(timeline, i) + SEEN_MARGIN_MS);
   });
   return moments;
 }

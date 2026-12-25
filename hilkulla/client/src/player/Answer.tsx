@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { Socket } from "socket.io-client";
 import { fi } from "../../../shared/i18n/fi.ts";
 import { ANSWER_MAX, type PlayerView, type SubmitReply } from "../../../shared/protocol.ts";
+import { Avatar } from "../avatar/Avatar.tsx";
 import { request } from "../net.ts";
 import { Button, TimeBar } from "../ui/common.tsx";
 
@@ -137,6 +138,12 @@ export function Answer({ view, socket, remainingMs }: { view: PlayerView; socket
 
       {answer.rejected.length > 0 && answer.state !== "accepted" && (
         <p className="tried">{fi.player.tried} {answer.rejected.join(", ")}</p>
+      )}
+
+      {(answer.state === "accepted" || answer.state === "out") && (
+        <div className={answer.state === "accepted" ? "runway ready" : "runway"}>
+          <Avatar avatar={view.me.avatar} pose={answer.state === "accepted" ? "wait" : "rub"} />
+        </div>
       )}
     </div>
   );

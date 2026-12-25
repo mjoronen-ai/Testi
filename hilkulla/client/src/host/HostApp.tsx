@@ -4,6 +4,7 @@ import { DEFAULT_SETTINGS, type HostCommand, type HostView, type Settings } from
 import { request, storage, useRemaining, useSocket } from "../net.ts";
 import { Controls, PlayersDialog } from "./Controls.tsx";
 import { Intro } from "./Intro.tsx";
+import { lightFor } from "./light.ts";
 import { Lobby } from "./Lobby.tsx";
 import { Reveal } from "./Reveal.tsx";
 import { AnsweringScreen, PodiumScreen, QuestionScreen, ScoreboardScreen } from "./Screens.tsx";
@@ -121,7 +122,7 @@ export function HostApp() {
 
   return (
     <main className="host">
-      <div className="stage" style={{ transform: `translate(-50%, -50%) scale(${scale})` }}>
+      <div className="stage" data-light={view ? lightFor(view) : "morning"} style={{ transform: `translate(-50%, -50%) scale(${scale})` }}>
         {view ? (
           <>
             {screen(view)}

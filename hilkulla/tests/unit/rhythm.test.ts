@@ -109,7 +109,7 @@ describe("what a phone hears during the reveal", () => {
     expect(moments.get("d")!).toBeGreaterThan(timeline.rejectAt.at(-1)!);
     expect(moments.get("b")!).toBeGreaterThan(timeline.jumpAt[0]! + timeline.jumpMs);
     expect(moments.get("c")!).toBeGreaterThan(moments.get("b")!);
-    expect(moments.get("a")!).toBeGreaterThan(timeline.jumpAt.at(-1)! + timeline.jumpMs);
+    expect(moments.get("a")!).toBeGreaterThan(timeline.jumpAt.at(-1)! + timeline.bestMs);
     expect(moments.get("e")!).toBe(timeline.outroAt);
 
     for (const [id, at] of moments) {

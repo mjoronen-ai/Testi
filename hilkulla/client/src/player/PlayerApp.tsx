@@ -251,6 +251,7 @@ function Result({ view }: { view: PlayerView }) {
   const { breakdown, cleared, practice, final } = result;
   return (
     <section className="result" aria-live="polite">
+      <div className="hero"><Avatar avatar={me.avatar} pose={cleared ? "celebrate" : result.name ? "rub" : "wait"} /></div>
       {result.name ? (
         <>
           <p className={`outcome-line ${cleared ? "good" : "bad"}`}><span aria-hidden="true">{cleared ? "✓ " : "✕ "}</span>{result.name}</p>

@@ -10,7 +10,7 @@ describe("reveal timeline", () => {
         expect(t.outroAt).toBeLessThanOrEqual(REVEAL_MAX_MS);
         const starts = [...t.rejectAt, ...t.jumpAt];
         expect(starts).toEqual([...starts].sort((a, b) => a - b));
-        if (groups > 0) expect(t.jumpAt.at(-1)! + t.jumpMs).toBeLessThanOrEqual(t.outroAt);
+        if (groups > 0) expect(t.jumpAt.at(-1)! + t.bestMs).toBeLessThanOrEqual(t.outroAt);
       }),
     );
   });

@@ -331,15 +331,81 @@ async function longNames(browser: Browser) {
   }
 }
 
+/** Two players through a whole evening: the four lightings, the exact hit and the moving board. */
+async function looks(browser: Browser) {
+  const { app, url } = await server("eu-since", [1995]);
+  const { page: host, code } = await openHost(browser, url);
+  const phone = await openPhone(browser, url, code);
+  await phone.getByLabel("Nimesi").fill("Miina");
+  await phone.getByRole("button", { name: "Muokkaa hahmoa" }).click();
+  await phone.getByRole("button", { name: "Tuuletus" }).click();
+  await phone.getByRole("button", { name: "Pyörähdys" }).click();
+  await shot(phone, "60-phone-editor-cheer");
+  await phone.getByRole("button", { name: "Tallenna" }).click();
+  await phone.getByRole("button", { name: "Mukaan", exact: true }).click();
+  await phone.getByText("Olet mukana!").waitFor();
+  const bots = await joinBots(url, code, 1);
+  await noLesson(host);
+  await host.getByRole("button", { name: "Aloita peli" }).click();
+
+  const lit = new Map([[1, "morning"], [4, "day"], [8, "evening"], [10, "night"]]);
+  for (let round = 1; round <= 10; round++) {
+    await host.getByText(`Kierros ${round}/10`).waitFor();
+    const light = lit.get(round);
+    if (light) {
+      await sleep(1400);
+      await shot(host, `61-host-question-${light}`);
+    }
+    await next(host);
+    await phone.getByLabel("Vastauksesi").waitFor();
+    if (round === 1) await shot(host, "62-host-answering-2");
+    // Suomi joined in 1995: exactly at the bar, the best there is.
+    await answer(phone, round % 2 ? "Suomi" : "Puola");
+    if (round === 1) await shot(phone, "63-phone-runway");
+    await bots[0]!.submit(round % 2 ? "Puola" : "Suomi");
+    await host.locator(".reveal").waitFor();
+    const { timeline, at } = revealClock(0, 2);
+    if (light) {
+      await at(timeline.jumpAt[1]! + timeline.bestMs * 0.58);
+      await shot(host, `64-host-best-${light}`);
+      await showDone(host);
+      await shot(host, `65-host-reveal-${light}`);
+      if (round === 1) await shot(phone, "66-phone-result-cleared");
+      if (round === 4) await shot(phone, "67-phone-result-second");
+    } else {
+      await next(host);
+      await host.getByText("Paras mahdollinen").waitFor();
+    }
+    await next(host);
+    await host.getByRole("heading", { name: "Tilanne" }).waitFor();
+    if (round === 2) {
+      await sleep(250);
+      await shot(host, "68-host-scoreboard-before");
+      await sleep(1000);
+      await shot(host, "69-host-scoreboard-moving");
+      await sleep(1500);
+      await shot(host, "70-host-scoreboard-after");
+    }
+    await next(host);
+  }
+  await host.getByRole("heading", { name: "Palkintokoroke" }).waitFor();
+  await sleep(900);
+  await shot(host, "71-host-podium-2");
+  for (const bot of bots) bot.close();
+  await phone.context().close();
+  await host.context().close();
+  await app.close();
+}
+
 execSync("npx vite build --logLevel warn", { cwd: root, stdio: "inherit" });
-rmSync(out, { recursive: true, force: true });
+// Names after the command limit the run to those parts, keeping the other pictures.
+const scenes = { fullGame, limbo, crowd, longNames, looks };
+const wanted = process.argv.slice(2);
+if (wanted.length === 0) rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 const browser = await chromium.launch();
 try {
-  await fullGame(browser);
-  await limbo(browser);
-  await crowd(browser);
-  await longNames(browser);
+  for (const [name, scene] of Object.entries(scenes)) if (wanted.length === 0 || wanted.includes(name)) await scene(browser);
 } finally {
   await browser.close();
 }

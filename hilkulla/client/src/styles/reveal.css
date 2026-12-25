@@ -9,7 +9,11 @@
 .arena {
   position: absolute; left: 30px; top: 196px; width: 1410px; height: 690px; overflow: hidden;
   border: 6px solid var(--ink); border-radius: 18px;
-  background: linear-gradient(var(--sky) 0 82%, var(--brick) 82%);
+  background:
+    radial-gradient(ellipse 620px 420px at 4% -6%, var(--flood), transparent 70%),
+    radial-gradient(ellipse 620px 420px at 96% -6%, var(--flood), transparent 70%),
+    linear-gradient(180deg, transparent 82%, var(--track) 82%),
+    linear-gradient(var(--sky-top), var(--sky-low) 82%);
 }
 .ground { position: absolute; left: 0; right: 0; bottom: 56px; height: 6px; background: var(--chalk); }
 .upright { position: absolute; bottom: 60px; width: 16px; height: 330px; background: var(--chalk); border: 4px solid var(--ink); border-radius: 6px; }
@@ -19,10 +23,27 @@
   position: absolute; left: 540px; width: 344px; height: 20px; bottom: 318px; z-index: 3;
   border: 4px solid var(--ink); border-radius: 10px;
   background: repeating-linear-gradient(90deg, var(--sun) 0 34px, var(--ink) 34px 68px);
+  /* Against an evening or night sky the bar needs a light edge. */
+  box-shadow: 0 0 0 3px var(--bar-rim);
   animation: bar-rise 1.1s cubic-bezier(0.2, 0.8, 0.3, 1.2) both;
 }
 .arena.limbo .crossbar { bottom: 268px; }
 .crossbar.falling { animation: bar-fall 900ms ease-in both; }
+/* It shakes on its pegs and stays up. An exact hit keeps it wobbling longer. */
+.crossbar.trembling { animation: tremble 1100ms linear both; }
+.crossbar.trembling.exact { animation-duration: 1700ms; }
+@keyframes tremble {
+  0% { transform: none; }
+  10% { transform: translateY(calc(var(--tremble) * -1)) rotate(1.2deg); }
+  22% { transform: translateY(var(--tremble)) rotate(-1.2deg); }
+  34% { transform: translateY(calc(var(--tremble) * -0.8)) rotate(1deg); }
+  46% { transform: translateY(calc(var(--tremble) * 0.7)) rotate(-0.8deg); }
+  58% { transform: translateY(calc(var(--tremble) * -0.5)) rotate(0.5deg); }
+  70% { transform: translateY(calc(var(--tremble) * 0.35)) rotate(-0.35deg); }
+  82% { transform: translateY(calc(var(--tremble) * -0.2)); }
+  100% { transform: none; }
+}
+.arena.hushed { box-shadow: inset 0 0 0 2000px rgb(10 16 30 / 0.28); }
 .mat { position: absolute; left: 930px; bottom: 60px; width: 420px; height: 84px; background: #2b59c3; border: 5px solid var(--ink); border-radius: 18px; }
 .arena.limbo .mat { display: none; }
 
@@ -134,7 +155,7 @@
 
 /* Without motion: the athlete simply appears where the jump peaks. */
 @media (prefers-reduced-motion: reduce) {
-  .crossbar { animation: none; }
+  .crossbar, .crossbar.trembling { animation: none; }
   .crossbar.falling { animation: none; transform: translate(60px, 236px) rotate(17deg); }
   .jumper.high.clear, .jumper.high.fail, .jumper.limbo.clear, .jumper.limbo.fail { animation-name: appear; animation-duration: 250ms !important; }
   .jumper.high.clear { translate: 580px calc(var(--apex) * -1); }
@@ -152,12 +173,12 @@
   position: absolute; left: 0; right: 0; bottom: 158px; padding: 0 12px; z-index: 0;
   display: flex; flex-wrap: wrap-reverse; justify-content: center; align-content: flex-start; row-gap: 2px;
 }
-.stand .seat { width: 70px; height: 91px; border-bottom: 8px solid var(--ink); box-sizing: content-box; display: block; }
+.stand .seat { width: 70px; height: 91px; border-bottom: 8px solid var(--bench); box-sizing: content-box; display: block; }
 .stand.full .seat { width: 49px; height: 64px; }
 .stand .avatar, .stand .seat-empty { width: 100%; height: 100%; }
 /* Fifty breathing characters would cost more than they give. */
 .stand .avatar .figure { animation: none; }
-.seat-empty path { fill: var(--ink); opacity: 0.16; }
+.seat-empty path { fill: var(--seat); }
 .stand.cheer .seat > * { animation: seat-cheer 0.6s ease-in-out infinite; animation-delay: calc(var(--i) * -0.09s); }
 .stand.wince .seat > * { animation: seat-wince 0.5s ease-out 2; animation-delay: calc(var(--i) * 0.02s); }
 @keyframes seat-cheer { 50% { transform: translateY(-9px); } }
