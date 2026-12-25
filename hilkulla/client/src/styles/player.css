@@ -74,3 +74,15 @@ body { background: var(--chalk); }
 .keyboard .answer .question-text { font-size: 23px; }
 .keyboard .answer .timebar { font-size: 14px; }
 .keyboard .notice { padding: 4px 10px; font-size: 16px; }
+
+/* ---------- character editor ---------- */
+.editor { display: flex; flex-direction: column; gap: 12px; }
+.editor-top { display: flex; align-items: center; justify-content: center; gap: 18px; background: var(--sky); border: 3px solid var(--ink); border-radius: 14px; padding: 8px; }
+.editor-top .avatar { width: 120px; height: 156px; }
+.editor-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.editor-tabs .button { font-size: 16px; box-shadow: none; padding: 0.55em 0.3em; }
+.editor-options { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.editor-option { aspect-ratio: 1; min-width: 0; padding: 4px; background: var(--paper); border: 3px solid #c9c0a8; border-radius: 12px; cursor: pointer; display: grid; place-items: center; }
+.editor-option[aria-pressed="true"] { border-color: var(--ink); background: var(--sun); box-shadow: 0 0 0 2px var(--ink); }
+.editor-option .avatar { width: 100%; height: 100%; }
+.swatch { display: block; width: 70%; aspect-ratio: 1; border-radius: 50%; border: 3px solid var(--ink); }

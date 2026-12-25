@@ -3,6 +3,7 @@ import { randomAvatar, type Avatar as AvatarData } from "../../../shared/avatar.
 import { fi } from "../../../shared/i18n/fi.ts";
 import { NAME_MAX, ROOM_CODE_LENGTH } from "../../../shared/protocol.ts";
 import { Avatar } from "../avatar/Avatar.tsx";
+import { Editor } from "../avatar/Editor.tsx";
 import { random } from "../net.ts";
 import { Button } from "../ui/common.tsx";
 
@@ -25,6 +26,7 @@ export function Join({ initial, code, onSubmit, onCancel }: Props) {
   const [room, setRoom] = useState(code ?? "");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [drawing, setDrawing] = useState(false);
   const editing = code === null;
 
   async function submit(event: FormEvent) {
@@ -34,6 +36,15 @@ export function Join({ initial, code, onSubmit, onCancel }: Props) {
     const problem = await onSubmit({ name: name.trim(), avatar }, room);
     setBusy(false);
     setError(problem);
+  }
+
+  if (drawing) {
+    return (
+      <div className="screen">
+        <Editor value={avatar} onChange={setAvatar} />
+        <Button className="primary big" onClick={() => setDrawing(false)}>{fi.join.save}</Button>
+      </div>
+    );
   }
 
   return (
@@ -55,7 +66,8 @@ export function Join({ initial, code, onSubmit, onCancel }: Props) {
       <div className="join-avatar">
         <Avatar avatar={avatar} />
         <div className="join-avatar-buttons">
-          <Button className="quiet" onClick={() => setAvatar(randomAvatar(random))}>{fi.join.reroll}</Button>
+          <Button onClick={() => setAvatar(randomAvatar(random))}>🎲 {fi.join.reroll}</Button>
+          <Button onClick={() => setDrawing(true)}>{fi.join.editAvatar}</Button>
         </div>
       </div>
 
