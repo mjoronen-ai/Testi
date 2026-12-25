@@ -1,0 +1,125 @@
+import { useCallback, useEffect, useRef, useState } from "react";
+import { fi } from "../../../shared/i18n/fi.ts";
+import type { HostCommand, HostView, Settings } from "../../../shared/protocol.ts";
+import { request, storage, useRemaining, useSocket } from "../net.ts";
+import { Controls, PlayersDialog } from "./Controls.tsx";
+import { Lobby } from "./Lobby.tsx";
+import { Reveal } from "./Reveal.tsx";
+import { AnsweringScreen, PodiumScreen, QuestionScreen, ScoreboardScreen } from "./Screens.tsx";
+import { useStageScale } from "./stage.ts";
+import "../styles/host.css";
+
+interface Session {
+  code: string;
+  hostToken: string;
+}
+
+export function HostApp() {
+  const { socket, online } = useSocket();
+  const [view, setView] = useState<HostView | null>(null);
+  const [dialog, setDialog] = useState<"players" | "quit" | null>(null);
+  const remainingMs = useRemaining(view);
+  const scale = useStageScale();
+  const latest = useRef(view);
+  latest.current = view;
+
+  const createRoom = useCallback(async () => {
+    const ack = await request<Session>(socket, "host:create");
+    if (!ack.ok) return;
+    storage.set("host", { code: ack.code, hostToken: ack.hostToken });
+    const settings = storage.get<Settings>("settings");
+    if (settings) await request(socket, "host:command", { type: "settings", settings });
+  }, [socket]);
+
+  useEffect(() => {
+    // Only the browser that created a room holds its token, so only it can steer.
+    const enter = async () => {
+      const session = storage.get<Session>("host");
+      if (session) {
+        const ack = await request(socket, "host:resume", session);
+        if (ack.ok) return;
+      }
+      await createRoom();
+    };
+    const onView = (next: HostView) => setView(next);
+    socket.on("connect", enter);
+    socket.on("host:view", onView);
+    if (socket.connected) void enter();
+    return () => {
+      socket.off("connect", enter);
+      socket.off("host:view", onView);
+    };
+  }, [socket, createRoom]);
+
+  const send = useCallback(
+    (command: HostCommand) => {
+      if (command.type === "settings") storage.set("settings", command.settings);
+      void request(socket, "host:command", command);
+    },
+    [socket],
+  );
+
+  const toggleFullscreen = useCallback(() => {
+    if (document.fullscreenElement) void document.exitFullscreen();
+    else void document.documentElement.requestFullscreen?.().catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    const down = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement;
+      if (target.closest("input, textarea, select")) return;
+      if (event.code === "Space") {
+        // Space always means "next", whichever button happens to have focus.
+        event.preventDefault();
+        if (!event.repeat && latest.current) send({ type: "next" });
+      } else if (event.key === "p") send({ type: latest.current?.paused ? "resume" : "pause" });
+      else if (event.key === "f") toggleFullscreen();
+      else if (event.key === "Escape") setDialog(null);
+    };
+    const up = (event: KeyboardEvent) => {
+      if (event.code === "Space" && !(event.target as HTMLElement).closest("input, textarea, select")) event.preventDefault();
+    };
+    window.addEventListener("keydown", down);
+    window.addEventListener("keyup", up);
+    return () => {
+      window.removeEventListener("keydown", down);
+      window.removeEventListener("keyup", up);
+    };
+  }, [send, toggleFullscreen]);
+
+  function screen(v: HostView) {
+    switch (v.phase) {
+      case "lobby": return <Lobby view={v} send={send} />;
+      case "question": return <QuestionScreen view={v} remainingMs={remainingMs} />;
+      case "answering": return <AnsweringScreen view={v} remainingMs={remainingMs} />;
+      case "reveal": return <Reveal key={v.question!.id} view={v} send={send} socket={socket} />;
+      case "scoreboard": return <ScoreboardScreen view={v} />;
+      case "podium": return <PodiumScreen view={v} send={send} />;
+    }
+  }
+
+  return (
+    <main className="host">
+      <div className="stage" style={{ transform: `translate(-50%, -50%) scale(${scale})` }}>
+        {view ? (
+          <>
+            {screen(view)}
+            <Controls
+              view={view}
+              send={send}
+              onPlayers={() => setDialog("players")}
+              onQuit={() => setDialog("quit")}
+              onNewRoom={createRoom}
+              onFullscreen={toggleFullscreen}
+            />
+            {dialog && <PlayersDialog kind={dialog} view={view} send={send} onClose={() => setDialog(null)} />}
+            {view.paused && <div className="banner">{fi.common.paused}</div>}
+          </>
+        ) : (
+          <div className="boot">{fi.common.connecting}</div>
+        )}
+        {!online && <div className="banner bad" role="alert">{fi.host.disconnected} {fi.common.offline}</div>}
+      </div>
+    </main>
+  );
+}

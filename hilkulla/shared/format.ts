@@ -1,5 +1,6 @@
 /** Number formatting for Finnish. Hand-written so that server, phone and tests agree exactly. */
 import type { Metric } from "./data.ts";
+import { fi } from "./i18n/fi.ts";
 
 const NBSP = "\u00a0";
 const MINUS = "\u2212";
@@ -27,8 +28,8 @@ export function formatThreshold(value: number, metric: FormatSpec): string {
   if (metric.format === "year") return String(value);
   const big = (n: number, one: string, many: string) =>
     n === 1 ? one : `${formatNumber(n, 2)}${NBSP}${many}`;
-  if (value >= 1e9) return withUnit(big(value / 1e9, "miljardi", "miljardia"), metric.unit);
-  if (value >= 1e6) return withUnit(big(value / 1e6, "miljoona", "miljoonaa"), metric.unit);
+  if (value >= 1e9) return withUnit(big(value / 1e9, fi.format.billion, fi.format.billions), metric.unit);
+  if (value >= 1e6) return withUnit(big(value / 1e6, fi.format.million, fi.format.millions), metric.unit);
   return withUnit(formatNumber(value, 2), value === 1 ? (metric.unitSingular ?? metric.unit) : metric.unit);
 }
 
@@ -38,9 +39,9 @@ export function formatValue(value: number, metric: FormatSpec): string {
     case "year":
       return String(value);
     case "approx": {
-      if (value >= 1e9) return withUnit(`${formatNumber(value / 1e9, 2)}${NBSP}mrd`, metric.unit);
+      if (value >= 1e9) return withUnit(`${formatNumber(value / 1e9, 2)}${NBSP}${fi.format.billionShort}`, metric.unit);
       if (value >= 1e6) {
-        return withUnit(`${formatNumber(value / 1e6, value >= 1e8 ? 0 : 1)}${NBSP}milj.`, metric.unit);
+        return withUnit(`${formatNumber(value / 1e6, value >= 1e8 ? 0 : 1)}${NBSP}${fi.format.millionShort}`, metric.unit);
       }
       return withUnit(formatNumber(Number(value.toPrecision(2))), metric.unit);
     }
@@ -57,8 +58,8 @@ export function formatValue(value: number, metric: FormatSpec): string {
 /** Distance from the bar with an explicit sign: "+7 114 km²". */
 export function formatDifference(value: number, threshold: number, metric: FormatSpec): string {
   const diff = value - threshold;
-  if (diff === 0) return "tasan";
-  const unit = metric.format === "year" ? "v" : metric.unit;
+  if (diff === 0) return fi.format.exact;
+  const unit = metric.format === "year" ? fi.format.year : metric.unit;
   const spec = {
     format: metric.format === "year" ? ("integer" as const) : metric.format,
     unit,

@@ -1,0 +1,3 @@
+[
+  { "id": "area-classic", "dataset": "countries", "metric": "area", "direction": "min", "difficulty": 2, "thresholds": [350000], "text": "Nimeä maa, jonka pinta-ala on vähintään {raja}." }
+]

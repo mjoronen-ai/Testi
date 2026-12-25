@@ -83,7 +83,8 @@ export interface PublicPlayer {
   connected: boolean;
 }
 
-export type AnswerStatus = "thinking" | "done" | "out";
+/** The host sees who has answered, never what or how it went. */
+export type AnswerStatus = "thinking" | "done";
 
 export interface QuestionView {
   /** Increases with every question, also skipped ones. */
@@ -162,8 +163,6 @@ export interface HostView {
   settings: Settings;
   categories: { id: string; questions: number }[];
   join: { url: string; addresses: { address: string; label: string }[]; address: string | null };
-  /** How long the room has been waiting without a single player. */
-  lonelyMs: number;
   players: (PublicPlayer & { status: AnswerStatus | null })[];
   question: QuestionView | null;
   reveal: RevealView | null;

@@ -20,5 +20,7 @@ export function loadContent(dir = dataDir()): Content {
     .filter((f) => f.endsWith(".json"))
     .sort()
     .map((file) => ({ file, json: readJson(path.join(datasetDir, file)) }));
-  return createContent(datasets, readJson(path.join(dir, "questions.json")));
+  // Tests pin the questions so that they know the right answers.
+  const questions = process.env.HILKULLA_QUESTIONS ?? path.join(dir, "questions.json");
+  return createContent(datasets, readJson(questions));
 }
