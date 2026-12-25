@@ -15,9 +15,9 @@ export function Editor({ value, onChange }: { value: AvatarData; onChange: (avat
         <Avatar avatar={value} />
         <Button onClick={() => onChange(randomAvatar(random))}>🎲 {fi.join.reroll}</Button>
       </div>
-      <div className="editor-tabs" role="tablist">
+      <div className="editor-tabs" role="group">
         {AVATAR_PARTS.map((p) => (
-          <Button key={p} role="tab" aria-selected={p === part} aria-pressed={p === part} onClick={() => setPart(p)}>
+          <Button key={p} aria-pressed={p === part} onClick={() => setPart(p)}>
             {fi.join.parts[p]}
           </Button>
         ))}
