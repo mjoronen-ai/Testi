@@ -1,5 +1,5 @@
 /** Dataset and question schemas. Everything in data/ is validated against these at startup. */
-import { z } from "zod";
+import { z } from "./zod.ts";
 
 const slug = z.string().regex(/^[a-z0-9][a-z0-9-]*$/i);
 

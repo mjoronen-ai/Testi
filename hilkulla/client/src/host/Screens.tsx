@@ -95,6 +95,11 @@ export function PodiumScreen({ view, send }: { view: HostView; send: (c: HostCom
   const order = [top[1], top[0], top[2]];
   return (
     <div className="screen-host podium-screen">
+      <div className="confetti" aria-hidden="true">
+        {Array.from({ length: 36 }, (_, i) => (
+          <i key={i} style={{ left: `${(i * 89) % 100}%`, background: ["#ffca3a", "#fbf6ea", "#4a90ff", "#f07ba5"][i % 4], animationDelay: `${-(i * 0.37) % 3.4}s` }} />
+        ))}
+      </div>
       <h1 className="board-title">{fi.podium.title}</h1>
       <div className="podium">
         {order.map((s, i) =>

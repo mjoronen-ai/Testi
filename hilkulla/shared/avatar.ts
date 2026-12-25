@@ -1,5 +1,5 @@
 /** A character is six small numbers; the SVG parts are drawn by the client. */
-import { z } from "zod";
+import { z } from "./zod.ts";
 
 export const AVATAR_PARTS = ["body", "color", "eyes", "mouth", "hat", "accessory"] as const;
 export type AvatarPart = (typeof AVATAR_PARTS)[number];

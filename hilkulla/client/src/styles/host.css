@@ -73,9 +73,9 @@
 .bib-name { font: 800 34px/1.1 var(--display); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 16px; }
 .bib-remove { position: absolute; right: 24px; top: 6px; border: 0; background: none; font-size: 24px; cursor: pointer; opacity: 0; }
 .bib:hover .bib-remove, .bib-remove:focus-visible { opacity: 1; }
-.bibs.crowded { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 52px; gap: 8px; }
+.bibs.crowded { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 44px; gap: 6px; }
 .bibs.crowded .bib { flex-direction: row; justify-content: flex-start; gap: 8px; padding: 2px 8px; background-image: none; border-width: 3px; box-shadow: none; }
-.bibs.crowded .bib-avatar { width: 34px; height: 44px; flex: none; }
+.bibs.crowded .bib-avatar { width: 30px; height: 38px; flex: none; }
 .bibs.crowded .bib-number { display: none; }
 .bibs.crowded .bib-name { font-size: 28px; padding: 0; }
 .bibs.crowded .bib-remove { position: static; margin-left: auto; }
@@ -156,3 +156,12 @@
 .award-winner .avatar { width: 44px; height: 58px; }
 .award-text { font-size: 24px; color: var(--muted); }
 .podium-actions { display: flex; gap: 24px; font-size: 36px; }
+
+/* The controls bar is dark, so a pressed (muted) button needs its own look. */
+.controls .button[aria-pressed="true"] { background: var(--sun); color: var(--ink); }
+
+/* ---------- podium confetti ---------- */
+.confetti { position: absolute; inset: 0 0 84px 0; pointer-events: none; overflow: hidden; }
+.confetti i { position: absolute; top: -40px; width: 16px; height: 26px; border: 2px solid var(--ink); animation: fall 3.4s linear infinite; }
+@keyframes fall { to { transform: translateY(1100px) rotate(720deg); } }
+@media (prefers-reduced-motion: reduce) { .confetti { display: none; } }

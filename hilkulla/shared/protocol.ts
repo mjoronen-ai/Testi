@@ -1,5 +1,5 @@
 /** Everything that crosses the network. Incoming messages are validated with these schemas. */
-import { z } from "zod";
+import { z } from "./zod.ts";
 import { AvatarSchema, type Avatar } from "./avatar.ts";
 
 export const NAME_MAX = 16;

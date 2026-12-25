@@ -16,7 +16,8 @@ export interface RevealTimeline {
 const INTRO_MS = 2200;
 const REJECT_BUDGET = 3200;
 const JUMP_BUDGET = 6000;
-const SUSPENSE_MS = 1100;
+/** A held breath before the best one takes off. */
+export const SUSPENSE_MS = 1100;
 const BEST_JUMP_MS = 1600;
 
 export function revealTimeline(rejected: number, groups: number): RevealTimeline {

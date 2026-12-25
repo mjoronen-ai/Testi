@@ -9,9 +9,11 @@ interface Props {
   onQuit: () => void;
   onNewRoom: () => void;
   onFullscreen: () => void;
+  muted: boolean;
+  onMute: () => void;
 }
 
-export function Controls({ view, send, onPlayers, onQuit, onNewRoom, onFullscreen }: Props) {
+export function Controls({ view, send, onPlayers, onQuit, onNewRoom, onFullscreen, muted, onMute }: Props) {
   const { phase, paused } = view;
   const timed = phase === "question" || phase === "answering" || (phase === "reveal" && !view.reveal?.done);
   const asking = phase === "question" || phase === "answering";
@@ -30,6 +32,7 @@ export function Controls({ view, send, onPlayers, onQuit, onNewRoom, onFullscree
       <span className="controls-gap" />
       <span className="controls-code">{fi.lobby.code} <strong>{view.code}</strong></span>
       <Button onClick={onPlayers} disabled={view.players.length === 0}>{fi.host.players} ({view.players.length})</Button>
+      <Button onClick={onMute} aria-pressed={muted}>{muted ? `🔇 ${fi.host.unmute}` : `🔊 ${fi.host.mute}`}</Button>
       <Button onClick={onFullscreen}>{fi.host.fullscreen}</Button>
       {phase === "lobby" ? (
         <Button onClick={onNewRoom}>{fi.lobby.newRoom}</Button>

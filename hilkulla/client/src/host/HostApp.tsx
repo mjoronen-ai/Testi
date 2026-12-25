@@ -7,6 +7,8 @@ import { Lobby } from "./Lobby.tsx";
 import { Reveal } from "./Reveal.tsx";
 import { AnsweringScreen, PodiumScreen, QuestionScreen, ScoreboardScreen } from "./Screens.tsx";
 import { useStageScale } from "./stage.ts";
+import { useGameSounds } from "./useSounds.ts";
+import { isMuted, setMuted, unlockAudio } from "../audio/sound.ts";
 import "../styles/host.css";
 
 interface Session {
@@ -18,8 +20,10 @@ export function HostApp() {
   const { socket, online } = useSocket();
   const [view, setView] = useState<HostView | null>(null);
   const [dialog, setDialog] = useState<"players" | "quit" | null>(null);
+  const [muted, setMutedState] = useState(isMuted);
   const remainingMs = useRemaining(view);
   const scale = useStageScale();
+  useGameSounds(view, remainingMs);
   const latest = useRef(view);
   latest.current = view;
 
@@ -51,8 +55,15 @@ export function HostApp() {
     };
   }, [socket, createRoom]);
 
+  const toggleMute = useCallback(() => {
+    unlockAudio();
+    setMuted(!isMuted());
+    setMutedState(isMuted());
+  }, []);
+
   const send = useCallback(
     (command: HostCommand) => {
+      unlockAudio();
       if (command.type === "settings") storage.set("settings", command.settings);
       void request(socket, "host:command", command);
     },
@@ -74,6 +85,7 @@ export function HostApp() {
         if (!event.repeat && latest.current) send({ type: "next" });
       } else if (event.key === "p") send({ type: latest.current?.paused ? "resume" : "pause" });
       else if (event.key === "f") toggleFullscreen();
+      else if (event.key === "m") toggleMute();
       else if (event.key === "Escape") setDialog(null);
     };
     const up = (event: KeyboardEvent) => {
@@ -85,7 +97,7 @@ export function HostApp() {
       window.removeEventListener("keydown", down);
       window.removeEventListener("keyup", up);
     };
-  }, [send, toggleFullscreen]);
+  }, [send, toggleFullscreen, toggleMute]);
 
   function screen(v: HostView) {
     switch (v.phase) {
@@ -111,6 +123,8 @@ export function HostApp() {
               onQuit={() => setDialog("quit")}
               onNewRoom={createRoom}
               onFullscreen={toggleFullscreen}
+              muted={muted}
+              onMute={toggleMute}
             />
             {dialog && <PlayersDialog kind={dialog} view={view} send={send} onClose={() => setDialog(null)} />}
             {view.paused && <div className="banner">{fi.common.paused}</div>}

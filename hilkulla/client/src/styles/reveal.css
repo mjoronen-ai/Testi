@@ -1,0 +1,136 @@
+/* The stage inside .screen-host is 1920 × 996. */
+.screen-host.reveal { display: block; padding: 0; }
+.reveal-head { position: absolute; top: 14px; left: 40px; right: 40px; text-align: center; color: var(--chalk); }
+.reveal-question { font: 700 34px/1.2 var(--body); background: var(--ink); display: inline-block; border-radius: 8px; padding: 4px 20px; }
+.reveal-bar { font: 800 56px var(--display); text-transform: uppercase; margin-top: 4px; text-shadow: 0 4px 0 var(--ink); }
+.reveal-bar strong { font: 900 104px/1 var(--display); color: var(--sun); margin-left: 16px; }
+
+/* Arena: 1420 wide, ground 60 px above its bottom edge. Bar centred at x = 710. */
+.arena {
+  position: absolute; left: 30px; top: 196px; width: 1410px; height: 690px; overflow: hidden;
+  border: 6px solid var(--ink); border-radius: 18px;
+  background: linear-gradient(var(--sky) 0 82%, var(--brick) 82%);
+}
+.ground { position: absolute; left: 0; right: 0; bottom: 56px; height: 6px; background: var(--chalk); }
+.upright { position: absolute; bottom: 60px; width: 16px; height: 330px; background: var(--chalk); border: 4px solid var(--ink); border-radius: 6px; }
+.upright.left { left: 540px; }
+.upright.right { left: 868px; }
+.crossbar {
+  position: absolute; left: 540px; width: 344px; height: 20px; bottom: 318px; z-index: 3;
+  border: 4px solid var(--ink); border-radius: 10px;
+  background: repeating-linear-gradient(90deg, var(--sun) 0 34px, var(--ink) 34px 68px);
+  animation: bar-rise 1.1s cubic-bezier(0.2, 0.8, 0.3, 1.2) both;
+}
+.arena.limbo .crossbar { bottom: 268px; }
+.crossbar.falling { animation: bar-fall 900ms ease-in both; }
+.mat { position: absolute; left: 930px; bottom: 60px; width: 420px; height: 84px; background: #2b59c3; border: 5px solid var(--ink); border-radius: 18px; }
+.arena.limbo .mat { display: none; }
+
+@keyframes bar-rise { from { transform: translateY(240px); } to { transform: none; } }
+@keyframes bar-fall {
+  0%, 38% { transform: none; }
+  100% { transform: translate(60px, 236px) rotate(17deg); }
+}
+
+/* Jumpers start on the left; --lag staggers those who gave the same answer. */
+.jumper, .winner {
+  position: absolute; left: calc(60px - var(--lag, 0) * 46px); bottom: 62px; width: 180px; height: 234px; z-index: calc(8 - var(--lag, 0));
+  animation-timing-function: linear; animation-fill-mode: both;
+}
+.jumper-body { width: 100%; height: 100%; transform-origin: 50% 60%; animation-timing-function: linear; animation-fill-mode: both; }
+
+/* Apex: the bar is 270 px up; a skimming jump barely clears it, a safe one soars. */
+.jumper.high.clear { --apex: calc(284px + var(--clearance, 0) * 96px); animation-name: high-clear; }
+.jumper.high.clear .jumper-body { animation-name: flop; }
+.jumper.high.fail { animation-name: high-fail; }
+@keyframes high-clear {
+  0% { transform: translate(0, 0); }
+  30% { transform: translate(330px, 0); }
+  45% { transform: translate(450px, calc(var(--apex) * -0.78)); }
+  58% { transform: translate(580px, calc(var(--apex) * -1)); }
+  72% { transform: translate(730px, calc(var(--apex) * -0.82)); }
+  100% { transform: translate(940px, -84px); }
+}
+@keyframes flop { 0%, 30% { transform: rotate(0); } 58% { transform: rotate(78deg); } 75% { transform: rotate(96deg); } 100% { transform: rotate(0); } }
+@keyframes high-fail {
+  0% { transform: translate(0, 0); }
+  28% { transform: translate(310px, 0); }
+  42% { transform: translate(470px, -170px); }
+  62% { transform: translate(470px, -110px); }
+  100% { transform: translate(330px, 0); }
+}
+
+/* Limbo: walk under, leaning back. The further under the limit, the lower they go. */
+.jumper.limbo.clear { animation-name: limbo-walk; }
+.jumper.limbo.clear .jumper-body { transform-origin: 50% 100%; animation-name: duck; --duck: calc(0.82 - var(--clearance, 0) * 0.34); }
+.jumper.limbo.fail { animation-name: limbo-fail; }
+@keyframes limbo-walk { from { transform: translateX(0); } to { transform: translateX(1010px); } }
+@keyframes duck { 0%, 20% { transform: none; } 45%, 62% { transform: scaleY(var(--duck)); } 85%, 100% { transform: none; } }
+@keyframes limbo-fail { 0% { transform: translateX(0); } 45% { transform: translateX(440px); } 100% { transform: translateX(380px); } }
+
+.winner { left: calc(1040px - var(--lag, 0) * 70px); bottom: 140px; }
+.arena.limbo .winner { left: calc(1080px - var(--lag, 0) * 70px); bottom: 62px; }
+
+.call {
+  position: absolute; left: 20px; top: 16px; width: 490px; z-index: 12; text-align: center;
+  background: var(--chalk); border: 5px solid var(--ink); border-radius: 16px; padding: 8px 18px 12px; box-shadow: 0 8px 0 rgb(0 0 0 / 0.2);
+}
+.call-verdict { font: 900 40px var(--display); text-transform: uppercase; color: var(--good); }
+.call.failed .call-verdict { color: var(--bad); }
+.call-name { font: 900 72px/1 var(--display); text-wrap: balance; overflow-wrap: anywhere; }
+.call-value { font: 700 36px var(--body); }
+.call-diff { display: inline-block; font: 900 50px var(--display); background: var(--ink); color: var(--chalk); border-radius: 8px; padding: 0 18px; }
+.call-who { font: 800 34px/1.15 var(--display); margin-top: 6px; }
+.call-perfect { font: 900 38px var(--display); color: var(--brick); }
+.call.suspense { padding: 40px; }
+
+.tally { position: absolute; left: 1462px; right: 24px; top: 196px; height: 690px; display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+.tally-list { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 8px; }
+.tally-row {
+  flex: none; display: grid; grid-template-columns: 1fr auto; column-gap: 10px; align-items: baseline;
+  background: var(--ink); color: var(--chalk); border-left: 12px solid var(--sun); border-radius: 8px; padding: 4px 14px;
+  animation: tally-in 250ms ease-out both;
+}
+.tally-row.failed { border-left-color: #ff8a7a; background: #4a2320; }
+.tally-name { font: 800 36px var(--display); grid-column: 1; grid-row: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tally-points { font: 900 40px var(--display); color: var(--sun); grid-column: 2; grid-row: 1; text-align: right; }
+.tally-who { font-size: 24px; grid-column: 1; grid-row: 2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tally-diff { font: 700 24px var(--body); grid-column: 2; grid-row: 2; text-align: right; white-space: nowrap; color: #cfd6de; }
+/* Many different answers: one line each. */
+.tally-list.compact { gap: 4px; }
+.tally-list.compact .tally-row { grid-template-columns: auto 1fr auto; border-left-width: 8px; padding: 0 10px; }
+.tally-list.compact .tally-name { font-size: 28px; }
+.tally-list.compact .tally-who { font-size: 20px; grid-column: 2; grid-row: 1; }
+.tally-list.compact .tally-points { font-size: 30px; grid-column: 3; }
+.tally-list.compact .tally-diff { display: none; }
+@keyframes tally-in { from { opacity: 0; transform: translateX(40px); } }
+.tally-none { font-size: 24px; color: var(--chalk); background: var(--brick-deep); border-radius: 8px; padding: 6px 12px; }
+
+.unrecognized { background: var(--chalk); border: 4px solid var(--ink); border-radius: 12px; padding: 10px 14px; font-size: 22px; max-height: 420px; overflow: auto; flex: none; }
+.unrecognized h3 { font-size: 34px; }
+.unrecognized li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; }
+.unrecognized .button { font-size: 22px; box-shadow: none; }
+.merge { width: 100%; display: flex; flex-direction: column; gap: 6px; }
+.merge input { font: inherit; padding: 6px 10px; border: 3px solid var(--ink); border-radius: 8px; }
+.merge > div { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.reveal-foot { position: absolute; left: 30px; right: 24px; top: 900px; height: 90px; display: flex; flex-direction: column; justify-content: center; }
+.reveal-foot.show { background: var(--chalk); border: 5px solid var(--ink); border-radius: 14px; padding: 0 26px; }
+.best { font: 700 38px var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.best strong { font-weight: 900; }
+.source { font-size: 22px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Without motion: the athlete simply appears where the jump peaks. */
+@media (prefers-reduced-motion: reduce) {
+  .crossbar { animation: none; }
+  .crossbar.falling { animation: none; transform: translate(60px, 236px) rotate(17deg); }
+  .jumper.high.clear, .jumper.high.fail, .jumper.limbo.clear, .jumper.limbo.fail { animation-name: appear; animation-duration: 250ms !important; }
+  .jumper.high.clear { translate: 580px calc(var(--apex) * -1); }
+  .jumper.high.fail { translate: 420px 0; }
+  .jumper.limbo.clear { translate: 560px 0; }
+  .jumper.limbo.fail { translate: 420px 0; }
+  .jumper.limbo.clear .jumper-body { animation: none; transform: scaleY(var(--duck)); }
+  .jumper.high .jumper-body { animation: none; }
+  .tally-row { animation: none; }
+}
+@keyframes appear { from { opacity: 0; } to { opacity: 1; } }
