@@ -1,0 +1,208 @@
+/** Everything that crosses the network. Incoming messages are validated with these schemas. */
+import { z } from "zod";
+import { AvatarSchema, type Avatar } from "./avatar.ts";
+
+export const NAME_MAX = 16;
+export const ANSWER_MAX = 60;
+export const ROOM_CODE_LETTERS = "ABCDEFGHJKLMNPRSTUVXYZ";
+export const ROOM_CODE_LENGTH = 4;
+
+export const PHASES = ["lobby", "question", "answering", "reveal", "scoreboard", "podium"] as const;
+export type Phase = (typeof PHASES)[number];
+
+export const SettingsSchema = z.strictObject({
+  rounds: z.union([z.literal(5), z.literal(10), z.literal(15)]),
+  answerSeconds: z.union([z.literal(20), z.literal(40), z.literal(60)]),
+  /** Empty means all of them. */
+  categories: z.array(z.string().max(30)).max(30),
+  difficulty: z.enum(["easy", "mixed", "hard"]),
+  doubleLast: z.boolean(),
+});
+export type Settings = z.infer<typeof SettingsSchema>;
+
+export const DEFAULT_SETTINGS: Settings = {
+  rounds: 10,
+  answerSeconds: 40,
+  categories: [],
+  difficulty: "mixed",
+  doubleLast: true,
+};
+
+const code = z.string().trim().toUpperCase().length(ROOM_CODE_LENGTH);
+const token = z.string().min(16).max(64).regex(/^[A-Za-z0-9_-]+$/);
+
+/** Names lose control and invisible characters and repeated spaces. */
+export const cleanName = (name: string) =>
+  [...name.normalize("NFC").replace(/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/gu, "").replace(/\s+/g, " ").trim()]
+    .slice(0, NAME_MAX)
+    .join("")
+    .trim();
+
+const playerName = z.string().max(100).transform(cleanName).pipe(z.string().min(1));
+
+export const HostResumeSchema = z.strictObject({ code, hostToken: token });
+export const PlayerJoinSchema = z.strictObject({ code, token, name: playerName, avatar: AvatarSchema });
+export const PlayerProfileSchema = z.strictObject({ name: playerName, avatar: AvatarSchema });
+export const SubmitSchema = z.strictObject({ round: z.number().int(), text: z.string().trim().min(1).max(ANSWER_MAX) });
+export const ConfirmSchema = z.strictObject({ round: z.number().int(), entityId: z.string().max(80).nullable() });
+export const SearchSchema = z.strictObject({ q: z.string().trim().min(1).max(ANSWER_MAX) });
+export const LookupSchema = z.strictObject({ code });
+
+export const HostCommandSchema = z.discriminatedUnion("type", [
+  z.strictObject({ type: z.literal("start") }),
+  z.strictObject({ type: z.literal("next") }),
+  z.strictObject({ type: z.literal("pause") }),
+  z.strictObject({ type: z.literal("resume") }),
+  z.strictObject({ type: z.literal("extend") }),
+  z.strictObject({ type: z.literal("skip") }),
+  z.strictObject({ type: z.literal("toLobby") }),
+  z.strictObject({ type: z.literal("kick"), playerId: z.string().max(40) }),
+  z.strictObject({ type: z.literal("settings"), settings: SettingsSchema }),
+  z.strictObject({ type: z.literal("address"), address: z.string().max(60) }),
+  z.strictObject({ type: z.literal("merge"), unrecognizedId: z.number().int(), entityId: z.string().max(80) }),
+]);
+export type HostCommand = z.infer<typeof HostCommandSchema>;
+
+export type SubmitReply =
+  | { kind: "accepted"; name: string }
+  | { kind: "rejected"; name: string; direction: "min" | "max"; attemptsLeft: number }
+  | { kind: "repeat"; name: string }
+  | { kind: "confirm"; options: { id: string; name: string }[] }
+  | { kind: "notFound" }
+  | { kind: "otherDataset"; name: string; is: string; wanted: string }
+  | { kind: "excluded"; name: string; reason: string }
+  | { kind: "noData"; name: string }
+  | { kind: "declined" }
+  | { kind: "closed" };
+
+export interface PublicPlayer {
+  id: string;
+  name: string;
+  avatar: Avatar;
+  score: number;
+  connected: boolean;
+}
+
+export type AnswerStatus = "thinking" | "done" | "out";
+
+export interface QuestionView {
+  /** Increases with every question, also skipped ones. */
+  id: number;
+  number: number;
+  total: number;
+  double: boolean;
+  text: string;
+  bar: string;
+  direction: "min" | "max";
+  dataset: string;
+  definition: string | null;
+}
+
+export interface Breakdown {
+  base: number;
+  bestOfRound: number;
+  perfect: number;
+  spacing: number;
+  slow: number;
+  rejected: number;
+  doubled: number;
+  total: number;
+}
+
+export interface RevealAttempt {
+  key: string;
+  name: string;
+  value: string;
+  difference: string;
+  playerIds: string[];
+}
+
+export interface RevealJump extends RevealAttempt {
+  players: { id: string; points: number }[];
+  /** 0 = just skims the bar, 1 = clears it by the most. */
+  clearance: number;
+  perfect: boolean;
+}
+
+export interface RevealView {
+  rejected: RevealAttempt[];
+  /** Worst first; the last one is the best answer of the round. */
+  jumps: RevealJump[];
+  noAnswer: string[];
+  best: { names: string[]; more: number; value: string; difference: string };
+  source: { name: string; url: string; date: string };
+  definition: string;
+  /** How far into the show we are, when this view was sent. */
+  elapsedMs: number;
+  done: boolean;
+}
+
+export type AwardId = "skim" | "fastest" | "knocker" | "perfect" | "bold";
+
+export interface Award {
+  id: AwardId;
+  playerId: string;
+  /** Preformatted detail, e.g. "3,2 s". */
+  detail: string;
+}
+
+export interface Standing extends PublicPlayer {
+  rank: number;
+  /** Positive = climbed. */
+  change: number;
+  gained: number;
+}
+
+export interface HostView {
+  code: string;
+  phase: Phase;
+  paused: boolean;
+  /** Milliseconds left in the current timed phase. */
+  remainingMs: number | null;
+  settings: Settings;
+  categories: { id: string; questions: number }[];
+  join: { url: string; addresses: { address: string; label: string }[]; address: string | null };
+  /** How long the room has been waiting without a single player. */
+  lonelyMs: number;
+  players: (PublicPlayer & { status: AnswerStatus | null })[];
+  question: QuestionView | null;
+  reveal: RevealView | null;
+  unrecognized: { id: number; playerId: string; text: string }[];
+  standings: Standing[];
+  awards: Award[];
+}
+
+export interface PlayerView {
+  code: string;
+  phase: Phase;
+  paused: boolean;
+  remainingMs: number | null;
+  me: {
+    id: string;
+    name: string;
+    avatar: Avatar;
+    score: number;
+    rank: number;
+    players: number;
+    /** The next player above. */
+    ahead: { name: string; points: number } | null;
+  };
+  question: QuestionView | null;
+  answer: {
+    state: "open" | "confirm" | "accepted" | "out";
+    accepted: string | null;
+    rejected: string[];
+    options: { id: string; name: string }[];
+    attemptsLeft: number;
+    /** Only confirming is possible: time is up. */
+    lastCall: boolean;
+  } | null;
+  /** Only once the reveal is over. */
+  result: {
+    name: string | null;
+    value: string | null;
+    difference: string | null;
+    breakdown: Breakdown | null;
+  } | null;
+  awards: Award[];
+}

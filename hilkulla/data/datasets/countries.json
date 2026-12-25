@@ -1,0 +1,650 @@
+{
+  "id": "countries",
+  "name": "Maat",
+  "category": "geography",
+  "noun": {
+    "is": "maa",
+    "wanted": "maata"
+  },
+  "genericWords": [],
+  "metrics": [
+    {
+      "id": "area",
+      "unit": "km²",
+      "scale": "log",
+      "uncertainty": 0.015,
+      "source": {
+        "name": "world-countries (mledoze)",
+        "url": "https://github.com/mledoze/countries",
+        "date": "2025-02-26",
+        "retrieved": "2026-12-25",
+        "license": "ODbL-1.0"
+      },
+      "definition": "Itsenäisen maan pinta-ala sisävesineen.",
+      "showDefinition": false,
+      "format": "integer",
+      "zoneFamiliarity": 1
+    },
+    {
+      "id": "population",
+      "unit": "ihmistä",
+      "scale": "log",
+      "uncertainty": 0.02,
+      "source": {
+        "name": "Maailmanpankki, SP.POP.TOTL (Vatikaani: Unicode CLDR)",
+        "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+        "date": "2025",
+        "retrieved": "2026-12-25",
+        "license": "CC BY 4.0"
+      },
+      "definition": "Maassa asuvien määrä, arvio vuodelle 2025.",
+      "showDefinition": false,
+      "format": "approx",
+      "zoneFamiliarity": 1
+    },
+    {
+      "id": "borders",
+      "unit": "rajanaapuria",
+      "unitSingular": "rajanaapuri",
+      "scale": "linear",
+      "uncertainty": 0,
+      "source": {
+        "name": "world-countries (mledoze)",
+        "url": "https://github.com/mledoze/countries",
+        "date": "2025-02-26",
+        "retrieved": "2026-12-25",
+        "license": "ODbL-1.0"
+      },
+      "definition": "Itsenäiset maat, joiden kanssa on yhteinen maaraja.",
+      "showDefinition": true,
+      "format": "integer",
+      "step": 1,
+      "zoneFamiliarity": 1
+    },
+    {
+      "id": "letters",
+      "unit": "kirjainta",
+      "scale": "linear",
+      "uncertainty": 0,
+      "source": {
+        "name": "Unicode CLDR 49.1.0, suomenkieliset maannimet",
+        "url": "https://cldr.unicode.org/",
+        "date": "2026-12-24",
+        "retrieved": "2026-12-25",
+        "license": "Unicode-3.0"
+      },
+      "definition": "Suomenkielisen nimen kirjaimet, ei välejä eikä yhdysmerkkejä.",
+      "showDefinition": true,
+      "format": "integer",
+      "step": 1,
+      "zoneFamiliarity": 1
+    }
+  ],
+  "excluded": [
+    {
+      "name": "Aruba",
+      "aliases": [],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Anguilla",
+      "aliases": [],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Ahvenanmaa",
+      "aliases": [
+        "Åland Islands"
+      ],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Amerikan Samoa",
+      "aliases": [
+        "American Samoa"
+      ],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Antarktis",
+      "aliases": [
+        "Etelämanner",
+        "Antarctica"
+      ],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Ranskan eteläiset ja antarktiset alueet",
+      "aliases": [
+        "French Southern and Antarctic Lands"
+      ],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Saint-Barthélemy",
+      "aliases": [
+        "Saint Barthélemy"
+      ],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Saint Helena, Ascension ja Tristan da Cunha",
+      "aliases": [
+        "Saint Helena, Ascension and Tristan da Cunha"
+      ],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Bermuda",
+      "aliases": [],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Karibian Alankomaat",
+      "aliases": [
+        "Bonaire, Sint Eustatius ja Saba",
+        "Caribbean Netherlands"
+      ],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Bouvet’nsaari",
+      "aliases": [
+        "Bouvet'nsaari",
+        "Bouvet Island"
+      ],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Kookossaaret (Keelingsaaret)",
+      "aliases": [
+        "Kookossaaret",
+        "Cocos (Keeling) Islands"
+      ],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Cookinsaaret",
+      "aliases": [
+        "Cook Islands"
+      ],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Curaçao",
+      "aliases": [],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Joulusaari",
+      "aliases": [
+        "Christmas Island"
+      ],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Caymansaaret",
+      "aliases": [
+        "Cayman Islands"
+      ],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Länsi-Sahara",
+      "aliases": [
+        "Western Sahara"
+      ],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Falklandinsaaret",
+      "aliases": [
+        "Falkandinsaaret",
+        "Falkland Islands"
+      ],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Färsaaret",
+      "aliases": [
+        "Faroe Islands"
+      ],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Guernsey",
+      "aliases": [],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Gibraltar",
+      "aliases": [],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Guadeloupe",
+      "aliases": [],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Grönlanti",
+      "aliases": [
+        "Groönlanti",
+        "Greenland"
+      ],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Ranskan Guayana",
+      "aliases": [
+        "French Guiana"
+      ],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Guam",
+      "aliases": [],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Hongkong – Kiinan erityishallintoalue",
+      "aliases": [
+        "Hongkong",
+        "Hong Kong"
+      ],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Heard ja McDonaldinsaaret",
+      "aliases": [
+        "Heard Island and McDonald Islands"
+      ],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Mansaari",
+      "aliases": [
+        "Isle of Man"
+      ],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Brittiläinen Intian valtameren alue",
+      "aliases": [
+        "British Indian Ocean Territory"
+      ],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Jersey",
+      "aliases": [],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Kosovo",
+      "aliases": [],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Macao – Kiinan erityishallintoalue",
+      "aliases": [
+        "Macao",
+        "Macau"
+      ],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Saint-Martin",
+      "aliases": [
+        "Saint Martin"
+      ],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Pohjois-Mariaanit",
+      "aliases": [
+        "Northern Mariana Islands"
+      ],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Montserrat",
+      "aliases": [],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Martinique",
+      "aliases": [],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Mayotte",
+      "aliases": [],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Uusi-Kaledonia",
+      "aliases": [
+        "New Caledonia"
+      ],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Norfolkinsaari",
+      "aliases": [
+        "Norfolk Island"
+      ],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Niue",
+      "aliases": [],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Pitcairn",
+      "aliases": [
+        "Pitcairn Islands"
+      ],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Puerto Rico",
+      "aliases": [],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Palestiina",
+      "aliases": [
+        "Palestiinalaisalue",
+        "Palestine"
+      ],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Ranskan Polynesia",
+      "aliases": [
+        "French Polynesia"
+      ],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Réunion",
+      "aliases": [],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Etelä-Georgia ja Eteläiset Sandwichinsaaret",
+      "aliases": [
+        "Etelä-Georgia ja Eteläiset Sandwichsaaret",
+        "South Georgia"
+      ],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Huippuvuoret ja Jan Mayen",
+      "aliases": [
+        "Huippuvuoret",
+        "Svalbard and Jan Mayen"
+      ],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Saint-Pierre ja Miquelon",
+      "aliases": [
+        "Saint Pierre and Miquelon"
+      ],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Sint Maarten",
+      "aliases": [],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Turks- ja Caicossaaret",
+      "aliases": [
+        "Turks-ja Caicossaaret",
+        "Turks and Caicos Islands"
+      ],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Tokelau",
+      "aliases": [],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Taiwan",
+      "aliases": [],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Yhdysvaltain erillissaaret",
+      "aliases": [
+        "Yhdysvaltain asumattomat saaret",
+        "United States Minor Outlying Islands"
+      ],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Brittiläiset Neitsytsaaret",
+      "aliases": [
+        "Neitsytsaaret",
+        "British Virgin Islands"
+      ],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Yhdysvaltain Neitsytsaaret",
+      "aliases": [
+        "Neitsytsaaret",
+        "United States Virgin Islands"
+      ],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    },
+    {
+      "name": "Wallis ja Futuna",
+      "aliases": [
+        "Wallis and Futuna"
+      ],
+      "reason": "Mukana ovat vain itsenäiset maat."
+    }
+  ],
+  "entities": [
+    {"id":"afg","name":"Afganistan","aliases":["Afganistanin islamilainen tasavalta","Afghanistan"],"familiarity":3,"values":{"area":652230,"population":43844111,"borders":6,"letters":10}},
+    {"id":"nld","name":"Alankomaat","aliases":["Hollanti","Netherlands"],"familiarity":3,"values":{"area":41850,"population":18087633,"borders":2,"letters":10}},
+    {"id":"alb","name":"Albania","aliases":["Albanian tasavalta"],"familiarity":3,"values":{"area":28748,"population":2349580,"borders":3,"letters":7},"ranges":{"borders":[3,4]}},
+    {"id":"dza","name":"Algeria","aliases":["Algerian demokraattinen kansantasavalta"],"familiarity":2,"values":{"area":2381741,"population":47435312,"borders":6,"letters":7},"ranges":{"borders":[6,7]}},
+    {"id":"and","name":"Andorra","aliases":["Andorran ruhtinaskunta"],"familiarity":2,"values":{"area":468,"population":82904,"borders":2,"letters":7}},
+    {"id":"ago","name":"Angola","aliases":["Angolan tasavalta"],"familiarity":2,"values":{"area":1246700,"population":39040039,"borders":4,"letters":6}},
+    {"id":"atg","name":"Antigua ja Barbuda","aliases":["Antigua","Antigua and Barbuda"],"familiarity":1,"values":{"area":442,"population":94209,"borders":0,"letters":16}},
+    {"id":"are","name":"Arabiemiirikunnat","aliases":["Arabiemiraatit","Yhdistyneet arabiemiirikunnat","Emiraatit","Arabiemirikunnat","United Arab Emirates"],"familiarity":3,"values":{"area":83600,"population":11513149,"borders":2,"letters":[17,14]}},
+    {"id":"arg","name":"Argentiina","aliases":["Argentiinan tasavalta","Argentina"],"familiarity":3,"values":{"area":2780400,"population":45851378,"borders":5,"letters":10}},
+    {"id":"arm","name":"Armenia","aliases":["Armenian tasavalta"],"familiarity":2,"values":{"area":29743,"population":3086700,"borders":4,"letters":7}},
+    {"id":"aus","name":"Australia","aliases":["Australian liittovaltio"],"familiarity":3,"values":{"area":7692024,"population":27614411,"borders":0,"letters":9}},
+    {"id":"aze","name":"Azerbaidžan","aliases":["Azerbaidzan","Azerbaidzanin tasavalta","Azerbaijan"],"familiarity":2,"values":{"area":86600,"population":10246996,"borders":5,"letters":11}},
+    {"id":"bhs","name":"Bahama","aliases":["Bahamasaaret","Bahaman liittovaltio","Bahamas"],"familiarity":2,"values":{"area":13943,"population":403033,"borders":0,"letters":[6,12]}},
+    {"id":"bhr","name":"Bahrain","aliases":["Bahrainin kuningaskunta"],"familiarity":2,"values":{"area":765,"population":1600366,"borders":0,"letters":7}},
+    {"id":"bgd","name":"Bangladesh","aliases":["Bangladeshin kansantasavalta"],"familiarity":2,"values":{"area":147570,"population":175686899,"borders":2,"letters":10}},
+    {"id":"brb","name":"Barbados","aliases":[],"familiarity":1,"values":{"area":430,"population":282623,"borders":0,"letters":8}},
+    {"id":"bel","name":"Belgia","aliases":["Belgian kuningaskunta","Belgium"],"familiarity":3,"values":{"area":30528,"population":11941781,"borders":4,"letters":6}},
+    {"id":"blz","name":"Belize","aliases":[],"familiarity":1,"values":{"area":22966,"population":422924,"borders":2,"letters":6}},
+    {"id":"ben","name":"Benin","aliases":["Beninin tasavalta"],"familiarity":1,"values":{"area":112622,"population":14814460,"borders":4,"letters":5}},
+    {"id":"btn","name":"Bhutan","aliases":["Bhutanin kuningaskunta"],"familiarity":1,"values":{"area":38394,"population":796682,"borders":2,"letters":6}},
+    {"id":"bol","name":"Bolivia","aliases":["Bolivian monikansainen valtio"],"familiarity":2,"values":{"area":1098581,"population":12581843,"borders":5,"letters":7}},
+    {"id":"bih","name":"Bosnia ja Hertsegovina","aliases":["Bosnia","Bosnia-Hertsegovina","Bosnia and Herzegovina"],"familiarity":2,"values":{"area":51209,"population":3140095,"borders":3,"letters":20}},
+    {"id":"bwa","name":"Botswana","aliases":["Botswanan tasavalta"],"familiarity":1,"values":{"area":582000,"population":2562122,"borders":4,"letters":8}},
+    {"id":"bra","name":"Brasilia","aliases":["Brasilian liittotasavalta","Brazil"],"familiarity":3,"values":{"area":8515767,"population":212812405,"borders":9,"letters":8},"ranges":{"borders":[9,10]}},
+    {"id":"brn","name":"Brunei","aliases":["Brunei Darussalamin valtio"],"familiarity":1,"values":{"area":5765,"population":466330,"borders":1,"letters":6}},
+    {"id":"bgr","name":"Bulgaria","aliases":["Bulgarian tasavalta"],"familiarity":3,"values":{"area":110879,"population":6433302,"borders":5,"letters":8}},
+    {"id":"bfa","name":"Burkina Faso","aliases":[],"familiarity":1,"values":{"area":272967,"population":24074580,"borders":6,"letters":11}},
+    {"id":"bdi","name":"Burundi","aliases":["Burundin tasavalta"],"familiarity":1,"values":{"area":27834,"population":14390003,"borders":3,"letters":7}},
+    {"id":"chl","name":"Chile","aliases":["Chilen tasavalta"],"familiarity":3,"values":{"area":756102,"population":19859921,"borders":3,"letters":5}},
+    {"id":"cri","name":"Costa Rica","aliases":["Costa Rican tasavalta"],"familiarity":2,"values":{"area":51100,"population":5152950,"borders":2,"letters":9}},
+    {"id":"dji","name":"Djibouti","aliases":["Dijibouti","Dijiboutin tasavalta"],"familiarity":1,"values":{"area":23200,"population":1184076,"borders":3,"letters":8}},
+    {"id":"dma","name":"Dominica","aliases":["Dominican liittovaltio"],"familiarity":1,"values":{"area":751,"population":65871,"borders":0,"letters":8}},
+    {"id":"dom","name":"Dominikaaninen tasavalta","aliases":["Dominikaaninen","Dominican Republic"],"familiarity":2,"values":{"area":48671,"population":11520487,"borders":1,"letters":23}},
+    {"id":"ecu","name":"Ecuador","aliases":["Ecuadorin tasavalta"],"familiarity":2,"values":{"area":276841,"population":18289896,"borders":2,"letters":7}},
+    {"id":"egy","name":"Egypti","aliases":["Egyptin arabitasavalta","Egypt"],"familiarity":3,"values":{"area":1002450,"population":118365995,"borders":3,"letters":6},"ranges":{"borders":[3,4]}},
+    {"id":"slv","name":"El Salvador","aliases":["El Salvadorin tasavalta"],"familiarity":2,"values":{"area":21041,"population":6365503,"borders":2,"letters":10}},
+    {"id":"eri","name":"Eritrea","aliases":["Eritrean valtio"],"familiarity":1,"values":{"area":117600,"population":3607003,"borders":3,"letters":7}},
+    {"id":"esp","name":"Espanja","aliases":["Espanjan kuningaskunta","Spain"],"familiarity":3,"values":{"area":505992,"population":49355143,"borders":4,"letters":7},"ranges":{"borders":[4,5]}},
+    {"id":"swz","name":"Eswatini","aliases":["Swazimaa","Swazimaan kuningaskunta"],"familiarity":1,"values":{"area":17364,"population":1256174,"borders":2,"letters":8}},
+    {"id":"zaf","name":"Etelä-Afrikka","aliases":["Etelä-Afrikan tasavalta","South Africa"],"familiarity":3,"values":{"area":1221037,"population":64747319,"borders":6,"letters":12}},
+    {"id":"kor","name":"Etelä-Korea","aliases":["Korea","Korean tasavalta","South Korea"],"familiarity":3,"values":{"area":100210,"population":51684564,"borders":1,"letters":10}},
+    {"id":"ssd","name":"Etelä-Sudan","aliases":["Etelä-Sudanin tasavalta","South Sudan"],"familiarity":2,"values":{"area":619745,"population":12188788,"borders":6,"letters":10}},
+    {"id":"eth","name":"Etiopia","aliases":["Etiopian demokraattinen liittotasavalta","Ethiopia"],"familiarity":3,"values":{"area":1104300,"population":135472051,"borders":6,"letters":7}},
+    {"id":"fji","name":"Fidži","aliases":["Fidžin tasavalta","Fiji"],"familiarity":2,"values":{"area":18272,"population":933154,"borders":0,"letters":5}},
+    {"id":"phl","name":"Filippiinit","aliases":["Filippiinien tasavalta","Philippines"],"familiarity":3,"values":{"area":342353,"population":116786962,"borders":0,"letters":11},"ranges":{"area":[300000,342353]}},
+    {"id":"gab","name":"Gabon","aliases":["Gabonin tasavalta"],"familiarity":1,"values":{"area":267668,"population":2593130,"borders":3,"letters":5}},
+    {"id":"gmb","name":"Gambia","aliases":["Gambian tasavalta"],"familiarity":1,"values":{"area":10689,"population":2822093,"borders":1,"letters":6}},
+    {"id":"geo","name":"Georgia","aliases":[],"familiarity":2,"values":{"area":69700,"population":3935766,"borders":4,"letters":7}},
+    {"id":"gha","name":"Ghana","aliases":["Ghanan tasavalta"],"familiarity":2,"values":{"area":238533,"population":35064272,"borders":3,"letters":5}},
+    {"id":"grd","name":"Grenada","aliases":[],"familiarity":1,"values":{"area":344,"population":117303,"borders":0,"letters":7}},
+    {"id":"gtm","name":"Guatemala","aliases":["Guatemalan tasavalta"],"familiarity":2,"values":{"area":108889,"population":18687881,"borders":4,"letters":9}},
+    {"id":"gin","name":"Guinea","aliases":["Guinean tasavalta"],"familiarity":1,"values":{"area":245857,"population":15099727,"borders":6,"letters":6}},
+    {"id":"gnb","name":"Guinea-Bissau","aliases":["Guinea-Bissaun tasavalta"],"familiarity":1,"values":{"area":36125,"population":2249515,"borders":2,"letters":12}},
+    {"id":"guy","name":"Guyana","aliases":["Guayana","Guayanan osuustoiminnallinen tasavalta"],"familiarity":1,"values":{"area":214969,"population":835986,"borders":3,"letters":6}},
+    {"id":"hti","name":"Haiti","aliases":["Haitin tasavalta"],"familiarity":2,"values":{"area":27750,"population":11906095,"borders":1,"letters":5}},
+    {"id":"hnd","name":"Honduras","aliases":["Hondurasin tasavalta"],"familiarity":2,"values":{"area":112492,"population":11005850,"borders":3,"letters":8}},
+    {"id":"idn","name":"Indonesia","aliases":["Indonesian tasavalta"],"familiarity":3,"values":{"area":1904569,"population":285721236,"borders":3,"letters":9}},
+    {"id":"ind","name":"Intia","aliases":["Intian tasavalta","India"],"familiarity":3,"values":{"area":3287590,"population":1463865525,"borders":6,"letters":5}},
+    {"id":"irq","name":"Irak","aliases":["Irakin tasavalta","Iraq"],"familiarity":3,"values":{"area":438317,"population":47020774,"borders":6,"letters":4}},
+    {"id":"irn","name":"Iran","aliases":["Persia","Iranin islamilainen tasavalta"],"familiarity":3,"values":{"area":1648195,"population":92417681,"borders":7,"letters":4}},
+    {"id":"irl","name":"Irlanti","aliases":["Irlannin tasavalta","Ireland"],"familiarity":3,"values":{"area":70273,"population":5484367,"borders":1,"letters":7}},
+    {"id":"isl","name":"Islanti","aliases":["Iceland"],"familiarity":3,"values":{"area":103000,"population":392404,"borders":0,"letters":7}},
+    {"id":"gbr","name":"Iso-Britannia","aliases":["Britannia","Englanti","Yhdistynyt kuningaskunta","Yhdistyneet kuningaskunnat","UK","Ison-Britannian ja Pohjois-Irlannin yhdistynyt kuningaskunta","United Kingdom"],"familiarity":3,"values":{"area":242900,"population":69487000,"borders":1,"letters":[12,23]}},
+    {"id":"isr","name":"Israel","aliases":["Israelin valtio"],"familiarity":3,"values":{"area":20770,"population":10122800,"borders":4,"letters":6},"ranges":{"borders":[4,5]}},
+    {"id":"ita","name":"Italia","aliases":["Italian tasavalta","Italy"],"familiarity":3,"values":{"area":301336,"population":58915656,"borders":6,"letters":6}},
+    {"id":"tls","name":"Itä-Timor","aliases":["Timor-Leste","Itä-Timorin demokraattinen tasavalta"],"familiarity":1,"values":{"area":14874,"population":1418517,"borders":1,"letters":8}},
+    {"id":"aut","name":"Itävalta","aliases":["Itävallan tasavalta","Austria"],"familiarity":3,"values":{"area":83871,"population":9208163,"borders":8,"letters":8}},
+    {"id":"jam","name":"Jamaika","aliases":["Jamaica"],"familiarity":3,"values":{"area":10991,"population":2837077,"borders":0,"letters":7}},
+    {"id":"jpn","name":"Japani","aliases":["Japan"],"familiarity":3,"values":{"area":377930,"population":123366734,"borders":0,"letters":6}},
+    {"id":"yem","name":"Jemen","aliases":["Jemenin tasavalta","Yemen"],"familiarity":2,"values":{"area":527968,"population":41773878,"borders":2,"letters":5}},
+    {"id":"jor","name":"Jordania","aliases":["Jordanian hašemiittinen kunigaskunta","Jordan"],"familiarity":2,"values":{"area":89342,"population":11520684,"borders":4,"letters":8},"ranges":{"borders":[4,5]}},
+    {"id":"khm","name":"Kambodža","aliases":["Kambodžan kuningaskunta","Cambodia"],"familiarity":2,"values":{"area":181035,"population":17847982,"borders":3,"letters":8}},
+    {"id":"cmr","name":"Kamerun","aliases":["Kamerunin tasavalta","Cameroon"],"familiarity":2,"values":{"area":475442,"population":29879337,"borders":6,"letters":7}},
+    {"id":"can","name":"Kanada","aliases":["Canada"],"familiarity":3,"values":{"area":9984670,"population":41651653,"borders":1,"letters":6}},
+    {"id":"cpv","name":"Kap Verde","aliases":["Cabo Verde","Kap Verden tasavalta","Cape Verde"],"familiarity":1,"values":{"area":4033,"population":527326,"borders":0,"letters":8}},
+    {"id":"kaz","name":"Kazakstan","aliases":["Kazakstanin tasavalta","Kazakhstan"],"familiarity":2,"values":{"area":2724900,"population":20843754,"borders":5,"letters":9}},
+    {"id":"ken","name":"Kenia","aliases":["Kenian tasavalta","Kenya"],"familiarity":3,"values":{"area":580367,"population":57532493,"borders":5,"letters":5}},
+    {"id":"caf","name":"Keski-Afrikan tasavalta","aliases":["Keski-Afrikka","Central African Republic"],"familiarity":1,"values":{"area":622984,"population":5513282,"borders":6,"letters":21}},
+    {"id":"chn","name":"Kiina","aliases":["Kiinan kansantasavalta","China"],"familiarity":3,"values":{"area":9706961,"population":1406585000,"borders":14,"letters":5}},
+    {"id":"kgz","name":"Kirgisia","aliases":["Kirgisian tasavalta","Kyrgyzstan"],"familiarity":1,"values":{"area":199951,"population":7343064,"borders":4,"letters":8}},
+    {"id":"kir","name":"Kiribati","aliases":["Kiribatin tasavalta"],"familiarity":1,"values":{"area":811,"population":136488,"borders":0,"letters":8}},
+    {"id":"col","name":"Kolumbia","aliases":["Kolumbian tasavalta","Colombia"],"familiarity":3,"values":{"area":1141748,"population":53425635,"borders":5,"letters":8}},
+    {"id":"com","name":"Komorit","aliases":["Komorien liitto","Comoros"],"familiarity":1,"values":{"area":1862,"population":882847,"borders":0,"letters":7}},
+    {"id":"cog","name":"Kongo-Brazzaville","aliases":["Kongo","Kongon tasavalta","Republic of the Congo"],"familiarity":2,"values":{"area":342000,"population":6484437,"borders":5,"letters":[16,15]}},
+    {"id":"cod","name":"Kongon demokraattinen tasavalta","aliases":["Kongo","Kongo-Kinshasa","Zaire","DR Congo"],"familiarity":2,"values":{"area":2344858,"population":112832473,"borders":9,"letters":29}},
+    {"id":"grc","name":"Kreikka","aliases":["Helleenien tasavalta","Greece"],"familiarity":3,"values":{"area":131990,"population":10413962,"borders":4,"letters":7}},
+    {"id":"hrv","name":"Kroatia","aliases":["Kroatian tasavalta","Croatia"],"familiarity":3,"values":{"area":56594,"population":3876200,"borders":5,"letters":7}},
+    {"id":"cub","name":"Kuuba","aliases":["Kuuban tasavalta","Cuba"],"familiarity":3,"values":{"area":109884,"population":10937203,"borders":0,"letters":5}},
+    {"id":"kwt","name":"Kuwait","aliases":["Kuwaitin valtio"],"familiarity":2,"values":{"area":17818,"population":4865298,"borders":2,"letters":6}},
+    {"id":"cyp","name":"Kypros","aliases":["Kyproksen tasavalta","Cyprus"],"familiarity":3,"values":{"area":9251,"population":1370754,"borders":0,"letters":6}},
+    {"id":"lao","name":"Laos","aliases":["Laosin demokraattinen kansantasavalta"],"familiarity":2,"values":{"area":236800,"population":7873046,"borders":5,"letters":4}},
+    {"id":"lva","name":"Latvia","aliases":["Latvian tasavalta"],"familiarity":3,"values":{"area":64559,"population":1847785,"borders":4,"letters":6}},
+    {"id":"lso","name":"Lesotho","aliases":["Lesothon kuningaskunta"],"familiarity":1,"values":{"area":30355,"population":2363325,"borders":1,"letters":7}},
+    {"id":"lbn","name":"Libanon","aliases":["Libanonin tasavalta","Lebanon"],"familiarity":2,"values":{"area":10452,"population":5849421,"borders":2,"letters":7}},
+    {"id":"lbr","name":"Liberia","aliases":["Liberian tasavalta"],"familiarity":1,"values":{"area":111369,"population":5731206,"borders":3,"letters":7}},
+    {"id":"lby","name":"Libya","aliases":["Libyan valtio"],"familiarity":2,"values":{"area":1759540,"population":7458555,"borders":6,"letters":5}},
+    {"id":"lie","name":"Liechtenstein","aliases":["Liechenstein","Liechensteinin ruhtinaskunta"],"familiarity":2,"values":{"area":160,"population":41024,"borders":2,"letters":13}},
+    {"id":"ltu","name":"Liettua","aliases":["Liettuan tasavalta","Lithuania"],"familiarity":3,"values":{"area":65300,"population":2888774,"borders":4,"letters":7}},
+    {"id":"lux","name":"Luxemburg","aliases":["Luxemburgin suurherttuakunta","Luxembourg"],"familiarity":3,"values":{"area":2586,"population":686970,"borders":3,"letters":9}},
+    {"id":"mdg","name":"Madagaskar","aliases":["Madagaskarin tasavalta","Madagascar"],"familiarity":2,"values":{"area":587041,"population":32740678,"borders":0,"letters":10}},
+    {"id":"mwi","name":"Malawi","aliases":["Malawin tasavalta"],"familiarity":1,"values":{"area":118484,"population":22216120,"borders":3,"letters":6}},
+    {"id":"mdv","name":"Malediivit","aliases":["Malediivien tasavalta","Maldives"],"familiarity":2,"values":{"area":300,"population":529676,"borders":0,"letters":10}},
+    {"id":"mys","name":"Malesia","aliases":["Malaysia"],"familiarity":2,"values":{"area":330803,"population":35977838,"borders":3,"letters":7}},
+    {"id":"mli","name":"Mali","aliases":["Malin tasavalta"],"familiarity":2,"values":{"area":1240192,"population":25198821,"borders":7,"letters":4}},
+    {"id":"mlt","name":"Malta","aliases":["Maltan tasavalta"],"familiarity":3,"values":{"area":316,"population":579704,"borders":0,"letters":5}},
+    {"id":"mar","name":"Marokko","aliases":["Marokon kuningaskunta","Morocco"],"familiarity":3,"values":{"area":446550,"population":38430770,"borders":2,"letters":7},"ranges":{"borders":[2,3]}},
+    {"id":"mhl","name":"Marshallinsaaret","aliases":["Marshallinsaarten tasavalta","Marshall Islands"],"familiarity":1,"values":{"area":181,"population":36282,"borders":0,"letters":16}},
+    {"id":"mrt","name":"Mauritania","aliases":["Mauritanian islamilainen tasavalta"],"familiarity":1,"values":{"area":1030700,"population":5315065,"borders":3,"letters":10},"ranges":{"borders":[3,4]}},
+    {"id":"mus","name":"Mauritius","aliases":["Mauritiuksen tasavalta"],"familiarity":1,"values":{"area":2040,"population":1243741,"borders":0,"letters":9}},
+    {"id":"mex","name":"Meksiko","aliases":["Meksikon yhdysvallat","Mexico"],"familiarity":3,"values":{"area":1964375,"population":131946900,"borders":3,"letters":7}},
+    {"id":"fsm","name":"Mikronesia","aliases":["Mikronesian liittovaltio","Micronesia"],"familiarity":1,"values":{"area":702,"population":113683,"borders":0,"letters":10}},
+    {"id":"mda","name":"Moldova","aliases":["Moldovan tasavalta"],"familiarity":2,"values":{"area":33846,"population":2360527,"borders":2,"letters":7}},
+    {"id":"mco","name":"Monaco","aliases":["Monacon ruhtinaskunta"],"familiarity":3,"values":{"area":2.02,"population":38341,"borders":1,"letters":6}},
+    {"id":"mng","name":"Mongolia","aliases":["Mongolian tasavalta"],"familiarity":2,"values":{"area":1564110,"population":3568978,"borders":2,"letters":8}},
+    {"id":"mne","name":"Montenegro","aliases":[],"familiarity":2,"values":{"area":13812,"population":623129,"borders":4,"letters":10},"ranges":{"borders":[4,5]}},
+    {"id":"moz","name":"Mosambik","aliases":["Mosambikin tasavalta","Mozambique"],"familiarity":2,"values":{"area":801590,"population":35631653,"borders":6,"letters":8}},
+    {"id":"mmr","name":"Myanmar","aliases":["Burma","Myanmarin liiton tasavalta","Myanmar (Burma)"],"familiarity":2,"values":{"area":676578,"population":54850648,"borders":5,"letters":7}},
+    {"id":"nam","name":"Namibia","aliases":["Namibian tasavalta"],"familiarity":2,"values":{"area":825615,"population":3092816,"borders":4,"letters":7}},
+    {"id":"nru","name":"Nauru","aliases":["Naurun tasavalta"],"familiarity":1,"values":{"area":21,"population":12025,"borders":0,"letters":5}},
+    {"id":"npl","name":"Nepal","aliases":["Nepalin demokraattinen liittotasavalta"],"familiarity":2,"values":{"area":147181,"population":29618118,"borders":2,"letters":5}},
+    {"id":"nic","name":"Nicaragua","aliases":["Nicaraguan tasavalta"],"familiarity":2,"values":{"area":130373,"population":7007502,"borders":2,"letters":9}},
+    {"id":"ner","name":"Niger","aliases":["Nigerin tasavalta"],"familiarity":1,"values":{"area":1267000,"population":27917831,"borders":7,"letters":5}},
+    {"id":"nga","name":"Nigeria","aliases":["Nigerian liittotasavalta"],"familiarity":3,"values":{"area":923768,"population":237527782,"borders":4,"letters":7}},
+    {"id":"nor","name":"Norja","aliases":["Norjan kuningaskunta","Norway"],"familiarity":3,"values":{"area":323802,"population":5610870,"borders":3,"letters":5}},
+    {"id":"civ","name":"Norsunluurannikko","aliases":["Côte d'Ivoire","Norsunluurannikon tasavalta","Côte d’Ivoire","Ivory Coast"],"familiarity":2,"values":{"area":322463,"population":32711547,"borders":5,"letters":17}},
+    {"id":"omn","name":"Oman","aliases":["Omanin sulttaanikunta"],"familiarity":2,"values":{"area":309500,"population":5494691,"borders":3,"letters":4}},
+    {"id":"pak","name":"Pakistan","aliases":["Pakistanin islamilainen tasavalta"],"familiarity":3,"values":{"area":881912,"population":255219554,"borders":4,"letters":8}},
+    {"id":"plw","name":"Palau","aliases":["Palaun tasavalta"],"familiarity":1,"values":{"area":459,"population":17663,"borders":0,"letters":5}},
+    {"id":"pan","name":"Panama","aliases":["Panaman tasavalta"],"familiarity":2,"values":{"area":75417,"population":4571189,"borders":2,"letters":6}},
+    {"id":"png","name":"Papua-Uusi-Guinea","aliases":["Papua","Papua-Uuden-Guinean Itsenäinen valtio","Papua New Guinea"],"familiarity":2,"values":{"area":462840,"population":10762817,"borders":1,"letters":15}},
+    {"id":"pry","name":"Paraguay","aliases":["Paraguayn tasavalta"],"familiarity":2,"values":{"area":406752,"population":7013078,"borders":3,"letters":8}},
+    {"id":"per","name":"Peru","aliases":["Perun tasavalta"],"familiarity":3,"values":{"area":1285216,"population":34576665,"borders":5,"letters":4}},
+    {"id":"prk","name":"Pohjois-Korea","aliases":["Korea","Korean demokraattinen kansantasavalta","North Korea"],"familiarity":3,"values":{"area":120538,"population":26571036,"borders":3,"letters":12}},
+    {"id":"mkd","name":"Pohjois-Makedonia","aliases":["Makedonia","Pohjois-Makedonian tasavalta","North Macedonia"],"familiarity":2,"values":{"area":25713,"population":1820909,"borders":4,"letters":16},"ranges":{"borders":[4,5]}},
+    {"id":"prt","name":"Portugali","aliases":["Portugalin tasavalta","Portugal"],"familiarity":3,"values":{"area":92090,"population":10804871,"borders":1,"letters":9}},
+    {"id":"pol","name":"Puola","aliases":["Puolan tasavalta","Poland"],"familiarity":3,"values":{"area":312679,"population":36435861,"borders":7,"letters":5}},
+    {"id":"gnq","name":"Päiväntasaajan Guinea","aliases":["Päiväntasaajan Guinean tasavalta","Equatorial Guinea"],"familiarity":1,"values":{"area":28051,"population":1938431,"borders":2,"letters":20}},
+    {"id":"qat","name":"Qatar","aliases":["Qatarin valtio"],"familiarity":3,"values":{"area":11586,"population":2972215,"borders":1,"letters":5}},
+    {"id":"fra","name":"Ranska","aliases":["Ranskan tasavalta","France"],"familiarity":3,"values":{"area":551695,"population":68720337,"borders":8,"letters":6},"ranges":{"borders":[8,11]}},
+    {"id":"rou","name":"Romania","aliases":[],"familiarity":3,"values":{"area":238391,"population":19020271,"borders":5,"letters":7}},
+    {"id":"rwa","name":"Ruanda","aliases":["Ruandan tasavalta","Rwanda"],"familiarity":2,"values":{"area":26338,"population":14569341,"borders":4,"letters":6}},
+    {"id":"swe","name":"Ruotsi","aliases":["Ruotsin kuningaskunta","Sweden"],"familiarity":3,"values":{"area":450295,"population":10596620,"borders":2,"letters":6}},
+    {"id":"kna","name":"Saint Kitts ja Nevis","aliases":["Saint Kitts","Saint Christopherin ja Nevisin federaatio","Saint Kitts and Nevis"],"familiarity":1,"values":{"area":261,"population":46922,"borders":0,"letters":17}},
+    {"id":"lca","name":"Saint Lucia","aliases":["Pyhä Lucia"],"familiarity":1,"values":{"area":616,"population":180149,"borders":0,"letters":10}},
+    {"id":"vct","name":"Saint Vincent ja Grenadiinit","aliases":["Saint Vincent","Saint Vincent and the Grenadines"],"familiarity":1,"values":{"area":389,"population":99924,"borders":0,"letters":25}},
+    {"id":"deu","name":"Saksa","aliases":["Saksan liittotasavalta","Germany"],"familiarity":3,"values":{"area":357114,"population":83491249,"borders":9,"letters":5}},
+    {"id":"slb","name":"Salomonsaaret","aliases":["Solomon Islands"],"familiarity":1,"values":{"area":28896,"population":838645,"borders":0,"letters":13}},
+    {"id":"zmb","name":"Sambia","aliases":["Sambian tasavalta","Zambia"],"familiarity":2,"values":{"area":752612,"population":21913874,"borders":8,"letters":6}},
+    {"id":"wsm","name":"Samoa","aliases":["Samoan itsenäinen valtio"],"familiarity":1,"values":{"area":2842,"population":219306,"borders":0,"letters":5}},
+    {"id":"smr","name":"San Marino","aliases":["San Marinon seesteinen tasavalta"],"familiarity":2,"values":{"area":61,"population":34109,"borders":1,"letters":9}},
+    {"id":"stp","name":"São Tomé ja Príncipe","aliases":["Sao Tome","São Téme ja Príncipe","São Tomé ja Príncipen demokraattinen tasavalta","São Tomé and Príncipe"],"familiarity":1,"values":{"area":964,"population":240254,"borders":0,"letters":17}},
+    {"id":"sau","name":"Saudi-Arabia","aliases":["Saudiarabia","Saudi-Arabian kuningaskunta","Saudi Arabia"],"familiarity":3,"values":{"area":2149690,"population":36973555,"borders":7,"letters":11}},
+    {"id":"sen","name":"Senegal","aliases":["Senegalin tasavalta"],"familiarity":2,"values":{"area":196722,"population":18931966,"borders":5,"letters":7}},
+    {"id":"srb","name":"Serbia","aliases":["Serbian tasavalta"],"familiarity":3,"values":{"area":88361,"population":6549143,"borders":7,"letters":6},"ranges":{"borders":[7,8]}},
+    {"id":"syc","name":"Seychellit","aliases":["Seychellien tasavalta","Seychelles"],"familiarity":1,"values":{"area":452,"population":122730,"borders":0,"letters":10}},
+    {"id":"sle","name":"Sierra Leone","aliases":["Sierra Leonen tasavalta"],"familiarity":1,"values":{"area":71740,"population":8819794,"borders":2,"letters":11}},
+    {"id":"sgp","name":"Singapore","aliases":["Singaporen tasavalta"],"familiarity":2,"values":{"area":710,"population":6111175,"borders":0,"letters":9}},
+    {"id":"svk","name":"Slovakia","aliases":["Slovakian tasavalta"],"familiarity":3,"values":{"area":49037,"population":5413813,"borders":5,"letters":8}},
+    {"id":"svn","name":"Slovenia","aliases":["Slovenian tasavalta"],"familiarity":3,"values":{"area":20273,"population":2130986,"borders":4,"letters":8}},
+    {"id":"som","name":"Somalia","aliases":["Somalian liittotasavalta"],"familiarity":2,"values":{"area":637657,"population":19654739,"borders":3,"letters":7}},
+    {"id":"lka","name":"Sri Lanka","aliases":["Ceylon","Sri Lankan demokraattinen sosialistinen tasavalta"],"familiarity":2,"values":{"area":65610,"population":21756000,"borders":0,"letters":8},"ranges":{"borders":[0,1]}},
+    {"id":"sdn","name":"Sudan","aliases":["Sudanin tasavalta"],"familiarity":2,"values":{"area":1886068,"population":51662147,"borders":7,"letters":5}},
+    {"id":"fin","name":"Suomi","aliases":["Suomen tasavalta","Finland"],"familiarity":3,"values":{"area":338424,"population":5646436,"borders":3,"letters":5}},
+    {"id":"sur","name":"Suriname","aliases":["Surinamen tasavalta"],"familiarity":1,"values":{"area":163820,"population":639850,"borders":2,"letters":8},"ranges":{"borders":[2,3]}},
+    {"id":"che","name":"Sveitsi","aliases":["Helvetia","Sveitsin valaliitto","Switzerland"],"familiarity":3,"values":{"area":41284,"population":9092436,"borders":5,"letters":7}},
+    {"id":"syr","name":"Syyria","aliases":["Syyrian arabitasavalta","Syria"],"familiarity":3,"values":{"area":185180,"population":25620427,"borders":5,"letters":6}},
+    {"id":"tjk","name":"Tadžikistan","aliases":["Tadžikistanin tasavalta","Tajikistan"],"familiarity":1,"values":{"area":143100,"population":10786734,"borders":4,"letters":11}},
+    {"id":"tza","name":"Tansania","aliases":["Tansanian yhdistynyt tasavalta","Tanzania"],"familiarity":2,"values":{"area":945087,"population":70545865,"borders":8,"letters":8}},
+    {"id":"dnk","name":"Tanska","aliases":["Tanskan kuningaskunta","Denmark"],"familiarity":3,"values":{"area":43094,"population":6009169,"borders":1,"letters":6}},
+    {"id":"tha","name":"Thaimaa","aliases":["Siam","Thaimaan kuningaskunta","Thailand"],"familiarity":3,"values":{"area":513120,"population":71619863,"borders":4,"letters":7}},
+    {"id":"tgo","name":"Togo","aliases":["Togon tasavalta"],"familiarity":1,"values":{"area":56785,"population":8591626,"borders":3,"letters":4}},
+    {"id":"ton","name":"Tonga","aliases":["Tongan kuningaskunta"],"familiarity":1,"values":{"area":747,"population":103742,"borders":0,"letters":5}},
+    {"id":"tto","name":"Trinidad ja Tobago","aliases":["Trinidad","Trinidadin ja Tobagon tasavalta","Trinidad and Tobago"],"familiarity":1,"values":{"area":5130,"population":1367764,"borders":0,"letters":16}},
+    {"id":"tcd","name":"Tšad","aliases":["Tšadin tasavalta","Chad"],"familiarity":1,"values":{"area":1284000,"population":21003705,"borders":6,"letters":4}},
+    {"id":"cze","name":"Tšekki","aliases":["Tšekinmaa","Tšekin tasavalta","Czechia"],"familiarity":3,"values":{"area":78865,"population":10886878,"borders":4,"letters":6}},
+    {"id":"tun","name":"Tunisia","aliases":["Tunisian tasavalta"],"familiarity":3,"values":{"area":163610,"population":12348573,"borders":2,"letters":7}},
+    {"id":"tur","name":"Turkki","aliases":["Turkin tasavalta","Türkiye"],"familiarity":3,"values":{"area":783562,"population":85878556,"borders":8,"letters":6}},
+    {"id":"tkm","name":"Turkmenistan","aliases":[],"familiarity":1,"values":{"area":488100,"population":7618847,"borders":4,"letters":12}},
+    {"id":"tuv","name":"Tuvalu","aliases":[],"familiarity":1,"values":{"area":26,"population":9492,"borders":0,"letters":6}},
+    {"id":"uga","name":"Uganda","aliases":["Ugandan tasavalta"],"familiarity":2,"values":{"area":241550,"population":51384894,"borders":5,"letters":6}},
+    {"id":"ukr","name":"Ukraina","aliases":["Ukraine"],"familiarity":3,"values":{"area":603500,"population":38980376,"borders":7,"letters":7}},
+    {"id":"hun","name":"Unkari","aliases":["Hungary"],"familiarity":3,"values":{"area":93028,"population":9514251,"borders":7,"letters":6}},
+    {"id":"ury","name":"Uruguay","aliases":["Uruguayn itäinen tasavalta"],"familiarity":2,"values":{"area":181034,"population":3384688,"borders":2,"letters":7}},
+    {"id":"nzl","name":"Uusi-Seelanti","aliases":["Aotearoa","New Zealand"],"familiarity":3,"values":{"area":270467,"population":5324700,"borders":0,"letters":12}},
+    {"id":"uzb","name":"Uzbekistan","aliases":["Uzbekistanin tasavalta"],"familiarity":2,"values":{"area":447400,"population":37053428,"borders":5,"letters":10}},
+    {"id":"blr","name":"Valko-Venäjä","aliases":["Valkovenäjä","Valko-Venäjän tasavalta","Belarus"],"familiarity":3,"values":{"area":207600,"population":9085991,"borders":5,"letters":11}},
+    {"id":"vut","name":"Vanuatu","aliases":["Vanuatun tasavalta"],"familiarity":1,"values":{"area":12189,"population":335169,"borders":0,"letters":7}},
+    {"id":"vat","name":"Vatikaani","aliases":["Vatikaanivaltio","Pyhä istuin","Vatikaanin kaupunkivaltio","Vatican City"],"familiarity":3,"values":{"area":0.44,"population":1000,"borders":1,"letters":9}},
+    {"id":"ven","name":"Venezuela","aliases":["Venezuelan bolivariaainen tasavalta"],"familiarity":2,"values":{"area":916445,"population":28516896,"borders":3,"letters":9}},
+    {"id":"rus","name":"Venäjä","aliases":["Venäjän federaatio","Russia"],"familiarity":3,"values":{"area":17098242,"population":143513328,"borders":14,"letters":6}},
+    {"id":"vnm","name":"Vietnam","aliases":["Vietnamin sosialistinen tasavalta"],"familiarity":3,"values":{"area":331212,"population":101598527,"borders":3,"letters":7}},
+    {"id":"est","name":"Viro","aliases":["Eesti","Viron tasavalta","Estonia"],"familiarity":3,"values":{"area":45227,"population":1366475,"borders":2,"letters":4}},
+    {"id":"usa","name":"Yhdysvallat","aliases":["USA","Amerikka","Amerikan yhdysvallat","US","Jenkit","United States"],"familiarity":3,"values":{"area":9372610,"population":341784857,"borders":2,"letters":11}},
+    {"id":"zwe","name":"Zimbabwe","aliases":["Zimbabwen tasavalta"],"familiarity":2,"values":{"area":390757,"population":16950795,"borders":4,"letters":8}}
+  ]
+}

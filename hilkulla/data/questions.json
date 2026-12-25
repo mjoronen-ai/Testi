@@ -1,0 +1,21 @@
+[
+  { "id": "area-min", "dataset": "countries", "metric": "area", "direction": "min", "difficulty": 2, "thresholds": "auto", "text": "Nimeä maa, jonka pinta-ala on vähintään {raja}." },
+  { "id": "area-classic", "dataset": "countries", "metric": "area", "direction": "min", "difficulty": 2, "thresholds": [350000], "text": "Nimeä maa, jonka pinta-ala on vähintään {raja}." },
+  { "id": "area-max", "dataset": "countries", "metric": "area", "direction": "max", "difficulty": 2, "thresholds": "auto", "text": "Nimeä maa, jonka pinta-ala on enintään {raja}." },
+  { "id": "population-min", "dataset": "countries", "metric": "population", "direction": "min", "difficulty": 1, "thresholds": "auto", "text": "Nimeä maa, jossa asuu vähintään {raja}." },
+  { "id": "population-classic", "dataset": "countries", "metric": "population", "direction": "min", "difficulty": 1, "thresholds": [5000000], "text": "Nimeä maa, jossa asuu vähintään {raja}." },
+  { "id": "population-max", "dataset": "countries", "metric": "population", "direction": "max", "difficulty": 2, "thresholds": "auto", "text": "Nimeä maa, jossa asuu enintään {raja}." },
+  { "id": "borders-min", "dataset": "countries", "metric": "borders", "direction": "min", "difficulty": 2, "thresholds": "auto", "text": "Nimeä maa, jolla on vähintään {raja}." },
+  { "id": "borders-max", "dataset": "countries", "metric": "borders", "direction": "max", "difficulty": 1, "thresholds": [1, 2], "text": "Nimeä maa, jolla on enintään {raja}." },
+  { "id": "letters-min", "dataset": "countries", "metric": "letters", "direction": "min", "difficulty": 2, "thresholds": "auto", "text": "Nimeä maa, jonka suomenkielisessä nimessä on vähintään {raja}." },
+  { "id": "letters-max", "dataset": "countries", "metric": "letters", "direction": "max", "difficulty": 2, "thresholds": [4, 5, 6], "text": "Nimeä maa, jonka suomenkielisessä nimessä on enintään {raja}." },
+  { "id": "speakers-classic", "dataset": "languages", "metric": "speakers", "direction": "min", "difficulty": 1, "thresholds": [10000000], "text": "Nimeä kieli, jota puhuu vähintään {raja}." },
+  { "id": "speakers-min", "dataset": "languages", "metric": "speakers", "direction": "min", "difficulty": 2, "thresholds": "auto", "text": "Nimeä kieli, jota puhuu vähintään {raja}." },
+  { "id": "speakers-max", "dataset": "languages", "metric": "speakers", "direction": "max", "difficulty": 3, "thresholds": [3000000, 8000000], "text": "Nimeä kieli, jota puhuu enintään {raja}." },
+  { "id": "atomic-min", "dataset": "elements", "metric": "number", "direction": "min", "difficulty": 1, "thresholds": "auto", "text": "Nimeä alkuaine, jonka järjestysluku on vähintään {raja}." },
+  { "id": "atomic-classic", "dataset": "elements", "metric": "number", "direction": "min", "difficulty": 2, "thresholds": [50], "text": "Nimeä alkuaine, jonka järjestysluku on vähintään {raja}." },
+  { "id": "atomic-max", "dataset": "elements", "metric": "number", "direction": "max", "difficulty": 1, "thresholds": "auto", "text": "Nimeä alkuaine, jonka järjestysluku on enintään {raja}." },
+  { "id": "melting-min", "dataset": "elements", "metric": "melting", "direction": "min", "difficulty": 3, "thresholds": "auto", "text": "Nimeä alkuaine, jonka sulamispiste on vähintään {raja}." },
+  { "id": "melting-classic", "dataset": "elements", "metric": "melting", "direction": "min", "difficulty": 3, "thresholds": [1000], "text": "Nimeä alkuaine, jonka sulamispiste on vähintään {raja}." },
+  { "id": "melting-max", "dataset": "elements", "metric": "melting", "direction": "max", "difficulty": 3, "thresholds": "auto", "text": "Nimeä alkuaine, jonka sulamispiste on enintään {raja}." }
+]

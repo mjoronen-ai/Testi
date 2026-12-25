@@ -1,0 +1,17 @@
+/** Rebuilds data/datasets/. Run all with `npm run data`, or name some: `npm run data -- countries`. */
+import { buildCountries } from "./countries.ts";
+import { buildElements } from "./elements.ts";
+import { buildLanguages } from "./languages.ts";
+
+const builders: Record<string, () => Promise<void>> = {
+  countries: buildCountries,
+  languages: buildLanguages,
+  elements: buildElements,
+};
+
+const wanted = process.argv.slice(2).filter((a) => !a.startsWith("--"));
+for (const name of wanted.length ? wanted : Object.keys(builders)) {
+  const build = builders[name];
+  if (!build) throw new Error(`unknown dataset ${name}; known: ${Object.keys(builders).join(", ")}`);
+  await build();
+}
