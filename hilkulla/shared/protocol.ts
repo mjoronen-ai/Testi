@@ -85,6 +85,8 @@ export type SubmitReply =
   | { kind: "otherDataset"; name: string; as: string[]; wanted: string }
   | { kind: "excluded"; name: string; reason: string }
   | { kind: "noData"; name: string }
+  /** Raise contest: this answer has been given already. */
+  | { kind: "used"; name: string }
   | { kind: "declined" }
   | { kind: "closed" };
 
@@ -112,6 +114,8 @@ export interface QuestionView {
   direction: "min" | "max";
   dataset: string;
   definition: string | null;
+  /** The raise contest round. */
+  contest: boolean;
 }
 
 export interface Breakdown {
@@ -139,6 +143,27 @@ export interface TopicView {
   golden: number;
   /** The last round in which a golden jump can be used. */
   lastChance: boolean;
+}
+
+/** The raise contest as the host screen sees it. */
+export interface RaiseView {
+  /** -1 while the rules are shown, then 0 to 4. */
+  level: number;
+  bars: string[];
+  points: number[];
+  contenders: { id: string; cleared: number; misses: number; out: boolean }[];
+  /** After a height: everyone who was at it jumps at once. */
+  jumps: {
+    playerId: string;
+    ok: boolean;
+    /** What they answered; for one who cleared nothing, the last miss, or null. */
+    answer: string | null;
+    value: string | null;
+  }[] | null;
+  /** How far into the jumps we are. */
+  elapsedMs: number;
+  source: { name: string; date: string };
+  definition: string;
 }
 
 export interface RevealAttempt {
@@ -228,6 +253,7 @@ export interface HostView {
   topic: TopicView | null;
   /** Golden jumps in the round being answered. */
   golden: number;
+  raise: RaiseView | null;
   reveal: RevealView | null;
   unrecognized: { id: number; playerId: string; text: string }[];
   standings: Standing[];
@@ -264,6 +290,23 @@ export interface PlayerView {
   } | null;
   /** My golden jump is on in this round. */
   golden: boolean;
+  /** Set while the round is the raise contest. */
+  raise: {
+    level: number;
+    levels: number;
+    /** This height's bar and what it is worth. */
+    bar: string;
+    worth: number;
+    cleared: number;
+    misses: number;
+    /** Dropped out, at this height or earlier; or joined too late to take part. */
+    state: "in" | "out" | "watching";
+    /** False until the jumps of a height have been seen on the big screen. */
+    seen: boolean;
+    /** Answers that cannot be given again. */
+    used: string[];
+    points: number;
+  } | null;
   answer: {
     state: "open" | "confirm" | "accepted" | "out";
     accepted: string | null;

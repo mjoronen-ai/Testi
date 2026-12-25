@@ -9,6 +9,7 @@ import { Button } from "../ui/common.tsx";
 import { Answer } from "./Answer.tsx";
 import { Audience } from "./Audience.tsx";
 import { Join, type Profile } from "./Join.tsx";
+import { Raise } from "./Raise.tsx";
 import { Topic } from "./Topic.tsx";
 import "../styles/player.css";
 
@@ -209,6 +210,8 @@ function Game({ view, remainingMs, socket, onEdit, onLeave }: {
   if (phase === "topic" && view.topic) {
     return <Topic key={view.topic.number} view={view} socket={socket} remainingMs={remainingMs} />;
   }
+
+  if (view.raise) return <Raise view={view} socket={socket} header={header} />;
 
   if (phase === "question") {
     return (

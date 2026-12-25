@@ -12,14 +12,18 @@ interface Message {
   sub?: string;
 }
 
-function messageFor(reply: SubmitReply): Message | null {
+function messageFor(reply: SubmitReply, contest: boolean): Message | null {
   switch (reply.kind) {
-    case "rejected":
+    case "rejected": {
+      // In the raise contest a miss costs no points, but the third one costs the place.
+      const left = contest ? fi.raise.missesLeft : fi.player.attemptsLeft;
       return {
         tone: "bad",
         text: fi.player.rejected[reply.direction](reply.name),
-        sub: reply.attemptsLeft > 0 ? fi.player.attemptsLeft(reply.attemptsLeft) : undefined,
+        sub: reply.attemptsLeft > 0 ? left(reply.attemptsLeft) : undefined,
       };
+    }
+    case "used": return { tone: "warn", text: fi.raise.alreadyUsed(reply.name) };
     case "repeat": return { tone: "warn", text: fi.player.repeat(reply.name) };
     case "notFound": return { tone: "warn", text: fi.player.notFound };
     case "otherDataset": return { tone: "warn", text: fi.player.otherDataset(reply.name, reply.as, reply.wanted) };
@@ -44,6 +48,7 @@ export function Answer({ view, socket, remainingMs }: { view: PlayerView; socket
   const input = useRef<HTMLInputElement>(null);
   const question = view.question!;
   const answer = view.answer!;
+  const raise = view.raise;
 
   useEffect(() => {
     input.current?.focus();
@@ -53,7 +58,7 @@ export function Answer({ view, socket, remainingMs }: { view: PlayerView; socket
     setBusy(false);
     if (!ack.ok) return setMessage({ tone: "warn", text: fi.player.tooFast });
     const { reply } = ack;
-    setMessage(messageFor(reply));
+    setMessage(messageFor(reply, raise !== null));
     if (reply.kind === "rejected" || reply.kind === "accepted") {
       setText("");
       navigator.vibrate?.(reply.kind === "rejected" ? [80, 60, 80] : 40);
@@ -78,6 +83,12 @@ export function Answer({ view, socket, remainingMs }: { view: PlayerView; socket
   return (
     <div className="screen answer">
       {remainingMs !== null && <Countdown remainingMs={remainingMs} />}
+      {raise && (
+        <p className="raise-level">
+          {fi.raise.level(raise.level + 1, raise.levels)} · {fi.raise.worth(raise.worth)}
+          {raise.misses > 0 && <span className="raise-misses"> · {fi.raise.misses(raise.misses)}</span>}
+        </p>
+      )}
       <p className="question-text">{question.text}</p>
       {question.definition && <p className="definition">{question.definition}</p>}
       {question.double && <p className="badge">{fi.common.double}</p>}
@@ -137,8 +148,11 @@ export function Answer({ view, socket, remainingMs }: { view: PlayerView; socket
         </div>
       )}
 
-      {answer.rejected.length > 0 && answer.state !== "accepted" && (
+      {!raise && answer.rejected.length > 0 && answer.state !== "accepted" && (
         <p className="tried">{fi.player.tried} {answer.rejected.join(", ")}</p>
+      )}
+      {raise && raise.used.length > 0 && answer.state !== "accepted" && (
+        <p className="tried">{fi.raise.used} {raise.used.join(", ")}</p>
       )}
 
       {(answer.state === "accepted" || answer.state === "out") && (

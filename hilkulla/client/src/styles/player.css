@@ -131,3 +131,12 @@ body { background: var(--chalk); }
 }
 .golden-button:active { transform: translateY(5px); box-shadow: 0 2px 0 var(--ink); }
 .golden-badge { font-weight: 800; background: var(--sun); border: 3px solid var(--ink); border-radius: 10px; padding: 8px 12px; text-align: center; }
+
+/* ---------- the raise contest ---------- */
+.raise-title { font: 900 40px/1 var(--display); text-transform: uppercase; text-align: center; background: var(--sun); border: 3px solid var(--ink); border-radius: 12px; padding: 6px; }
+.raise-rules { display: grid; gap: 6px; list-style: none; font-weight: 700; }
+.raise-rules li { background: var(--paper); border: 2px solid var(--ink); border-radius: 8px; padding: 6px 10px; }
+.raise-level { font: 900 20px/1.1 var(--display); text-transform: uppercase; }
+.raise-misses { color: var(--bad); }
+.raise-watch .hero { align-self: center; }
+.raise-watch .outcome-line { text-align: center; }

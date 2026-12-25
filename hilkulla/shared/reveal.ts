@@ -58,3 +58,13 @@ export function revealTimeline(rejected: number, groups: number): RevealTimeline
 
 export const jumpDuration = (timeline: RevealTimeline, index: number) =>
   index === timeline.jumpAt.length - 1 ? timeline.bestMs : timeline.jumpMs;
+
+/* ---------- the raise contest ---------- */
+
+/** The rules and the question, before the first bar. */
+export const RAISE_INTRO_MS = 8000;
+export const RAISE_ANSWER_MS = 20_000;
+/** Everybody jumps at once, after each height. */
+export const RAISE_JUMP_MS = 3500;
+/** By now the jumps have been seen, and the phones may say how it went. */
+export const RAISE_SEEN_MS = 1800;

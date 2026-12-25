@@ -1,11 +1,12 @@
 /**
- * npm run bots -- 30            load test: own server, 30 bots, a five-round game, timings
+ * npm run bots -- 30            load test: own server, 30 bots, a ten-round game, timings
  * npm run bots -- 30 ABCD       30 bots join room ABCD on a running server and play along
  * npm run bots -- 30 ABCD --url http://192.168.1.10:3000
  */
 import { performance } from "node:perf_hooks";
 import { parseArgs } from "node:util";
 import { io } from "socket.io-client";
+import { raiseRoundFor } from "../server/core/raise.ts";
 import { createApp } from "../server/src/app.ts";
 import { loadContent } from "../server/src/data-loader.ts";
 import type { HostView, PlayerView } from "../shared/protocol.ts";
@@ -18,6 +19,8 @@ const { values, positionals } = parseArgs({
 const count = Math.min(50, Math.max(1, Number(positionals[0]) || 30));
 const code = positionals[1]?.toUpperCase();
 const content = loadContent();
+/** Long enough to have a raise contest in the middle. */
+const ROUNDS = 10;
 
 /** Any entity of the asked kind; some will clear the bar and some will not. */
 function guess(view: PlayerView): string {
@@ -34,14 +37,15 @@ function play(bot: Bot, delayMs: () => number, timings: number[]) {
   bot.onView = async (view) => {
     bot.handleTopic(view);
     const round = view.question?.id;
-    if (view.phase !== "answering" || round === undefined || round === answered) return;
+    // Who has dropped out of the raise contest has nothing to answer.
+    if (view.phase !== "answering" || !view.answer || round === undefined || round === answered) return;
     answered = round;
     await sleep(delayMs());
     for (let attempt = 0; attempt < 3; attempt++) {
       const before = performance.now();
       const reply = await bot.submit(guess(view)).catch(() => null);
       timings.push(performance.now() - before);
-      if (reply?.kind !== "rejected") break;
+      if (reply?.kind !== "rejected" && reply?.kind !== "used") break;
       await sleep(300 + Math.random() * 500);
     }
   };
@@ -110,11 +114,37 @@ async function loadTest() {
 
   await command({
     type: "settings",
-    settings: { rounds: 5, answerSeconds: 20, difficulty: "mixed", categories: [], doubleLast: true, practice: false },
+    settings: { rounds: ROUNDS, answerSeconds: 20, difficulty: "mixed", categories: [], doubleLast: true, practice: false },
   });
   await command({ type: "start" });
   const phaseChange: number[] = [];
-  for (let round = 1; round <= 5; round++) {
+
+  /** The raise contest: heights until the last one, or until every bot has dropped out. */
+  async function contest(round: number) {
+    await until((v) => v.phase === "question" && v.raise !== null, "korotuskisa");
+    await command({ type: "next" });
+    let heights = 0;
+    while (view!.phase !== "scoreboard") {
+      await until((v) => v.phase === "answering" && v.raise!.level === heights, `rima ${heights + 1}`);
+      await Promise.race([until((v) => v.phase === "reveal", "hypyt").catch(() => {}), sleep(5000)]);
+      if (view!.phase === "answering") await command({ type: "next" });
+      await until((v) => v.phase === "reveal", "hypyt");
+      const stops = bots.map((bot) => bot.clapAlong());
+      await sleep(1000);
+      stops.forEach((stop) => stop());
+      await command({ type: "next" });
+      heights++;
+      await until((v) => v.phase === "scoreboard" || (v.phase === "answering" && v.raise!.level === heights), "seuraava rima");
+    }
+    console.log(`Kierros ${round}/${ROUNDS} valmis (korotuskisa, ${heights} rimaa).`);
+  }
+
+  for (let round = 1; round <= ROUNDS; round++) {
+    if (round === raiseRoundFor(ROUNDS)) {
+      await contest(round);
+      await command({ type: "next" });
+      continue;
+    }
     // Give the bots a moment with the topic, then go on to the question.
     await until((v) => v.phase === "topic", `aihe ${round}`);
     await sleep(500);
@@ -139,7 +169,7 @@ async function loadTest() {
     await command({ type: "next" }); // to the end of the show
     await command({ type: "next" });
     await until((v) => v.phase === "scoreboard", "tilanne");
-    console.log(`Kierros ${round}/5 valmis.`);
+    console.log(`Kierros ${round}/${ROUNDS} valmis.`);
     await command({ type: "next" });
   }
   await until((v) => v.phase === "podium", "palkintokoroke");
@@ -149,7 +179,7 @@ async function loadTest() {
   console.log(`Vastauksen kuittaus:       mediaani ${ms(percentile(timings, 0.5))}, 95 % ${ms(percentile(timings, 0.95))}, pisin ${ms(percentile(timings, 1))}`);
   console.log(`Vaiheenvaihto kaikille:    pisin ${ms(percentile(phaseChange, 1))}`);
   console.log(`Palvelimen viive (silmukka): 95 % ${ms(percentile(lag, 0.95))}, pisin ${ms(percentile(lag, 1))}`);
-  const smooth = percentile(timings, 0.95) < 200 && percentile(phaseChange, 1) < 500 && timings.length >= count * 5;
+  const smooth = percentile(timings, 0.95) < 200 && percentile(phaseChange, 1) < 500 && timings.length >= count * (ROUNDS - 1);
   console.log(smooth ? "\nPeli pysyi sulavana." : "\nPeli EI pysynyt sulavana.");
 
   for (const bot of bots) bot.close();

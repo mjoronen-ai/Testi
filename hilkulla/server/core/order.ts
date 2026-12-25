@@ -2,7 +2,7 @@
  * The order of the reveal: who is shown when. The host screen follows it, and each phone is
  * told its own result only after its own jump has been seen.
  */
-import { jumpDuration, REJECT_MS, revealTimeline, SEEN_MARGIN_MS } from "../../shared/reveal.ts";
+import { jumpDuration, RAISE_SEEN_MS, REJECT_MS, revealTimeline, SEEN_MARGIN_MS } from "../../shared/reveal.ts";
 import type { Content } from "./content.ts";
 import type { Game, Round } from "./game.ts";
 
@@ -87,6 +87,8 @@ export const showElapsed = (game: Game, now: number) =>
 export function nextResultAt(game: Game, content: Content, now: number): number | null {
   if (game.phase !== "reveal" || game.revealDone || game.pausedMs !== null) return null;
   const elapsed = showElapsed(game, now);
-  const ahead = [...resultMoments(game, content).values()].filter((at) => at > elapsed);
+  // In the raise contest everyone jumps at once.
+  const moments = game.round!.raise ? [RAISE_SEEN_MS] : [...resultMoments(game, content).values()];
+  const ahead = moments.filter((at) => at > elapsed);
   return ahead.length > 0 ? game.round!.revealStartedAt + Math.min(...ahead) : null;
 }

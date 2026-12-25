@@ -13,4 +13,8 @@ for (const q of content.questions) {
   const bars = q.thresholds === "auto" ? barCandidates(dataset, q).map((c) => c.bar) : q.thresholds;
   console.log(`${q.id.padEnd(22)} ${q.thresholds === "auto" ? "auto  " : "manual"} ${bars.map((b) => formatThreshold(b, metric)).join(" | ")}`);
 }
-console.log(`\nOK: ${content.datasets.size} aineistoa, ${entities} kohdetta, ${content.questions.length} kysymysmallia.`);
+for (const r of content.raises ?? []) {
+  const metric = metricOf(content.datasets.get(r.dataset)!.dataset, r.metric);
+  console.log(`${r.id.padEnd(22)} korotus ${r.bars.map((b) => formatThreshold(b, metric)).join(" → ")}`);
+}
+console.log(`\nOK: ${content.datasets.size} aineistoa, ${entities} kohdetta, ${content.questions.length} kysymysmallia, ${content.raises?.length ?? 0} korotuskisaa.`);

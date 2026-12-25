@@ -19,7 +19,12 @@ export default defineConfig({
     cwd: root,
     url: `http://127.0.0.1:${PORT}/healthz`,
     reuseExistingServer: false,
-    env: { PORT: String(PORT), NO_OPEN: "1", HILKULLA_QUESTIONS: path.join(here, "fixtures/questions.json") },
+    env: {
+      PORT: String(PORT),
+      NO_OPEN: "1",
+      HILKULLA_QUESTIONS: path.join(here, "fixtures/questions.json"),
+      HILKULLA_RAISES: path.join(here, "fixtures/raise.json"),
+    },
     timeout: 60_000,
   },
 });

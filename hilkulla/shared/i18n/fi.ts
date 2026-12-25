@@ -116,6 +116,32 @@ export const fi = {
     badge: "Kultahyppy – pisteet tuplana",
   },
 
+  raise: {
+    title: "Korotuskisa",
+    intro: "Sama kysymys, viisi nousevaa rimaa.",
+    rules: [
+      "20 sekuntia rimaa kohti. Nopeus ei vaikuta.",
+      "Sama vastaus kelpaa vain kerran.",
+      "Kolmas huti tai ajan loppuminen pudottaa.",
+    ],
+    level: (n: number, of: number) => `Rima ${n}/${of}`,
+    worth: (points: number) => `${points} p`,
+    misses: (n: number) => (n === 1 ? "1 huti" : `${n} hutia`),
+    missesLeft: (n: number) => (n === 1 ? "Seuraava huti pudottaa." : `Vielä ${n} hutia, niin putoat.`),
+    used: "Käytetyt:",
+    alreadyUsed: (name: string) => `${name} on jo käytetty. Valitse toinen.`,
+    out: "Putosit. Siirry katsomoon taputtamaan!",
+    watching: "Korotuskisa on kesken. Taputa muille!",
+    stand: "Katsomossa",
+    cleared: "Yli!",
+    fell: "Putosi",
+    youFell: "Putosit",
+    noAnswer: "Aika loppui",
+    summary: (cleared: number, of: number) => `Ylitit ${cleared}/${of} rimaa`,
+    nextBar: (bar: string) => `Seuraava rima: ${bar}`,
+    over: "Kisa on ohi!",
+  },
+
   reveal: {
     atLeast: "vähintään",
     atMost: "enintään",

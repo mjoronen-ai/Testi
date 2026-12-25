@@ -57,6 +57,18 @@ Tekniset ja suunnittelulliset ratkaisut sekä poikkeamat määrittelystä, lyhyi
 - **Kultahyppääjät pysyvät salassa paljastukseen asti**: päälaite saa vain lukumäärän, ja puhelin vain oman tietonsa. Paljastuksessa hahmo on kultainen ja nimen edessä on tähti, jotta väri ei ole ainoa merkki.
 - **”Ohita kysymys” pysyy samassa aiheessa**, jos siinä on vielä kysymättömiä kysymyksiä.
 
+## Korotuskisa
+
+- **Milloin**: 10 kierroksen pelin 5. ja 15 kierroksen pelin 8. kierros. Se korvaa tavallisen kierroksen: ei aiheen valintaa, ei kultahyppyä eikä tuplausta. 5 kierroksen pelissä sitä ei ole, eikä silloin, kun valituissa aihealueissa ei ole yhtään korotuskysymystä.
+- **Kysymykset** ovat tiedostossa `data/raise.json` taulukkosi rimoilla. Tarkistin, että tuttujen vastausten määrät täsmäävät aineiston kanssa, ja käynnistystarkistus vaatii ylimmän riman yli vähintään viisi tuttua.
+- **”Samaa vastausta ei saa käyttää kahdesti”** koskee pelaajan omia vastauksia, sekä osumia että huteja. Käytetyn kirjoittaminen uudelleen ei maksa mitään.
+- **Hutit**: kaksi ensimmäistä eivät maksa pisteitä, kolmas pudottaa. Ajan loppuminen pudottaa.
+- **Osallistujat** ovat ne, jotka ovat yhteydessä ensimmäisen riman auetessa. Myöhemmin liittyvä katsoo ja taputtaa. Katkennutta puhelinta odotetaan koko riman aika, koska putoaminen on lopullista.
+- **Pisteet** kirjataan vasta kisan lopussa. Siksi ”Ohita kysymys” voi aloittaa koko kisan alusta toisella kysymyksellä ilman, että kukaan hyötyy tai häviää.
+- **Palkintoihin** (niukin, nopein ja niin edelleen) korotuskisa ei vaikuta, koska sitä ei pisteytetä niukkuuden tai nopeuden mukaan.
+- **Hypyt** näkyvät päälaitteella 3,5 sekuntia: jokaisella on oma kaistansa ja rimansa. Yli 12 hyppääjällä kaistat ovat tiiviit, ja kun rivejä on yli kolme, kaistalla näkyvät vain merkki (✓ tai ✕) ja nimi. Puhelin saa oman tuloksensa 1,8 sekunnin kohdalla, hypyn jälkeen.
+- **Tunnistamattomat** vastaukset menevät lokiin, mutta niitä ei voi yhdistää kisan aikana: rima on ratkennut ennen kuin isäntä ehtisi.
+
 ## Pisteytys (poikkeamat luvun 4 kaavasta)
 
 Satunnaistestit löysivät kaksi kohtaa, joissa kaava rikkoi omat sääntönsä:

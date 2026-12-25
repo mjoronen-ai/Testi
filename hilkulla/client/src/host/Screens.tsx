@@ -16,7 +16,7 @@ const CARD_CHROME = 92;
  * As big as the players allow: the number of rows that gives the largest characters in the
  * space that is left under the question. The space is measured, since questions wrap.
  */
-function useAthleteSize(players: number) {
+export function useAthleteSize(players: number) {
   const [space, setSpace] = useState<{ width: number; height: number } | null>(null);
   const observer = useRef<ResizeObserver | null>(null);
   const ref = useCallback((list: HTMLUListElement | null) => {
@@ -37,13 +37,15 @@ function useAthleteSize(players: number) {
   return { ref, style: { "--card": `${Math.floor(best.card)}px`, "--figure": `${Math.floor(best.figure)}px` } as CSSProperties };
 }
 
-function RoundHeader({ view }: { view: HostView }) {
+export function RoundHeader({ view }: { view: HostView }) {
   const q = view.question!;
   return (
     <header className="round-header">
       <span className="round">{q.practice ? fi.common.practice : fi.common.round(q.number, q.total)}</span>
       <span className="dataset">{q.dataset}</span>
       {q.double && <span className="badge">{fi.common.double}</span>}
+      {q.contest && <span className="badge">{fi.raise.title}</span>}
+      {view.raise && view.raise.level >= 0 && <span className="round">{fi.raise.level(view.raise.level + 1, view.raise.bars.length)}</span>}
       {view.golden > 0 && <span className="golden-count">★ {fi.topic.goldenCount(view.golden)}</span>}
     </header>
   );

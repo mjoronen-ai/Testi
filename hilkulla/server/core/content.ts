@@ -1,12 +1,15 @@
 /** Validates datasets and questions and indexes them. Fails loudly, at startup. */
 import { z } from "zod";
-import { DatasetSchema, QuestionSchema, type Dataset, type Question } from "../../shared/data.ts";
+import { DatasetSchema, QuestionSchema, RaiseSchema, type Dataset, type Question, type RaiseQuestion } from "../../shared/data.ts";
 import { buildIndex, type MatchIndex } from "./match.ts";
+import { RAISE_FAMILIAR_AT_TOP } from "./raise.ts";
 import { barCandidates, qualifiers } from "./threshold.ts";
 
 export interface Content {
   datasets: ReadonlyMap<string, MatchIndex>;
   questions: readonly Question[];
+  /** Without any, there is no raise contest. */
+  raises?: readonly RaiseQuestion[];
 }
 
 export class ContentError extends Error {
@@ -44,7 +47,23 @@ function checkDataset(data: Dataset, problems: string[]) {
   }
 }
 
-export function createContent(rawDatasets: { file: string; json: unknown }[], rawQuestions: unknown): Content {
+function checkRaises(raises: RaiseQuestion[], datasets: Content["datasets"], problems: string[]) {
+  for (const r of raises) {
+    const where = `raise.json/${r.id}`;
+    const data = datasets.get(r.dataset)?.dataset;
+    const metric = data?.metrics.find((m) => m.id === r.metric);
+    if (!data || !metric) {
+      problems.push(`${where}: aineistoa tai mittaria ${r.dataset}.${r.metric} ei ole`);
+      continue;
+    }
+    const rising = r.direction === "min" ? (a: number, b: number) => b > a : (a: number, b: number) => b < a;
+    if (!r.bars.every((bar, i) => i === 0 || rising(r.bars[i - 1]!, bar))) problems.push(`${where}: rimat eivät kiristy`);
+    const top = qualifiers(data, metric, r.direction, r.bars.at(-1)!).filter((x) => x.entity.familiarity === 3).length;
+    if (top < RAISE_FAMILIAR_AT_TOP) problems.push(`${where}: ylimmän riman yli on vain ${top} tuttua vastausta`);
+  }
+}
+
+export function createContent(rawDatasets: { file: string; json: unknown }[], rawQuestions: unknown, rawRaises: unknown = []): Content {
   const problems: string[] = [];
   const datasets = new Map<string, MatchIndex>();
 
@@ -84,6 +103,11 @@ export function createContent(rawDatasets: { file: string; json: unknown }[], ra
     }
   }
 
+  const parsedRaises = z.array(RaiseSchema).safeParse(rawRaises);
+  if (!parsedRaises.success) problems.push(...describe("raise.json", parsedRaises.error));
+  const raises = parsedRaises.success ? parsedRaises.data : [];
+  checkRaises(raises, datasets, problems);
+
   if (problems.length) throw new ContentError(problems);
-  return { datasets, questions };
+  return { datasets, questions, raises };
 }

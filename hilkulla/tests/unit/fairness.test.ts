@@ -21,7 +21,8 @@ function play(seed: number, difficulty: Difficulty, chosen: string[]) {
   let now = 0;
   G.start(game, content, now);
   while (game.phase !== "podium") {
-    if (game.phase === "question") asked.push({ question: game.round!.question, bar: game.round!.bar });
+    // The raise contest has its own, fixed bars and its own rule.
+    if (game.phase === "question" && !game.round!.raise) asked.push({ question: game.round!.question, bar: game.round!.bar });
     G.next(game, content, (now += 1000));
   }
   return asked;
@@ -35,7 +36,8 @@ describe("three thousand simulated games", () => {
       // Every third game of each level uses one topic only.
       const chosen = i % 9 < 3 ? [categories[Math.floor(i / 9) % categories.length]!] : [];
       const asked = play(i * 7919 + 1, difficulty, chosen);
-      expect(asked).toHaveLength(15);
+      const contest = content.raises!.some((r) => !chosen.length || chosen.includes(datasetOf(r.dataset).category));
+      expect(asked).toHaveLength(contest ? 14 : 15);
       for (const { question, bar } of asked) {
         const dataset = datasetOf(question.dataset);
         const metric = metricOf(dataset, question.metric);

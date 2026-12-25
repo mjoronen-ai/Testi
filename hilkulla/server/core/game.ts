@@ -8,12 +8,13 @@
  * No clock, no network: every function that depends on time takes `now` (ms).
  */
 import type { Avatar } from "../../shared/avatar.ts";
-import type { Question } from "../../shared/data.ts";
+import type { Question, RaiseQuestion } from "../../shared/data.ts";
 import { DEFAULT_SETTINGS, type Phase, type Settings, type SubmitReply } from "../../shared/protocol.ts";
-import { revealTimeline } from "../../shared/reveal.ts";
+import { RAISE_ANSWER_MS, RAISE_INTRO_MS, RAISE_JUMP_MS, revealTimeline } from "../../shared/reveal.ts";
 import type { Content } from "./content.ts";
 import { recognize, type MatchIndex, type Recognition } from "./match.ts";
 import { createRng, pick } from "./random.ts";
+import { newContender, RAISE_LEVELS, RAISE_MISSES, raisePoints, raiseRoundFor, type Raise } from "./raise.ts";
 import { MAX_REJECTIONS, scoreRound, type PlayerScore } from "./scoring.ts";
 import { chooserFor, drawTopics } from "./topic.ts";
 import { barKey, drawBar, fairBars, metricOf, qualifiers, qualify } from "./threshold.ts";
@@ -34,9 +35,11 @@ export const TRANSITIONS: Record<Phase, readonly Phase[]> = {
   topic: ["question", "lobby"],
   question: ["answering", "question", "lobby"],
   answering: ["reveal", "question", "lobby"],
-  // Straight to the next topic only after the practice round.
-  reveal: ["scoreboard", "topic", "lobby"],
-  scoreboard: ["topic", "podium", "lobby"],
+  // Straight to the next topic only after the practice round, and back to answering for the
+  // next height of the raise contest.
+  reveal: ["scoreboard", "topic", "answering", "lobby"],
+  // The raise contest has no topic to choose: it starts at its question.
+  scoreboard: ["topic", "question", "podium", "lobby"],
   podium: ["intro", "topic", "lobby"],
 };
 
@@ -88,6 +91,8 @@ export interface Round {
   category: string | null;
   /** Whose points are doubled by their golden jump. */
   golden: Set<string>;
+  /** Set when this round is the raise contest; `bar` and `answers` are then those of one height. */
+  raise: Raise | null;
   /** When answering opened, pushed forward by pauses. */
   startedAt: number;
   extraMs: number;
@@ -117,6 +122,7 @@ export interface Game {
   lastCall: boolean;
   usedQuestions: Set<string>;
   usedBars: Set<string>;
+  usedRaises: Set<string>;
   seed: number;
   introStartedAt: number;
   topic: Topic | null;
@@ -139,6 +145,7 @@ export function createGame(seed: number, settings: Settings = DEFAULT_SETTINGS):
     lastCall: false,
     usedQuestions: new Set(),
     usedBars: new Set(),
+    usedRaises: new Set(),
     seed,
     introStartedAt: 0,
     topic: null,
@@ -187,6 +194,7 @@ export function removePlayer(game: Game, content: Content, id: string, now: numb
     round.scores.delete(id);
     round.unrecognized = round.unrecognized.filter((u) => u.playerId !== id);
     round.golden.delete(id);
+    round.raise?.contenders.delete(id);
   }
   game.topic?.golden.delete(id);
   if (game.phase === "topic" && game.topic!.chooserId === id && game.topic!.category === null) drawTopic(game, now);
@@ -297,6 +305,7 @@ function openQuestion(
     double: isDouble(game.settings, number),
     category,
     golden,
+    raise: null,
     startedAt: 0,
     extraMs: 0,
     answers: new Map(),
@@ -377,6 +386,103 @@ function askTopic(game: Game, content: Content, now: number) {
 
 const PRACTICE = () => ({ category: null, golden: new Set<string>() });
 
+/* ---------- the raise contest ---------- */
+
+/** The contests that fit the topics chosen in the lobby. */
+function raiseQuestions(game: Game, content: Content): RaiseQuestion[] {
+  const { categories } = game.settings;
+  return (content.raises ?? []).filter(
+    (r) => categories.length === 0 || categories.includes(content.datasets.get(r.dataset)!.dataset.category),
+  );
+}
+
+function openRaise(game: Game, content: Content, number: number, now: number) {
+  const rng = createRng(game.seed);
+  const all = raiseQuestions(game, content);
+  let fresh = all.filter((r) => !game.usedRaises.has(r.id));
+  if (fresh.length === 0) {
+    game.usedRaises.clear();
+    fresh = all.filter((r) => r.id !== game.round?.raise?.id);
+    if (fresh.length === 0) fresh = all;
+  }
+  const chosen = pick(fresh, rng);
+  game.seed = rng.seed();
+  game.usedRaises.add(chosen.id);
+  goto(game, "question");
+  game.round = {
+    id: ++game.roundSeq,
+    number,
+    practice: false,
+    question: {
+      id: chosen.id, dataset: chosen.dataset, metric: chosen.metric, direction: chosen.direction,
+      difficulty: 2, thresholds: chosen.bars, text: chosen.text,
+    },
+    bar: chosen.bars[0]!,
+    double: false,
+    category: null,
+    golden: new Set(),
+    raise: { id: chosen.id, bars: chosen.bars, level: -1, contenders: new Map() },
+    startedAt: 0,
+    extraMs: 0,
+    answers: new Map(),
+    unrecognized: [],
+    unrecognizedSeq: 0,
+    scores: new Map(),
+    applied: false,
+    totalsBefore: new Map([...game.players.values()].map((p) => [p.id, p.score])),
+    revealStartedAt: 0,
+  };
+  game.deadline = now + RAISE_INTRO_MS;
+}
+
+/** The next height. Everyone who is there when the first one opens takes part. */
+function openHeight(game: Game, now: number) {
+  const round = game.round!;
+  const raise = round.raise!;
+  goto(game, "answering");
+  if (raise.level < 0) {
+    for (const p of game.players.values()) if (p.connected) raise.contenders.set(p.id, newContender());
+  }
+  raise.level++;
+  round.bar = raise.bars[raise.level]!;
+  // A new id, so that nothing sent for the previous height lands on this one.
+  round.id = ++game.roundSeq;
+  round.answers = new Map();
+  round.startedAt = now;
+  game.deadline = now + RAISE_ANSWER_MS;
+}
+
+export const stillIn = (raise: Raise) => [...raise.contenders].filter(([, c]) => c.outAt === null).map(([id]) => id);
+
+/** Time is up: whoever has not cleared the height is out, and everyone jumps. */
+function openJumps(game: Game, now: number) {
+  const round = game.round!;
+  const raise = round.raise!;
+  goto(game, "reveal");
+  for (const [id, contender] of raise.contenders) {
+    if (contender.outAt === null && !round.answers.get(id)?.accepted) contender.outAt = raise.level;
+  }
+  round.revealStartedAt = now;
+  game.deadline = now + RAISE_JUMP_MS;
+}
+
+/** On to the next height, or to the results if that was the last one or nobody is left. */
+function afterJumps(game: Game, now: number) {
+  const round = game.round!;
+  const raise = round.raise!;
+  if (raise.level < RAISE_LEVELS - 1 && stillIn(raise).length > 0) return openHeight(game, now);
+  round.scores = new Map(
+    [...raise.contenders].map(([playerId, c]) => {
+      const total = raisePoints(c.cleared);
+      return [playerId, { playerId, closeness: 0, base: total, bestOfRound: 0, perfect: 0, spacing: 0, slow: 0, rejected: 0, doubled: 0, total }];
+    }),
+  );
+  addScores(game, round, 1);
+  round.applied = true;
+  game.history.push(round);
+  goto(game, "scoreboard");
+}
+
 export function start(game: Game, content: Content, now: number): boolean {
   if ((game.phase !== "lobby" && game.phase !== "podium") || game.players.size === 0) return false;
   resetPlayers(game);
@@ -410,6 +516,7 @@ export function toLobby(game: Game) {
 
 function openAnswering(game: Game, now: number) {
   const round = game.round!;
+  if (round.raise) return openHeight(game, now);
   goto(game, "answering");
   round.startedAt = now;
   game.deadline = now + game.settings.answerSeconds * 1000 + round.extraMs;
@@ -429,6 +536,13 @@ export const isDone = (answer: Answer | undefined) => !!answer && (answer.accept
 
 function finishIfAllDone(game: Game, content: Content, now: number) {
   if (game.phase !== "answering" || game.pausedMs !== null) return;
+  const { raise, answers } = game.round!;
+  if (raise) {
+    // A contender whose phone has dropped gets the whole time to come back: missing it is final.
+    const waiting = stillIn(raise).some((id) => !isDone(answers.get(id)) && (!game.lastCall || answers.get(id)?.pending));
+    if (!waiting) openJumps(game, now);
+    return;
+  }
   const present = [...game.players.values()].filter((p) => p.connected);
   if (present.length === 0) return;
   const round = game.round!;
@@ -454,6 +568,7 @@ function attempt(content: Content, round: Round, playerId: string, entityId: str
 
   const answer = answerOf(round, playerId);
   answer.pending = null;
+  if (round.raise) return attemptHeight(round.raise, answer, playerId, entity, q, elapsedMs, round.question.direction);
   if (q.ok) {
     answer.accepted = { entityId, value: q.scored, actual: q.actual, elapsedMs };
     return { kind: "accepted", name: entity.name };
@@ -469,6 +584,33 @@ function attempt(content: Content, round: Round, playerId: string, entityId: str
   };
 }
 
+/** A try in the raise contest: no answer twice, and misses add up over the heights. */
+function attemptHeight(
+  raise: Raise,
+  answer: Answer,
+  playerId: string,
+  entity: { id: string; name: string },
+  q: { ok: boolean; actual: number; scored: number },
+  elapsedMs: number,
+  direction: Question["direction"],
+): SubmitReply {
+  const contender = raise.contenders.get(playerId)!;
+  if (contender.used.has(entity.id)) return { kind: "used", name: entity.name };
+  contender.used.add(entity.id);
+  if (q.ok) {
+    answer.accepted = { entityId: entity.id, value: q.scored, actual: q.actual, elapsedMs };
+    contender.cleared++;
+    return { kind: "accepted", name: entity.name };
+  }
+  answer.rejected.push({ entityId: entity.id, actual: q.actual, elapsedMs });
+  contender.misses++;
+  if (contender.misses >= RAISE_MISSES) {
+    answer.out = true;
+    contender.outAt = raise.level;
+  }
+  return { kind: "rejected", name: entity.name, direction, attemptsLeft: Math.max(0, RAISE_MISSES - contender.misses) };
+}
+
 /** Keeps a few texts per player for the host to match by hand during the reveal. */
 function remember(round: Round, playerId: string, text: string, elapsedMs: number) {
   if (round.unrecognized.filter((u) => u.playerId === playerId).length >= 5) return;
@@ -480,6 +622,8 @@ function openRound(game: Game, roundId: number, playerId: string): Round | null 
   const round = game.round;
   if (game.phase !== "answering" || game.pausedMs !== null || !round || round.id !== roundId) return null;
   if (!game.players.has(playerId) || isDone(round.answers.get(playerId))) return null;
+  // Only those who started the contest and have not dropped out may answer.
+  if (round.raise && round.raise.contenders.get(playerId)?.outAt !== null) return null;
   return round;
 }
 
@@ -603,6 +747,7 @@ export function revealCounts(round: Round): { rejected: number; groups: number }
 
 function openReveal(game: Game, content: Content, now: number) {
   const round = game.round!;
+  if (round.raise) return openJumps(game, now);
   goto(game, "reveal");
   round.scores = computeScores(game, content, round);
   round.revealStartedAt = now;
@@ -633,7 +778,8 @@ function finishReveal(game: Game) {
 /** The host says that an unrecognised text meant this entity; the round is rescored. */
 export function merge(game: Game, content: Content, unrecognizedId: number, entityId: string): boolean {
   const round = game.round;
-  if (game.phase !== "reveal" || !round) return false;
+  // The contest's heights are over in seconds; there is nothing to rescore by hand.
+  if (game.phase !== "reveal" || !round || round.raise) return false;
   const item = round.unrecognized.find((u) => u.id === unrecognizedId);
   if (!item || !indexOf(content, round.question).dataset.entities.some((e) => e.id === entityId)) return false;
   round.unrecognized = round.unrecognized.filter((u) => u !== item);
@@ -667,6 +813,7 @@ export function next(game: Game, content: Content, now: number) {
     case "answering":
       return openReveal(game, content, now);
     case "reveal":
+      if (game.round!.raise) return afterJumps(game, now);
       if (!game.revealDone) return finishReveal(game);
       if (game.round!.practice) return openTopic(game, content, 1, now);
       game.history.push(game.round!);
@@ -678,12 +825,18 @@ export function next(game: Game, content: Content, now: number) {
         game.settings = { ...game.settings, practice: false };
         return;
       }
-      return openTopic(game, content, game.round!.number + 1, now);
+      return nextRound(game, content, game.round!.number + 1, now);
     case "lobby":
     case "podium":
       start(game, content, now);
       return;
   }
+}
+
+/** The middle of a long game is the raise contest; every other round starts with its topic. */
+function nextRound(game: Game, content: Content, number: number, now: number) {
+  const contest = number === raiseRoundFor(game.settings.rounds) && raiseQuestions(game, content).length > 0;
+  return contest ? openRaise(game, content, number, now) : openTopic(game, content, number, now);
 }
 
 export function pause(game: Game, now: number) {
@@ -714,7 +867,9 @@ export function extend(game: Game) {
 
 export function skip(game: Game, content: Content, now: number) {
   if (game.phase !== "question" && game.phase !== "answering") return;
-  const { number, category, golden } = game.round!;
+  const { number, category, golden, raise } = game.round!;
+  // Skipping in the contest starts it over with another question.
+  if (raise) return openRaise(game, content, number, now);
   // Another question on the same topic, if it has one left.
   const left = questionPool(game, content, game.settings.difficulty)
     .some((q) => categoryOf(content, q) === category && !game.usedQuestions.has(q.id));
@@ -741,7 +896,7 @@ export function tick(game: Game, content: Content, now: number) {
       return openReveal(game, content, now);
     }
     case "reveal":
-      return finishReveal(game);
+      return game.round!.raise ? afterJumps(game, now) : finishReveal(game);
     default:
       game.deadline = null;
   }

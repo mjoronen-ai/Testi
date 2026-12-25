@@ -24,7 +24,7 @@ One host screen (TV) + 2–50 phones over LAN. UI is Finnish; code, identifiers 
 - `server/src/` Fastify + Socket.IO, rooms, timers, data loading.
 - `client/src/` React. `/` is the host, `/liity/:code` is the player.
 - `shared/` Zod message schemas, types, UI texts (`shared/i18n/fi.ts`), number formatting.
-- `data/` generated datasets and `questions.json`.
+- `data/` generated datasets, `questions.json` and `raise.json` (the raise contest's five-bar questions).
 - `docs/PAATOKSET.md` decisions and deviations from the spec (Finnish).
 
 ## Rules that must not break

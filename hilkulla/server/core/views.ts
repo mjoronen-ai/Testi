@@ -5,14 +5,15 @@
 import { formatDifference, formatThreshold, formatValue } from "../../shared/format.ts";
 import type {
   BarLine, BestAnswer, HostView, LineItem, PlayerView, QuestionView, RevealAttempt, RevealJump, RevealView, Standing,
-  TopicView,
+  RaiseView, TopicView,
 } from "../../shared/protocol.ts";
-import { CLAP_BUILD_MS, revealTimeline } from "../../shared/reveal.ts";
+import { CLAP_BUILD_MS, RAISE_SEEN_MS, revealTimeline } from "../../shared/reveal.ts";
 import { awards } from "./awards.ts";
 import { comparison } from "./compare.ts";
 import type { Content } from "./content.ts";
 import { categoriesOf, goldenOpen, isDone, isDouble, lastGoldenRound, type Game, type Round } from "./game.ts";
 import { resultMoments, revealOrder, showElapsed, type RevealOrder } from "./order.ts";
+import { LEVEL_POINTS, RAISE_LEVELS, RAISE_MISSES, raisePoints } from "./raise.ts";
 import { MAX_REJECTIONS } from "./scoring.ts";
 import { metricOf, qualifiers, qualify } from "./threshold.ts";
 
@@ -47,6 +48,66 @@ function topicView(game: Game): TopicView | null {
     category: topic.category,
     golden: topic.golden.size,
     lastChance: topic.number === lastGoldenRound(settings),
+  };
+}
+
+/** The contest is on screen from its rules to the last jumps. */
+const contest = (game: Game) =>
+  game.round?.raise && ["question", "answering", "reveal"].includes(game.phase) ? game.round.raise : null;
+
+function raiseView(game: Game, content: Content, now: number): RaiseView | null {
+  const raise = contest(game);
+  if (!raise) return null;
+  const round = game.round!;
+  const metric = metricOf(datasetOf(content, round), round.question.metric);
+  const jumping = game.phase === "reveal";
+  /** Who was still in when this height opened. */
+  const atHeight = [...raise.contenders].filter(([, c]) => c.outAt === null || c.outAt >= raise.level);
+  return {
+    level: raise.level,
+    bars: raise.bars.map((bar) => formatThreshold(bar, metric)),
+    points: [...LEVEL_POINTS],
+    contenders: [...raise.contenders].map(([id, c]) => ({ id, cleared: c.cleared, misses: c.misses, out: c.outAt !== null })),
+    jumps: jumping
+      ? atHeight.map(([playerId]) => {
+          const a = round.answers.get(playerId);
+          const last = a?.accepted ?? a?.rejected.at(-1);
+          return {
+            playerId,
+            ok: !!a?.accepted,
+            answer: last ? entityOf(content, round, last.entityId).name : null,
+            value: last ? formatValue(last.actual, metric) : null,
+          };
+        })
+      : null,
+    elapsedMs: jumping ? showElapsed(game, now) : 0,
+    source: { name: metric.source.name, date: metric.source.date },
+    definition: metric.definition,
+  };
+}
+
+function playerRaise(game: Game, content: Content, playerId: string, now: number): PlayerView["raise"] {
+  const round = game.round;
+  if (!round?.raise || !["question", "answering", "reveal", "scoreboard"].includes(game.phase)) return null;
+  const { raise } = round;
+  const level = Math.max(0, raise.level);
+  const me = raise.contenders.get(playerId);
+  const metric = metricOf(datasetOf(content, round), round.question.metric);
+  // How a height went is not told before the jumps have been seen.
+  const unseen = game.phase === "reveal" && showElapsed(game, now) < RAISE_SEEN_MS;
+  const before = unseen && me ? Math.min(me.cleared, raise.level) : me?.cleared ?? 0;
+  const out = me !== undefined && me.outAt !== null && !(unseen && me.outAt === raise.level && me.misses < RAISE_MISSES);
+  return {
+    level,
+    levels: RAISE_LEVELS,
+    bar: formatThreshold(raise.bars[level]!, metric),
+    worth: LEVEL_POINTS[level]!,
+    cleared: before,
+    misses: me?.misses ?? 0,
+    state: me === undefined ? (raise.level < 0 ? "in" : "watching") : out ? "out" : "in",
+    seen: !unseen,
+    used: [...(me?.used ?? [])].map((id) => entityOf(content, round, id).name),
+    points: raisePoints(before),
   };
 }
 
@@ -87,6 +148,7 @@ export function questionView(game: Game, content: Content): QuestionView | null 
     direction: round.question.direction,
     dataset: dataset.name,
     definition: metric.showDefinition ? metric.definition : null,
+    contest: !!round.raise,
   };
 }
 
@@ -231,7 +293,7 @@ export function revealView(game: Game, content: Content, now: number): RevealVie
 /** What a phone may know about its own round so far. */
 function resultOf(game: Game, content: Content, playerId: string, now: number): PlayerView["result"] {
   const round = game.round;
-  if (!round || (game.phase !== "reveal" && game.phase !== "scoreboard")) return null;
+  if (!round || round.raise || (game.phase !== "reveal" && game.phase !== "scoreboard")) return null;
   const final = game.phase === "scoreboard" || game.revealDone;
   if (!final && showElapsed(game, now) < resultMoments(game, content).get(playerId)!) return null;
 
@@ -261,6 +323,7 @@ function resultOf(game: Game, content: Content, playerId: string, now: number): 
 /** When the clapping should start to speed up: before the best jump of the round. */
 function crowdOf(game: Game, content: Content, now: number): PlayerView["crowd"] {
   if (game.phase !== "reveal" || game.revealDone) return null;
+  if (game.round!.raise) return { buildInMs: null };
   const { rejected, jumps } = revealOrder(game, content, game.round!);
   const best = revealTimeline(rejected.length, jumps.length).jumpAt.at(-1);
   if (best === undefined) return { buildInMs: null };
@@ -291,12 +354,13 @@ export function hostView(game: Game, content: Content, room: RoomInfo): HostView
     question: BETWEEN.includes(game.phase) ? null : questionView(game, content),
     topic: topicView(game),
     golden: answering ? (round?.golden.size ?? 0) : 0,
+    raise: raiseView(game, content, room.now),
     intro: game.phase === "intro"
       ? { elapsedMs: Math.max(0, (game.pausedMs !== null ? game.pausedAt : room.now) - game.introStartedAt) }
       : null,
-    reveal: inReveal ? revealView(game, content, room.now) : null,
+    reveal: inReveal && !round.raise ? revealView(game, content, room.now) : null,
     unrecognized:
-      inReveal && game.revealDone
+      inReveal && !round.raise && game.revealDone
         ? round.unrecognized
             .filter((u) => !round.answers.get(u.playerId)?.accepted)
             .map((u) => ({ id: u.id, playerId: u.playerId, text: u.text }))
@@ -315,7 +379,10 @@ export function playerView(game: Game, content: Content, playerId: string, room:
   const above = table.filter((s) => s.score > player.score).at(-1);
 
   let answer: PlayerView["answer"] = null;
-  if (game.phase === "answering" && round) {
+  const raising = contest(game);
+  // In the contest only those still in have anything to answer.
+  const answers = !raising || raising.contenders.get(playerId)?.outAt === null;
+  if (game.phase === "answering" && round && answers) {
     const a = round.answers.get(playerId);
     answer = {
       state: a?.accepted ? "accepted" : a?.out ? "out" : a?.pending ? "confirm" : "open",
@@ -323,7 +390,7 @@ export function playerView(game: Game, content: Content, playerId: string, room:
       rejected: (a?.rejected ?? []).map((r) => entityOf(content, round, r.entityId).name),
       options: (a?.pending?.options ?? []).map((id) => ({ id, name: entityOf(content, round, id).name })),
       series: a?.pending?.series ?? false,
-      attemptsLeft: MAX_REJECTIONS - (a?.rejected.length ?? 0),
+      attemptsLeft: raising ? RAISE_MISSES - raising.contenders.get(playerId)!.misses : MAX_REJECTIONS - (a?.rejected.length ?? 0),
       lastCall: game.lastCall,
     };
   }
@@ -345,6 +412,7 @@ export function playerView(game: Game, content: Content, playerId: string, room:
     question: BETWEEN.includes(game.phase) ? null : questionView(game, content),
     topic: playerTopic(game, playerId),
     golden: !BETWEEN.includes(game.phase) && (round?.golden.has(playerId) ?? false),
+    raise: playerRaise(game, content, playerId, room.now),
     answer,
     crowd: crowdOf(game, content, room.now),
     result: resultOf(game, content, playerId, room.now),

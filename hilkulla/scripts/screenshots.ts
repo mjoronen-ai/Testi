@@ -17,7 +17,7 @@ const all = loadContent();
 async function server(questionId: string, thresholds: number[]) {
   const question = all.questions.find((q) => q.id === questionId)!;
   const app = await createApp({
-    content: { datasets: all.datasets, questions: [{ ...question, thresholds }] },
+    content: { datasets: all.datasets, questions: [{ ...question, thresholds }], raises: all.raises!.slice(0, 1) },
     port: 0, host: "127.0.0.1", clientDir: path.join(root, "dist/client"), log: () => {},
     addresses: () => [{ address: "192.168.1.23", label: "Wi-Fi" }],
   });
@@ -487,7 +487,115 @@ async function topics(browser: Browser) {
 }
 
 // Names after the command limit the run to those parts, keeping the other pictures.
-const scenes = { fullGame, limbo, crowd, longNames, looks, topics };
+/** Familiar countries over or under one of the contest's bars, in a random order. */
+function countries(height: number, over: boolean): string[] {
+  const bar = all.raises![0]!.bars[height]!;
+  return all.datasets.get("countries")!.dataset.entities
+    .filter((e) => e.familiarity === 3 && Number(e.values.area) >= bar === over)
+    .map((e) => e.name)
+    .sort(() => Math.random() - 0.5);
+}
+
+/** One bot's go at one height: mostly a hit, sometimes a miss on the way, now and then nothing. */
+async function jumpAt(bot: Bot, height: number, used: Set<string>) {
+  if (!bot.view?.answer || Math.random() < 0.08) return;
+  const fresh = (names: string[]) => names.find((n) => !used.has(n))!;
+  const say = async (name: string) => {
+    used.add(name);
+    await bot.submit(name).catch(() => null);
+  };
+  if (Math.random() < 0.25) await say(fresh(countries(height, false)));
+  await say(fresh(countries(height, true)));
+}
+
+/** The raise contest with a small, a middling and a full house. */
+async function contest(browser: Browser) {
+  for (const size of [8, 2, 50]) {
+    const { app, url } = await server("area-classic", [350000]);
+    const { page: host, code } = await openHost(browser, url);
+    const phone = await openPhone(browser, url, code);
+    await phone.getByLabel("Nimesi").fill("Miina");
+    await phone.getByRole("button", { name: "Mukaan", exact: true }).click();
+    const bots = await joinBots(url, code, size - 1);
+    const used = bots.map(() => new Set<string>());
+    await host.getByRole("button", { name: "10", exact: true }).click();
+    await noLesson(host);
+    await host.getByRole("button", { name: "Aloita peli" }).click();
+    for (let round = 1; round <= 4; round++) {
+      await pastTopic(host);
+      await next(host);
+      await host.locator(".answering-screen").waitFor();
+      await next(host);
+      await host.locator(".reveal").waitFor();
+      await next(host);
+      await showDone(host);
+      await next(host);
+      await host.getByRole("heading", { name: "Tilanne" }).waitFor();
+      await next(host);
+    }
+
+    await host.locator(".raise-intro").waitFor();
+    await sleep(600);
+    await shot(host, `100-host-raise-intro-${size}`);
+    if (size === 8) await shot(phone, "101-phone-raise-intro");
+    await next(host);
+
+    for (let height = 0; height < 5; height++) {
+      await host.locator(".raise-screen:not(.raise-jumps)").waitFor();
+      while (bots.some((b) => b.view?.phase !== "answering" || b.view.raise?.level !== height)) await sleep(20);
+      // The last bot keeps the others waiting until the pictures are taken.
+      await Promise.all(bots.slice(0, -1).map((bot, i) => jumpAt(bot, height, used[i]!)));
+      if (size === 8) {
+        if (height === 0) await answer(phone, "Saksa");
+        if (height === 1) {
+          await shot(phone, "102-phone-raise-answering");
+          await answer(phone, "Saksa");
+          await phone.getByRole("alert").waitFor();
+          await shot(phone, "103-phone-raise-used");
+          await answer(phone, "Ruotsi");
+          await phone.getByText("Huti", { exact: false }).first().waitFor();
+          await sleep(300);
+          await shot(phone, "104-phone-raise-miss");
+          await answer(phone, "Turkki");
+        }
+        if (height === 2) {
+          await answer(phone, "Puola");
+          await phone.getByText("Seuraava huti pudottaa.").waitFor();
+          await answer(phone, "Norja");
+          await phone.getByText("Putosit.", { exact: false }).waitFor();
+          await sleep(300);
+          await shot(phone, "106-phone-raise-out");
+        }
+      }
+      await sleep(400);
+      if (height === 2 || (size === 2 && height === 0)) await shot(host, `105-host-raise-answering-${size}`);
+      await jumpAt(bots.at(-1)!, height, used.at(-1)!);
+      await sleep(200);
+      if (await host.locator(".raise-jumps").count() === 0) await next(host);
+      await host.locator(".raise-jumps").waitFor();
+      if (height === 0) {
+        await sleep(980);
+        await shot(host, `107-host-raise-run-${size}`);
+      }
+      await sleep(2100);
+      if (height <= 2) await shot(host, `108-host-raise-jumps-${size}-${height + 1}`);
+      if (size === 8 && height === 0) await shot(phone, "109-phone-raise-jumped");
+      if (await host.locator(".raise-jumps").count()) await next(host);
+      if (await host.getByRole("heading", { name: "Tilanne" }).count()) break;
+    }
+    await host.getByRole("heading", { name: "Tilanne" }).waitFor();
+    await sleep(2600);
+    await shot(host, `110-host-raise-board-${size}`);
+    if (size === 8) await shot(phone, "111-phone-raise-summary");
+
+    for (const bot of bots) bot.close();
+    await host.context().close();
+    await phone.context().close();
+    await app.close();
+  }
+}
+
+const scenes = { fullGame, limbo, crowd, longNames, looks, topics, contest };
 const wanted = process.argv.slice(2);
 if (wanted.length === 0) rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });

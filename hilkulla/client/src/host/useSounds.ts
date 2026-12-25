@@ -28,6 +28,7 @@ export function useGameSounds(view: HostView | null, remainingMs: number | null)
       if (view.phase === "reveal" && view.players.some((p) => p.connected)) sounds.timeUp();
       if (view.phase === "podium") sounds.fanfare();
       if (view.phase === "topic" && view.topic!.category !== null) sounds.rise();
+      if (view.phase === "question" && view.raise) sounds.rise();
       return;
     }
     if (view.topic && before.topic) {

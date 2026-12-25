@@ -152,7 +152,9 @@ export class Room {
 
   /** Claps travel on their own, not with the game state: there can be two hundred a second. */
   clap(playerId: string, n: number) {
-    if (this.game.phase !== "reveal") return;
+    // Those who have dropped out of the raise contest sit in the stand while the others answer.
+    const contender = this.game.phase === "answering" ? this.game.round?.raise?.contenders.get(playerId) : undefined;
+    if (this.game.phase !== "reveal" && !(contender && contender.outAt !== null)) return;
     let bucket = this.clapLimits.get(playerId);
     if (!bucket) this.clapLimits.set(playerId, (bucket = new Bucket(5, 4)));
     if (!bucket.take()) return;

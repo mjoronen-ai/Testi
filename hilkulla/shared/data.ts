@@ -73,6 +73,17 @@ export const DatasetSchema = z.object({
     .default([]),
 });
 
+/** A question for the raise contest: the same words over five rising bars. */
+export const RaiseSchema = z.object({
+  id: slug,
+  dataset: slug,
+  metric: slug,
+  direction: z.enum(["min", "max"]),
+  bars: z.array(z.number()).length(5),
+  text: z.string().includes("{raja}"),
+});
+export type RaiseQuestion = z.infer<typeof RaiseSchema>;
+
 export const QuestionSchema = z.object({
   id: slug,
   dataset: slug,

@@ -1,34 +1,5 @@
-import { expect, test, type Browser, type BrowserContext, type Page } from "@playwright/test";
-import { asked, pastTopic } from "./helpers.ts";
-
-const PHONE = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true };
-
-async function openHost(browser: Browser) {
-  const context = await browser.newContext({ viewport: { width: 1920, height: 1080 } });
-  const host = await context.newPage();
-  const errors: string[] = [];
-  host.on("pageerror", (e) => errors.push(e.message));
-  await host.goto("/");
-  const code = (await host.getByTestId("room-code").textContent())!.trim();
-  return { context, host, code, errors };
-}
-
-async function openPhone(browser: Browser, code: string, name: string) {
-  const context = await browser.newContext(PHONE);
-  const page = await context.newPage();
-  await page.goto(`/liity/${code}`);
-  await page.getByLabel("Nimesi").fill(name);
-  await page.getByRole("button", { name: "Mukaan", exact: true }).click();
-  await expect(page.getByText("Olet mukana!")).toBeVisible();
-  return { context, page };
-}
-
-async function answer(page: Page, text: string) {
-  await page.getByLabel("Vastauksesi").fill(text);
-  await page.getByRole("button", { name: "Lähetä" }).click();
-}
-
-const next = (host: Page) => host.keyboard.press("Space");
+import { expect, test, type BrowserContext, type Page } from "@playwright/test";
+import { answer, asked, next, openHost, openPhone, pastTopic } from "./helpers.ts";
 
 test("a whole game with one host and three phones", async ({ browser }) => {
   const { host, code, errors } = await openHost(browser);

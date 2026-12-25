@@ -1,15 +1,16 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Socket } from "socket.io-client";
 import { formatNumber } from "../../../shared/format.ts";
 import { fi } from "../../../shared/i18n/fi.ts";
-import type { BestAnswer, Claps, HostCommand, HostView, RevealJump } from "../../../shared/protocol.ts";
-import { clapBeat, jumpDuration, REJECT_MS, revealTimeline, SUSPENSE_MS } from "../../../shared/reveal.ts";
+import type { BestAnswer, HostCommand, HostView, RevealJump } from "../../../shared/protocol.ts";
+import { jumpDuration, REJECT_MS, revealTimeline, SUSPENSE_MS } from "../../../shared/reveal.ts";
 import { sounds } from "../audio/sound.ts";
 import { Avatar } from "../avatar/Avatar.tsx";
 import { request } from "../net.ts";
 import { Button } from "../ui/common.tsx";
 import { BarLinePanel } from "./BarLine.tsx";
 import { useCue, useShowClock } from "./clock.ts";
+import { useCrowd } from "./crowd.ts";
 import { Jumper } from "./Jumper.tsx";
 import { Stand, type Mood } from "./Stand.tsx";
 import "../styles/reveal.css";
@@ -24,47 +25,6 @@ const FIT_LEVELS = 3;
 
 /** How long after the show the line by the bar takes over the arena. */
 const LINE_DELAY_MS = 3500;
-/** Claps older than this no longer keep the crowd going. */
-const CLAP_MEMORY_MS = 800;
-
-/**
- * The crowd: phones clap, the stand bounces and the host claps along on a beat that speeds
- * up before the best jump. `untilBest` says how far away that jump is.
- */
-function useCrowd(socket: Socket, stand: RefObject<HTMLDivElement | null>, untilBest: () => number | null, hushed: boolean) {
-  const until = useRef(untilBest);
-  until.current = untilBest;
-  const quiet = useRef(hushed);
-  quiet.current = hushed;
-  useEffect(() => {
-    const recent: { at: number; players: number }[] = [];
-    const heard = (claps: Claps) => recent.push({ at: performance.now(), players: claps.players });
-    socket.on("host:claps", heard);
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let id = 0;
-    const beat = () => {
-      const since = performance.now() - CLAP_MEMORY_MS;
-      while (recent.length > 0 && recent[0]!.at < since) recent.shift();
-      const people = Math.max(0, ...recent.map((c) => c.players));
-      if (people > 0 && !quiet.current) {
-        sounds.clap(people);
-        if (!still.matches) {
-          const height = Math.min(16, 4 + people);
-          stand.current?.animate(
-            [{ transform: "translateY(0)" }, { transform: `translateY(-${height}px)` }, { transform: "translateY(0)" }],
-            { duration: 160, easing: "ease-out" },
-          );
-        }
-      }
-      id = window.setTimeout(beat, clapBeat(until.current()));
-    };
-    beat();
-    return () => {
-      window.clearTimeout(id);
-      socket.off("host:claps", heard);
-    };
-  }, [socket]);
-}
 
 /**
  * Fits the result list into its column by measuring it: tighter rows step by step, and only

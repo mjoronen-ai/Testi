@@ -21,6 +21,9 @@ interface Ranking {
   candidates: { playerId: string; detail: string }[];
 }
 
+/** The raise contest is scored by heights, so it says nothing about how closely anyone skimmed. */
+const ordinary = (game: Game) => game.history.filter((r) => !r.raise);
+
 function tallyUp(game: Game, content: Content): Tally[] {
   const familiarity = new Map<string, number>();
   for (const [datasetId, { dataset }] of content.datasets) {
@@ -28,7 +31,7 @@ function tallyUp(game: Game, content: Content): Tally[] {
   }
   return [...game.players.keys()].map((id) => {
     const t: Tally = { id, accepted: 0, closeness: 0, elapsed: 0, rejected: 0, perfect: 0, bold: 0 };
-    for (const round of game.history) {
+    for (const round of ordinary(game)) {
       const answer = round.answers.get(id);
       if (!answer) continue;
       t.rejected += answer.rejected.length;
@@ -106,5 +109,5 @@ export function deal(lists: Ranking[]): Award[] {
 }
 
 export function awards(game: Game, content: Content): Award[] {
-  return deal(rankings(tallyUp(game, content), game.history.length));
+  return deal(rankings(tallyUp(game, content), ordinary(game).length));
 }

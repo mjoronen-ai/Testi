@@ -6,6 +6,7 @@ import { Controls, PlayersDialog } from "./Controls.tsx";
 import { Intro } from "./Intro.tsx";
 import { lightFor } from "./light.ts";
 import { Lobby } from "./Lobby.tsx";
+import { RaiseAnswering, RaiseIntro, RaiseJumps } from "./Raise.tsx";
 import { Reveal } from "./Reveal.tsx";
 import { AnsweringScreen, PodiumScreen, QuestionScreen, ScoreboardScreen } from "./Screens.tsx";
 import { useStageScale } from "./stage.ts";
@@ -114,9 +115,16 @@ export function HostApp() {
       case "lobby": return <Lobby view={v} send={send} />;
       case "intro": return <Intro view={v} />;
       case "topic": return <TopicScreen view={v} remainingMs={remainingMs} />;
-      case "question": return <QuestionScreen view={v} remainingMs={remainingMs} />;
-      case "answering": return <AnsweringScreen view={v} remainingMs={remainingMs} />;
-      case "reveal": return <Reveal key={v.question!.id} view={v} send={send} socket={socket} />;
+      case "question":
+        return v.raise ? <RaiseIntro view={v} remainingMs={remainingMs} /> : <QuestionScreen view={v} remainingMs={remainingMs} />;
+      case "answering":
+        return v.raise
+          ? <RaiseAnswering view={v} remainingMs={remainingMs} socket={socket} />
+          : <AnsweringScreen view={v} remainingMs={remainingMs} />;
+      case "reveal":
+        return v.raise
+          ? <RaiseJumps key={v.question!.id} view={v} />
+          : <Reveal key={v.question!.id} view={v} send={send} socket={socket} />;
       case "scoreboard": return <ScoreboardScreen view={v} />;
       case "podium": return <PodiumScreen view={v} send={send} />;
     }
