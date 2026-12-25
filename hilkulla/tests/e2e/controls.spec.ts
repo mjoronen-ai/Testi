@@ -1,5 +1,6 @@
 /** The host's controls and fixing a spelling the game did not know. */
 import { expect, test, type Browser, type Page } from "@playwright/test";
+import { pastTopic } from "./helpers.ts";
 
 async function phone(browser: Browser, code: string, name: string) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
@@ -32,7 +33,10 @@ test("pause, extra time, skip, mute, remove a player and merge a spelling", asyn
 
   await host.getByRole("button", { name: "5", exact: true }).click();
   await host.getByRole("button", { name: "Harjoitushyppy" }).click();
+  // Countries only, so that the answers below fit the question.
+  await host.getByRole("button", { name: "Luonnontiede" }).click();
   await host.getByRole("button", { name: "Aloita peli" }).click();
+  await pastTopic(host);
   await expect(aino.getByLabel("Vastauksesi")).toBeVisible();
 
   await host.getByRole("button", { name: /Tauko/ }).click();

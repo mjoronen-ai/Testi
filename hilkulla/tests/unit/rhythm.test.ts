@@ -18,6 +18,7 @@ function game(players: string[], practice = false) {
   const g = G.createGame(42, { ...DEFAULT_SETTINGS, practice });
   for (const id of players) G.addPlayer(g, id, id.toUpperCase(), avatar);
   G.start(g, content, 0);
+  if (!practice) G.next(g, content, 0); // past the topic
   return g;
 }
 
@@ -58,7 +59,9 @@ describe("the practice round", () => {
     expect([...g.players.values()].map((p) => p.score)).toEqual([0, 0]);
     expect(playerView(g, content, "a", room(t0 + 3000))!.result).toMatchObject({ practice: true, breakdown: null, cleared: true });
     G.next(g, content, t0 + 4000);
-    expect(g.phase).toBe("question");
+    expect(g.phase).toBe("topic");
+    expect(g.topic!.number).toBe(1);
+    G.next(g, content, t0 + 5000);
     expect(g.round).toMatchObject({ number: 1, practice: false });
     expect(g.history).toHaveLength(0);
   });
@@ -66,13 +69,13 @@ describe("the practice round", () => {
   it("is left out of the rematch", () => {
     const g = game(["a"], true);
     let now = 0;
-    for (let i = 0; i < 200 && g.phase !== "podium"; i++) G.next(g, content, (now += 100));
+    for (let i = 0; i < 300 && g.phase !== "podium"; i++) G.next(g, content, (now += 100));
     expect(g.phase).toBe("podium");
     expect(g.history).toHaveLength(10);
     expect(g.settings.practice).toBe(false);
     G.next(g, content, now);
-    expect(g.phase).toBe("question");
-    expect(g.round!.number).toBe(1);
+    expect(g.phase).toBe("topic");
+    expect(g.topic!.number).toBe(1);
   });
 
   it("waits while paused", () => {

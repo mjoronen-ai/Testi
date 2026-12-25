@@ -18,7 +18,7 @@ interface Props {
 
 export function Controls({ view, send, onPlayers, onQuit, onNewRoom, onFullscreen, muted, onMute }: Props) {
   const { phase, paused } = view;
-  const timed = ["intro", "question", "answering"].includes(phase) || (phase === "reveal" && !view.reveal?.done);
+  const timed = ["intro", "topic", "question", "answering"].includes(phase) || (phase === "reveal" && !view.reveal?.done);
   const asking = phase === "question" || phase === "answering";
   return (
     <nav className="controls">

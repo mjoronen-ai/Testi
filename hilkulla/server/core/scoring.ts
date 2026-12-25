@@ -27,6 +27,8 @@ export interface ScoredAnswer {
   value: number;
   elapsedMs: number;
   rejections: number;
+  /** This player's golden jump doubles their own points. */
+  golden?: boolean;
 }
 
 export interface Breakdown {
@@ -40,7 +42,7 @@ export interface Breakdown {
   slow: number;
   /** Zero or negative. */
   rejected: number;
-  /** Extra points from the double round. */
+  /** Extra points from the double round or a golden jump. */
   doubled: number;
   total: number;
 }
@@ -106,7 +108,8 @@ export function scoreRound(answers: readonly ScoredAnswer[], ctx: ScoreContext):
     const below = top[i + 1];
     const score = Math.max(top[i]! - slow, below === undefined ? -Infinity : below + FINAL_GAP);
     const afterRejections = Math.round(score * (1 - REJECTION_PENALTY * a.rejections));
-    const total = afterRejections * (ctx.double ? 2 : 1);
+    // The two never add up: a golden jump cannot be called in the double round.
+    const total = afterRejections * (ctx.double || a.golden ? 2 : 1);
     return {
       playerId: a.playerId,
       closeness: part.closeness,

@@ -120,6 +120,30 @@ describe("scoring rules hold for random rounds", () => {
     );
   });
 
+  it("a golden jump doubles only its owner's points, and order holds among equal multipliers", () => {
+    fc.assert(
+      fc.property(
+        fc.integer({ min: 0, max: 2 }).chain((r) => roundCase(fc.constant(r))),
+        fc.array(fc.boolean(), { minLength: 50, maxLength: 50 }),
+        ({ ctx, answers }, flags) => {
+          const plain = scoreRound(answers, ctx);
+          const golden = answers.map((a, i) => ({ ...a, golden: flags[i]! }));
+          const scores = scoreRound(golden, ctx);
+          golden.forEach((a, i) => {
+            expect(scores[i]!.total).toBe(plain[i]!.total * (a.golden ? 2 : 1));
+            expect(scores[i]!.total - scores[i]!.doubled).toBe(plain[i]!.total);
+            golden.forEach((b, j) => {
+              if (a.golden === b.golden && better(ctx, a.value, b.value)) {
+                expect(scores[i]!.total).toBeGreaterThan(scores[j]!.total);
+              }
+            });
+          });
+        },
+      ),
+      config,
+    );
+  });
+
   it("keeps accepted answers between 300 and 1200 before rejections, and the parts add up", () => {
     fc.assert(
       fc.property(roundCase(fc.integer({ min: 0, max: 2 })), fc.boolean(), ({ ctx, answers }, double) => {

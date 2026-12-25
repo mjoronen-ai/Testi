@@ -9,6 +9,7 @@ import { Button } from "../ui/common.tsx";
 import { Answer } from "./Answer.tsx";
 import { Audience } from "./Audience.tsx";
 import { Join, type Profile } from "./Join.tsx";
+import { Topic } from "./Topic.tsx";
 import "../styles/player.css";
 
 type Gone = "kicked" | "replaced" | "closed";
@@ -205,12 +206,17 @@ function Game({ view, remainingMs, socket, onEdit, onLeave }: {
     );
   }
 
+  if (phase === "topic" && view.topic) {
+    return <Topic key={view.topic.number} view={view} socket={socket} remainingMs={remainingMs} />;
+  }
+
   if (phase === "question") {
     return (
       <div className="screen">
         {header}
         <p className="round">{question!.practice ? fi.common.practice : fi.common.round(question!.number, question!.total)}</p>
         {question!.double && <p className="badge">{fi.common.double}</p>}
+        {view.golden && <p className="golden-badge">★ {fi.topic.badge}</p>}
         <p className="question-text large">{question!.text}</p>
         {question!.definition && <p className="definition">{question!.definition}</p>}
         <p className="hint">{fi.player.readFirst}</p>
@@ -267,7 +273,7 @@ function Result({ view }: { view: PlayerView }) {
         <dl className="breakdown">
           {PARTS.filter((k) => breakdown[k] !== 0).map((k) => (
             <div key={k}>
-              <dt>{fi.player.breakdown[k]}</dt>
+              <dt>{fi.player.breakdown[k === "doubled" && result.golden ? "golden" : k]}</dt>
               <dd>{formatNumber(breakdown[k])}</dd>
             </div>
           ))}

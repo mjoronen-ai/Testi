@@ -27,7 +27,12 @@ export function useGameSounds(view: HostView | null, remainingMs: number | null)
       if (view.phase === "answering") sounds.whistle();
       if (view.phase === "reveal" && view.players.some((p) => p.connected)) sounds.timeUp();
       if (view.phase === "podium") sounds.fanfare();
+      if (view.phase === "topic" && view.topic!.category !== null) sounds.rise();
       return;
+    }
+    if (view.topic && before.topic) {
+      if (view.topic.category !== null && before.topic.category === null) sounds.rise();
+      if (view.topic.golden > before.topic.golden) sounds.golden();
     }
     const done = (v: HostView) => v.players.filter((p) => p.status === "done").length;
     if (view.phase === "answering" && done(view) > done(before)) sounds.answered();
@@ -50,6 +55,6 @@ export function useGameSounds(view: HostView | null, remainingMs: number | null)
   }, [urgent]);
 
   // The music makes way for the heartbeat at the end.
-  const music = !!view && ["lobby", "question", "answering"].includes(view.phase) && !view.paused && !urgent;
+  const music = !!view && ["lobby", "topic", "question", "answering"].includes(view.phase) && !view.paused && !urgent;
   useEffect(() => playMusic(music), [music]);
 }

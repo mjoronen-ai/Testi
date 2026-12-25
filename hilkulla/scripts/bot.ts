@@ -38,6 +38,23 @@ export class Bot {
     return ack.ok ? (ack.reply as SubmitReply) : null;
   }
 
+  private topicSeen = "";
+
+  /** Picks a topic when it is this bot's turn, and calls the golden jump now and then. */
+  handleTopic(view: PlayerView, goldenChance = 0.15) {
+    const { topic } = view;
+    if (!topic) return;
+    const step = `${topic.number} ${topic.category ?? "?"}`;
+    if (step === this.topicSeen) return;
+    this.topicSeen = step;
+    if (topic.options) void this.call("player:topic", { category: topic.options[0] }).catch(() => {});
+    else if (topic.golden === "open" && Math.random() < goldenChance) this.golden(true);
+  }
+
+  golden(on: boolean) {
+    void this.call("player:golden", { on }).catch(() => {});
+  }
+
   /** Claps a few times a second until told to stop. */
   clapAlong(): () => void {
     const id = setInterval(() => this.socket.emit("player:clap", { n: 1 + Math.floor(Math.random() * 3) }), 280);

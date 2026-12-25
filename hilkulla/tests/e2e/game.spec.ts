@@ -1,4 +1,5 @@
 import { expect, test, type Browser, type BrowserContext, type Page } from "@playwright/test";
+import { asked, pastTopic } from "./helpers.ts";
 
 const PHONE = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true };
 
@@ -44,8 +45,9 @@ test("a whole game with one host and three phones", async ({ browser }) => {
   await expect(aino.getByText("Katso päälaitetta: näin peli toimii.")).toBeVisible();
   await next(host);
   await expect(host.getByText("Harjoituskierros").first()).toBeVisible();
+  const practice = await asked(host);
   await expect(aino.getByLabel("Vastauksesi")).toBeVisible();
-  await answer(aino, "Venäjä");
+  await answer(aino, practice.ok);
   await next(host);
   await expect(host.locator(".reveal")).toBeVisible();
   // The phone is a seat in the stand while the others jump.
@@ -55,16 +57,26 @@ test("a whole game with one host and three phones", async ({ browser }) => {
   await expect(host.getByRole("heading", { name: "Riman tuntumassa" })).toBeVisible();
   await next(host);
 
+  // The game draws the first topic. Aino calls the golden jump while it is up.
+  await expect(host.locator(".topic-screen")).toBeVisible();
+  await aino.getByRole("button", { name: "Käytä kultahyppy" }).click();
+  await expect(aino.getByText("Kultahyppy käytössä!")).toBeVisible();
+  await expect(host.getByText("1 kultahyppy", { exact: false })).toBeVisible();
+  await expect(bertta.getByRole("button", { name: "Käytä kultahyppy" })).toBeVisible();
+
+  await expect(host.locator(".question-screen")).toBeVisible();
   await expect(host.getByText("Kierros 1/5")).toBeVisible();
+  const { low, ok, best, typo } = await asked(host);
   await expect(aino.getByText("Lue kysymys. Kohta saa vastata.")).toBeVisible();
+  await expect(aino.getByText("Kultahyppy – pisteet tuplana")).toBeVisible();
   // Answering opens by itself after four seconds.
   await expect(aino.getByLabel("Vastauksesi")).toBeVisible();
 
   // Rejected, then a new attempt that is accepted.
-  await answer(bertta, "Suomi");
-  await expect(bertta.getByRole("alert")).toContainText("Suomi ei yllä riman yli.");
-  await answer(bertta, "Japani");
-  await expect(bertta.getByText("Japani hyväksyttiin!")).toBeVisible();
+  await answer(bertta, low);
+  await expect(bertta.getByRole("alert")).toContainText(`${low} ei yllä riman yli.`);
+  await answer(bertta, ok);
+  await expect(bertta.getByText(`${ok} hyväksyttiin!`)).toBeVisible();
 
   // A phone drops out mid-round and comes back to the same place.
   await cecilia.close();
@@ -76,35 +88,50 @@ test("a whole game with one host and three phones", async ({ browser }) => {
 
   // The same answer, given later.
   await back.waitForTimeout(1200);
-  await answer(back, "japani");
-  await expect(back.getByText("Japani hyväksyttiin!")).toBeVisible();
+  await answer(back, ok.toLowerCase());
+  await expect(back.getByText(`${ok} hyväksyttiin!`)).toBeVisible();
 
   // A typo is confirmed.
-  await answer(aino, "Saska");
+  await answer(aino, typo);
   await expect(aino.getByText("Tarkoititko:")).toBeVisible();
-  await aino.getByRole("button", { name: "Saksa" }).click();
+  await aino.getByRole("button", { name: best }).click();
 
   // Everyone is done, so the reveal starts without waiting for the clock.
   await expect(host.locator(".reveal")).toBeVisible();
   await next(host); // skip the show
   await expect(host.getByText("Paras mahdollinen")).toBeVisible();
-  await expect(aino.locator(".gained")).toContainText("1 200");
+  // The best answer there is, doubled by the golden jump.
+  await expect(aino.locator(".gained")).toContainText("2 400");
+  await expect(aino.locator(".breakdown")).toContainText("Kultahyppy");
   await expect(aino.getByText("Sijasi 1/3")).toBeVisible();
   const points = async (p: Page) => Number((await p.locator(".gained").textContent())!.replace(/\D/g, ""));
-  expect(await points(back)).toBeLessThan(972);
-  expect(await points(bertta)).toBe(Math.round((await points(bertta)) / 1));
+  expect(await points(back)).toBeLessThan(1000);
+  // Bertta had one rejection on the way to the same answer, so is last.
+  expect(await points(bertta)).toBeLessThan(await points(back));
 
   await next(host);
   await expect(host.getByRole("heading", { name: "Tilanne" })).toBeVisible();
 
+  // The last in the standings chooses the next topic on their phone.
+  await next(host);
+  await expect(bertta.getByRole("heading", { name: "Valitse aihe" })).toBeVisible();
+  await expect(aino.getByText("Bertta valitsee aihetta…")).toBeVisible();
+  await bertta.getByRole("button", { name: "Maantiede" }).click();
+  await expect(host.getByText("Bertta valitsi")).toBeVisible();
+  await expect(host.getByRole("heading", { name: "Maantiede" })).toBeVisible();
+  // The golden jump is spent.
+  await expect(aino.getByText("Kultahyppysi on jo käytetty.")).toBeVisible();
+
   // The remaining rounds are hurried through.
   for (let round = 2; round <= 5; round++) {
-    await next(host);
+    if (round > 2) await next(host);
+    await pastTopic(host);
     await expect(host.getByText(`Kierros ${round}/5`)).toBeVisible();
+    const answers = await asked(host);
     await next(host);
     await expect(aino.getByLabel("Vastauksesi")).toBeVisible();
-    await answer(aino, "Saksa");
-    await expect(aino.getByText("Saksa hyväksyttiin!")).toBeVisible();
+    await answer(aino, answers.best);
+    await expect(aino.getByText(`${answers.best} hyväksyttiin!`)).toBeVisible();
     await next(host);
     await expect(host.locator(".reveal")).toBeVisible();
     await next(host);
@@ -118,6 +145,7 @@ test("a whole game with one host and three phones", async ({ browser }) => {
 
   // A new game with the same people, in one press.
   await host.getByRole("button", { name: "Uusi peli samalla porukalla" }).click();
+  await expect(host.locator(".topic-screen")).toBeVisible();
   await expect(host.getByText("Kierros 1/5")).toBeVisible();
   expect(errors).toEqual([]);
 });

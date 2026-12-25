@@ -1,6 +1,7 @@
 /** Fifty phones clapping at once must not make the show on the host stutter. */
 import { expect, test } from "@playwright/test";
 import { Bot, botName } from "../../scripts/bot.ts";
+import { pastTopic } from "./helpers.ts";
 
 test("the reveal stays smooth while fifty phones clap", async ({ browser, baseURL }) => {
   const context = await browser.newContext({ viewport: { width: 1920, height: 1080 } });
@@ -11,8 +12,9 @@ test("the reveal stays smooth while fifty phones clap", async ({ browser, baseUR
   for (const bot of bots) await bot.join(code);
   await expect(host.getByText("50 pelaajaa")).toBeVisible();
   await host.getByRole("button", { name: "Harjoitushyppy" }).click();
+  await host.getByRole("button", { name: "Luonnontiede" }).click();
   await host.getByRole("button", { name: "Aloita peli" }).click();
-  await host.getByText("Kierros 1/10").waitFor();
+  await pastTopic(host);
   await host.keyboard.press("Space");
   const answers = ["Saksa", "Japani", "Ranska", "Egypti", "Venäjä", "Brasilia", "Kanada", "Kiina", "Suomi", "Norja"];
   await expect.poll(() => bots.every((b) => b.view?.phase === "answering")).toBe(true);

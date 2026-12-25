@@ -87,11 +87,17 @@ async function room(names: string[]) {
 
 const command = (host: Client, cmd: object) => host.call("host:command", cmd);
 
+/** Starts the game and goes past the first topic, to the question. */
+async function begin(host: Client) {
+  await command(host, { type: "start" });
+  await command(host, { type: "next" });
+}
+
 describe("a game over the network", () => {
   it("plays a round without leaking anything to the phones before the reveal", async () => {
     const { host, players: [a, b, c] } = await room(["Aino", "Bertta", "Cecilia"]);
     expect((await host.until((v: HostView) => v.phase === "lobby")).join.url).toContain("192.168.1.10");
-    await command(host, { type: "start" });
+    await begin(host);
     await command(host, { type: "next" });
     await a!.until((v: PlayerView) => v.phase === "answering");
     await b!.until((v: PlayerView) => v.phase === "answering");
@@ -137,7 +143,7 @@ describe("a game over the network", () => {
 
   it("passes the crowd's claps to the host in bundles, and only during the reveal", async () => {
     const { host, players: [a, b] } = await room(["Aino", "Bertta"]);
-    await command(host, { type: "start" });
+    await begin(host);
     const heard = () => host.received.filter((m) => m.startsWith('["host:claps"')).map((m) => JSON.parse(m)[1]);
     a!.socket.emit("player:clap", { n: 3 });
     await new Promise((resolve) => setTimeout(resolve, 300));
@@ -165,7 +171,7 @@ describe("a game over the network", () => {
 
   it("tells a phone its result when its jump has been seen, not before", async () => {
     const { host, players: [a, b] } = await room(["Aino", "Bertta"]);
-    await command(host, { type: "start" });
+    await begin(host);
     await command(host, { type: "next" });
     await a!.until((v: PlayerView) => v.phase === "answering");
     await b!.until((v: PlayerView) => v.phase === "answering");
@@ -185,7 +191,7 @@ describe("a game over the network", () => {
 
   it("gives a returning phone its place, points and the running phase", async () => {
     const { host, players: [a, b], code } = await room(["Aino", "Bertta"]);
-    await command(host, { type: "start" });
+    await begin(host);
     await command(host, { type: "next" });
     await a!.until((v: PlayerView) => v.phase === "answering");
     await a!.submit("Saksa");
@@ -228,7 +234,7 @@ describe("a game over the network", () => {
 
   it("keeps a kicked player out and logs unknown spellings", async () => {
     const { host, players: [a, b], code } = await room(["Aino", "Bertta"]);
-    await command(host, { type: "start" });
+    await begin(host);
     await command(host, { type: "next" });
     await a!.until((v: PlayerView) => v.phase === "answering");
     expect((await a!.submit("Qwertymaa")).kind).toBe("notFound");
@@ -246,7 +252,7 @@ describe("a game over the network", () => {
 
   it("limits how fast one player can guess", async () => {
     const { host, players: [a] } = await room(["Aino", "Bertta"]);
-    await command(host, { type: "start" });
+    await begin(host);
     await command(host, { type: "next" });
     await a!.until((v: PlayerView) => v.phase === "answering");
     const replies = [];

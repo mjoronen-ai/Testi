@@ -49,6 +49,14 @@ Tekniset ja suunnittelulliset ratkaisut sekä poikkeamat määrittelystä, lyhyi
 - **Tulostaulu** näyttää ensin edellisen järjestyksen, sitten rivit vaihtavat paikkaa ja pisteet juoksevat. Vähennetyllä liikkeellä näytetään suoraan lopputulos.
 - **Tuuletus on seitsemäs hahmovalinta** (hyppy, pyörähdys, dab, vilkutus, hauikset, tanssi). Vanhat tallennetut hahmot hyppäävät kuten ennenkin.
 
+## Aiheen valinta ja kultahyppy
+
+- **Aihe on sama kuin aulan aihealue** (Maantiede, Luonto ja niin edelleen). Vaihtoehdoiksi tulee enintään kolme valituista alueista: ensin ne, joissa on kysymättömiä kysymyksiä, ja edellinen aihe vain, jos muuta ei ole. Jos aihealueita on valittu vain yksi, valintaa ei ole, mutta aihe näytetään silti 4 sekuntia kultahyppyä varten.
+- **Valitsija on yhteydessä olevista vähiten pisteitä saanut**, ei koskaan kahta kertaa peräkkäin (tasatilanteessa arvotaan). Ensimmäisen aiheen arpoo peli, ja sama tapahtuu, jos aika loppuu tai valitsija poistuu.
+- **Kultahypyn voi perua** niin kauan kuin aihe näkyy. Se kuluu vasta, kun kysymys avataan, ja se säilyy, jos isäntä ohittaa kysymyksen. Harjoituskierroksella ja tuplakierroksella sitä ei ole, joten viimeinen tilaisuus on tuplakierrosta edeltävä kierros.
+- **Kultahyppääjät pysyvät salassa paljastukseen asti**: päälaite saa vain lukumäärän, ja puhelin vain oman tietonsa. Paljastuksessa hahmo on kultainen ja nimen edessä on tähti, jotta väri ei ole ainoa merkki.
+- **”Ohita kysymys” pysyy samassa aiheessa**, jos siinä on vielä kysymättömiä kysymyksiä.
+
 ## Pisteytys (poikkeamat luvun 4 kaavasta)
 
 Satunnaistestit löysivät kaksi kohtaa, joissa kaava rikkoi omat sääntönsä:

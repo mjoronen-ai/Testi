@@ -7,7 +7,7 @@ export const ANSWER_MAX = 60;
 export const ROOM_CODE_LETTERS = "ABCDEFGHJKLMNPRSTUVXYZ";
 export const ROOM_CODE_LENGTH = 4;
 
-export const PHASES = ["lobby", "intro", "question", "answering", "reveal", "scoreboard", "podium"] as const;
+export const PHASES = ["lobby", "intro", "topic", "question", "answering", "reveal", "scoreboard", "podium"] as const;
 export type Phase = (typeof PHASES)[number];
 
 export const SettingsSchema = z.strictObject({
@@ -56,6 +56,8 @@ export interface Claps {
   taps: number;
   players: number;
 }
+export const TopicSchema = z.strictObject({ category: z.string().max(30) });
+export const GoldenSchema = z.strictObject({ on: z.boolean() });
 export const SearchSchema = z.strictObject({ q: z.string().trim().min(1).max(ANSWER_MAX) });
 export const LookupSchema = z.strictObject({ code });
 
@@ -123,6 +125,22 @@ export interface Breakdown {
   total: number;
 }
 
+/** Before a question: its subject, and whose golden jump it is. */
+export interface TopicView {
+  number: number;
+  total: number;
+  double: boolean;
+  options: string[];
+  /** Who is choosing, or did choose; null when the game drew the topic. */
+  chooser: { id: string; name: string; avatar: Avatar } | null;
+  /** Null while it is being chosen. */
+  category: string | null;
+  /** The host is told how many golden jumps there are, not whose. */
+  golden: number;
+  /** The last round in which a golden jump can be used. */
+  lastChance: boolean;
+}
+
 export interface RevealAttempt {
   key: string;
   name: string;
@@ -166,6 +184,8 @@ export interface RevealView {
   /** Worst first; the last one is the best answer of the round. */
   jumps: RevealJump[];
   noAnswer: string[];
+  /** Who jumped golden this round; the screen shows it at their jump. */
+  golden: string[];
   best: BestAnswer;
   /** The best answer everybody knows, when the best possible one is something rarer. */
   familiar: BestAnswer | null;
@@ -205,6 +225,9 @@ export interface HostView {
   players: (PublicPlayer & { status: AnswerStatus | null })[];
   question: QuestionView | null;
   intro: { elapsedMs: number } | null;
+  topic: TopicView | null;
+  /** Golden jumps in the round being answered. */
+  golden: number;
   reveal: RevealView | null;
   unrecognized: { id: number; playerId: string; text: string }[];
   standings: Standing[];
@@ -227,6 +250,20 @@ export interface PlayerView {
     ahead: { name: string; points: number } | null;
   };
   question: QuestionView | null;
+  topic: {
+    number: number;
+    total: number;
+    double: boolean;
+    /** Given only to the one choosing, while they choose. */
+    options: string[] | null;
+    chooser: string | null;
+    category: string | null;
+    /** open: can be called or taken back now. armed: called. used: gone. off: not in this round. */
+    golden: "open" | "armed" | "used" | "off";
+    lastChance: boolean;
+  } | null;
+  /** My golden jump is on in this round. */
+  golden: boolean;
   answer: {
     state: "open" | "confirm" | "accepted" | "out";
     accepted: string | null;
@@ -249,6 +286,7 @@ export interface PlayerView {
     cleared: boolean;
     /** Null when nothing was accepted, and always in the practice round. */
     breakdown: Breakdown | null;
+    golden: boolean;
     practice: boolean;
     /** The show is over: points are on the board and ranks can be told. */
     final: boolean;

@@ -118,6 +118,7 @@ export const sounds = {
       tone({ type: "triangle", from: 1230 - i * 90, at, length: 0.07, volume: 0.08 });
     });
   },
+  golden: () => [1319, 1760, 2637].forEach((f, i) => note(f, i * 0.06, 0.35, 0.09)),
   perfect: () => {
     [1047, 1319, 1568, 2093].forEach((f, i) => note(f, i * 0.07, 0.3, 0.14));
     noise({ length: 1.9, at: 0.15, filter: "bandpass", from: 900, to: 1500, volume: 0.2, attack: 0.4 });

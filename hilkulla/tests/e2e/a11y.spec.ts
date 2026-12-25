@@ -1,6 +1,7 @@
 /** WCAG A and AA checks with axe on every kind of screen, and the reduced-motion reveal. */
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { asked, pastTopic } from "./helpers.ts";
 
 /**
  * The host screen is read from the sofa: nothing under 28 px on the 1920 stage, nothing cut
@@ -56,6 +57,8 @@ async function everyLight(page: Page, where: string) {
 }
 
 test("screens pass WCAG AA checks, also with reduced motion", async ({ browser }) => {
+  // Many screens, each scanned, some in four lightings.
+  test.setTimeout(200_000);
   const hostContext = await browser.newContext({ viewport: { width: 1920, height: 1080 }, reducedMotion: "reduce" });
   const host = await hostContext.newPage();
   await host.goto("/");
@@ -91,20 +94,27 @@ test("screens pass WCAG AA checks, also with reduced motion", async ({ browser }
   await host.getByRole("heading", { name: "Riman tuntumassa" }).waitFor();
   await scan(host, "host line by the bar");
   await host.keyboard.press("Space");
-  await host.getByText("Kierros 1/5").waitFor();
+  await host.locator(".topic-screen").waitFor();
+  await scan(host, "host topic");
+  await scan(phone, "phone golden offer");
+  await phone.getByRole("button", { name: "Käytä kultahyppy" }).click();
+  await phone.getByText("Kultahyppy käytössä!").waitFor();
+  await scan(phone, "phone golden armed");
+  await host.locator(".question-screen").waitFor();
   await scan(host, "host question");
   await scan(phone, "phone question");
   await phone.getByLabel("Vastauksesi").waitFor();
   await scan(host, "host answering");
-  await phone.getByLabel("Vastauksesi").fill("Suomi");
+  const answers = await asked(host);
+  await phone.getByLabel("Vastauksesi").fill(answers.low);
   await phone.getByRole("button", { name: "Lähetä" }).click();
   await phone.getByRole("alert").waitFor();
   await scan(phone, "phone rejected");
-  await phone.getByLabel("Vastauksesi").fill("Saska");
+  await phone.getByLabel("Vastauksesi").fill(answers.typo);
   await phone.getByRole("button", { name: "Lähetä" }).click();
   await phone.getByText("Tarkoititko:").waitFor();
   await scan(phone, "phone confirm");
-  await phone.getByRole("button", { name: "Saksa" }).click();
+  await phone.getByRole("button", { name: answers.best }).click();
 
   // With reduced motion the athletes do not run or somersault.
   await host.locator(".jumper").first().waitFor();
@@ -118,6 +128,13 @@ test("screens pass WCAG AA checks, also with reduced motion", async ({ browser }
   await everyLight(host, "host scoreboard");
   for (let round = 2; round <= 5; round++) {
     await host.keyboard.press("Space");
+    if (round === 2) {
+      // The only player is last, and chooses.
+      await phone.getByRole("heading", { name: "Valitse aihe" }).waitFor();
+      await scan(host, "host topic choosing");
+      await scan(phone, "phone topic choosing");
+    }
+    await pastTopic(host);
     await host.getByText(`Kierros ${round}/5`).waitFor();
     await host.keyboard.press("Space"); // open answering
     await phone.getByLabel("Vastauksesi").waitFor();

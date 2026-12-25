@@ -9,6 +9,7 @@ import { Lobby } from "./Lobby.tsx";
 import { Reveal } from "./Reveal.tsx";
 import { AnsweringScreen, PodiumScreen, QuestionScreen, ScoreboardScreen } from "./Screens.tsx";
 import { useStageScale } from "./stage.ts";
+import { TopicScreen } from "./Topic.tsx";
 import { useGameSounds } from "./useSounds.ts";
 import { isMuted, setMuted, unlockAudio } from "../audio/sound.ts";
 import "../styles/host.css";
@@ -112,6 +113,7 @@ export function HostApp() {
     switch (v.phase) {
       case "lobby": return <Lobby view={v} send={send} />;
       case "intro": return <Intro view={v} />;
+      case "topic": return <TopicScreen view={v} remainingMs={remainingMs} />;
       case "question": return <QuestionScreen view={v} remainingMs={remainingMs} />;
       case "answering": return <AnsweringScreen view={v} remainingMs={remainingMs} />;
       case "reveal": return <Reveal key={v.question!.id} view={v} send={send} socket={socket} />;

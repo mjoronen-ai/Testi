@@ -94,6 +94,7 @@ export function Reveal({ view, send, socket }: { view: HostView; send: (c: HostC
   const t = reveal.done ? Number.POSITIVE_INFINITY : clock;
   const outro = reveal.done || t >= timeline.outroAt;
   const players = new Map(view.players.map((p) => [p.id, p]));
+  const golden = new Set(reveal.golden);
 
   const rejectNow = lastStarted(timeline.rejectAt, t);
   const jumpNow = lastStarted(timeline.jumpAt, t);
@@ -131,7 +132,7 @@ export function Reveal({ view, send, socket }: { view: HostView; send: (c: HostC
       return player && (
         <Jumper
           key={`${key}-${id}`} avatar={player.avatar} kind={kind} limbo={limbo} local={local}
-          duration={duration} clearance={clearance} lag={i}
+          duration={duration} clearance={clearance} lag={i} golden={golden.has(id)}
         />
       );
     });
@@ -183,7 +184,8 @@ export function Reveal({ view, send, socket }: { view: HostView; send: (c: HostC
 
   const winners = reveal.jumps.at(-1);
   const names = (ids: string[], max = 4) => {
-    const list = ids.map((id) => players.get(id)?.name ?? "").filter(Boolean);
+    // Golden jumpers carry a star, so that colour is not the only sign.
+    const list = ids.map((id) => (golden.has(id) ? "★ " : "") + (players.get(id)?.name ?? "")).filter((name) => name !== "");
     return list.length > max ? `${list.slice(0, max).join(", ")} +${list.length - max}` : list.join(", ");
   };
   const card = current.jump ?? (current.fallen !== null ? reveal.rejected[current.fallen]! : null);
@@ -239,7 +241,7 @@ export function Reveal({ view, send, socket }: { view: HostView; send: (c: HostC
           const player = players.get(p.id);
           return player && (
             <div key={p.id} className="winner" style={{ "--lag": i } as CSSProperties}>
-              <Avatar avatar={player.avatar} pose="celebrate" />
+              <Avatar avatar={player.avatar} pose="celebrate" golden={golden.has(p.id)} />
             </div>
           );
         })}

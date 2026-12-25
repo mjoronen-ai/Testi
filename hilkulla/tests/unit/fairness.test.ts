@@ -51,7 +51,9 @@ describe("three thousand simulated games", () => {
     const only = content.questions.find((q) => q.id === "municipality-max")!;
     const game = G.createGame(5, { ...DEFAULT_SETTINGS, practice: false });
     G.addPlayer(game, "p1", "Aino", { body: 0, color: 0, eyes: 0, mouth: 0, hat: 0, accessory: 0, cheer: 0 });
-    expect(G.start(game, { datasets: content.datasets, questions: [only] }, 0)).toBe(true);
+    const one = { datasets: content.datasets, questions: [only] };
+    expect(G.start(game, one, 0)).toBe(true);
+    G.next(game, one, 0); // past the topic
     expect(game.round!.question.id).toBe("municipality-max");
   });
 

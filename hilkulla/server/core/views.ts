@@ -5,12 +5,13 @@
 import { formatDifference, formatThreshold, formatValue } from "../../shared/format.ts";
 import type {
   BarLine, BestAnswer, HostView, LineItem, PlayerView, QuestionView, RevealAttempt, RevealJump, RevealView, Standing,
+  TopicView,
 } from "../../shared/protocol.ts";
 import { CLAP_BUILD_MS, revealTimeline } from "../../shared/reveal.ts";
 import { awards } from "./awards.ts";
 import { comparison } from "./compare.ts";
 import type { Content } from "./content.ts";
-import { categoriesOf, isDone, type Game, type Round } from "./game.ts";
+import { categoriesOf, goldenOpen, isDone, isDouble, lastGoldenRound, type Game, type Round } from "./game.ts";
 import { resultMoments, revealOrder, showElapsed, type RevealOrder } from "./order.ts";
 import { MAX_REJECTIONS } from "./scoring.ts";
 import { metricOf, qualifiers, qualify } from "./threshold.ts";
@@ -28,6 +29,45 @@ const entityOf = (content: Content, round: Round, id: string) =>
 function remaining(game: Game, now: number): number | null {
   if (game.pausedMs !== null) return game.pausedMs;
   return game.deadline === null ? null : Math.max(0, game.deadline - now);
+}
+
+/** Phases in which there is no question to show: the previous one is past, the next unknown. */
+const BETWEEN = ["lobby", "intro", "topic", "podium"];
+
+function topicView(game: Game): TopicView | null {
+  const { topic, settings } = game;
+  if (game.phase !== "topic" || !topic) return null;
+  const chooser = topic.chooserId === null ? undefined : game.players.get(topic.chooserId);
+  return {
+    number: topic.number,
+    total: settings.rounds,
+    double: isDouble(settings, topic.number),
+    options: topic.options,
+    chooser: chooser ? { id: chooser.id, name: chooser.name, avatar: chooser.avatar } : null,
+    category: topic.category,
+    golden: topic.golden.size,
+    lastChance: topic.number === lastGoldenRound(settings),
+  };
+}
+
+function playerTopic(game: Game, playerId: string): PlayerView["topic"] {
+  const view = topicView(game);
+  if (!view) return null;
+  const player = game.players.get(playerId)!;
+  const golden = game.topic!.golden.has(playerId) ? "armed"
+    : view.double ? "off"
+    : player.goldenUsed ? "used"
+    : goldenOpen(game) ? "open" : "off";
+  return {
+    number: view.number,
+    total: view.total,
+    double: view.double,
+    options: view.category === null && view.chooser?.id === playerId ? view.options : null,
+    chooser: view.chooser?.name ?? null,
+    category: view.category,
+    golden,
+    lastChance: view.lastChance,
+  };
 }
 
 export function questionView(game: Game, content: Content): QuestionView | null {
@@ -177,6 +217,7 @@ export function revealView(game: Game, content: Content, now: number): RevealVie
     rejected: order.rejected.map((g) => attempt(g.entityId, g.actual, g.playerIds)),
     jumps,
     noAnswer: order.noAnswer,
+    golden: [...round.golden],
     best: describe(best),
     familiar: familiar ? describe(familiar) : null,
     line: barLine(content, round, order),
@@ -211,6 +252,7 @@ function resultOf(game: Game, content: Content, playerId: string, now: number): 
     compare: last ? comparison(content, metric.id, last.actual - round.bar, name!) : null,
     cleared: !!a?.accepted,
     breakdown,
+    golden: round.golden.has(playerId),
     practice: round.practice,
     final,
   };
@@ -246,7 +288,9 @@ export function hostView(game: Game, content: Content, room: RoomInfo): HostView
       connected: p.connected,
       status: answering ? (isDone(round?.answers.get(p.id)) ? "done" : "thinking") : null,
     })),
-    question: ["lobby", "intro", "podium"].includes(game.phase) ? null : questionView(game, content),
+    question: BETWEEN.includes(game.phase) ? null : questionView(game, content),
+    topic: topicView(game),
+    golden: answering ? (round?.golden.size ?? 0) : 0,
     intro: game.phase === "intro"
       ? { elapsedMs: Math.max(0, (game.pausedMs !== null ? game.pausedAt : room.now) - game.introStartedAt) }
       : null,
@@ -298,7 +342,9 @@ export function playerView(game: Game, content: Content, playerId: string, room:
       players: game.players.size,
       ahead: above ? { name: above.name, points: above.score - player.score } : null,
     },
-    question: ["lobby", "intro", "podium"].includes(game.phase) ? null : questionView(game, content),
+    question: BETWEEN.includes(game.phase) ? null : questionView(game, content),
+    topic: playerTopic(game, playerId),
+    golden: !BETWEEN.includes(game.phase) && (round?.golden.has(playerId) ?? false),
     answer,
     crowd: crowdOf(game, content, room.now),
     result: resultOf(game, content, playerId, room.now),

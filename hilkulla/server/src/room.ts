@@ -119,6 +119,19 @@ export class Room {
     return bucket.take();
   }
 
+  chooseTopic(playerId: string, category: string): boolean {
+    const chosen = G.chooseTopic(this.game, playerId, category, Date.now());
+    if (chosen) this.changed();
+    return chosen;
+  }
+
+  golden(playerId: string, on: boolean): boolean {
+    if (!this.mayAnswer(playerId)) return false;
+    const done = G.setGolden(this.game, playerId, on);
+    if (done) this.changed();
+    return done;
+  }
+
   submit(playerId: string, round: number, text: string): SubmitReply | "rate" {
     if (!this.mayAnswer(playerId)) return "rate";
     const reply = G.submit(this.game, this.deps.content, playerId, round, text, Date.now());

@@ -44,6 +44,7 @@ function RoundHeader({ view }: { view: HostView }) {
       <span className="round">{q.practice ? fi.common.practice : fi.common.round(q.number, q.total)}</span>
       <span className="dataset">{q.dataset}</span>
       {q.double && <span className="badge">{fi.common.double}</span>}
+      {view.golden > 0 && <span className="golden-count">★ {fi.topic.goldenCount(view.golden)}</span>}
     </header>
   );
 }

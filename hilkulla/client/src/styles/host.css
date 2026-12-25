@@ -195,3 +195,28 @@
 .confetti i { position: absolute; top: -40px; width: 16px; height: 26px; border: 2px solid var(--ink); animation: fall 3.4s linear infinite; }
 @keyframes fall { to { transform: translateY(1100px) rotate(720deg); } }
 @media (prefers-reduced-motion: reduce) { .confetti { display: none; } }
+
+/* ---------- topic ---------- */
+.topic-screen { justify-content: center; gap: 36px; }
+.topic-screen .timebar { width: 900px; font-size: 40px; flex: none; }
+.topic-chooser { display: flex; align-items: center; gap: 32px; }
+.topic-chooser .avatar { width: 220px; height: 286px; }
+.topic-turn { font-size: 88px; text-transform: uppercase; background: var(--chalk); border: 6px solid var(--ink); border-radius: 18px; padding: 12px 40px; }
+.topic-options { display: flex; gap: 32px; }
+.topic-options li {
+  width: 480px; text-align: center; font: 900 68px var(--display); text-transform: uppercase;
+  background: var(--sun); border: 6px solid var(--ink); border-radius: 18px; padding: 36px 16px; box-shadow: 0 10px 0 rgb(0 0 0 / 0.25);
+}
+.topic-label, .topic-offer, .topic-golden { background: var(--ink); color: var(--chalk); border-radius: 12px; padding: 4px 28px; }
+.topic-label { font: 800 44px var(--display); text-transform: uppercase; }
+.topic-name {
+  font-size: 170px; text-transform: uppercase; background: var(--chalk); border: 8px solid var(--ink); border-radius: 24px;
+  padding: 16px 80px; box-shadow: 0 14px 0 rgb(0 0 0 / 0.25); animation: topic-in 0.5s cubic-bezier(0.2, 0.8, 0.3, 1.3) both;
+}
+.topic-offer { font-size: 40px; font-weight: 700; }
+.topic-golden { font: 900 52px var(--display); }
+.topic-golden.some { background: var(--sun); color: var(--ink); }
+.topic-last { font: 900 48px var(--display); text-transform: uppercase; background: var(--paper); color: var(--bad); border: 5px solid var(--bad); border-radius: 12px; padding: 4px 28px; }
+@keyframes topic-in { from { transform: scale(0.7); opacity: 0; } }
+.round-header .golden-count { background: var(--sun); color: var(--ink); border-radius: 8px; padding: 0 16px; }
+@media (prefers-reduced-motion: reduce) { .topic-name { animation: none; } }

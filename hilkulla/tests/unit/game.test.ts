@@ -16,6 +16,7 @@ function setup(players = ["a", "b", "c"]) {
   const game = G.createGame(42, noPractice);
   for (const id of players) G.addPlayer(game, id, id.toUpperCase(), avatar);
   G.start(game, content, 0);
+  G.next(game, content, 0); // past the topic
   force(game);
   G.tick(game, content, G.QUESTION_MS);
   return { game, t0: G.QUESTION_MS };
@@ -37,6 +38,9 @@ describe("state machine", () => {
     expect(G.start(game, content, now)).toBe(true);
     const questions: string[] = [];
     for (let round = 1; round <= 5; round++) {
+      expect(game.phase).toBe("topic");
+      // The one player chooses every other time; left alone, the game draws.
+      while (game.phase === "topic") G.tick(game, content, (now += G.TOPIC_CHOOSE_MS));
       expect(game.phase).toBe("question");
       expect(game.round!.number).toBe(round);
       expect(game.round!.double).toBe(round === 5);
@@ -54,11 +58,12 @@ describe("state machine", () => {
     expect(game.phase).toBe("podium");
     expect(new Set(questions).size).toBe(5);
     expect(G.start(game, content, now)).toBe(true);
-    expect(game.round!.number).toBe(1);
+    expect(game.phase).toBe("topic");
+    expect(game.topic!.number).toBe(1);
   });
 
   it("allows only the listed transitions", () => {
-    expect(G.TRANSITIONS.lobby).toEqual(["intro", "question"]);
+    expect(G.TRANSITIONS.lobby).toEqual(["intro", "topic"]);
     expect(G.TRANSITIONS.answering).not.toContain("scoreboard");
   });
 

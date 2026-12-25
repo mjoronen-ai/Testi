@@ -6,6 +6,7 @@ import { chromium, type Browser, type Page } from "@playwright/test";
 import { createApp } from "../server/src/app.ts";
 import { loadContent } from "../server/src/data-loader.ts";
 import { rootDir } from "../server/src/paths.ts";
+import { pastTopic } from "../tests/e2e/helpers.ts";
 import { revealTimeline, SUSPENSE_MS } from "../shared/reveal.ts";
 import { Bot, botName, sleep } from "./bot.ts";
 
@@ -132,7 +133,7 @@ async function fullGame(browser: Browser) {
   await host.getByRole("button", { name: "5", exact: true }).click();
   await host.getByRole("button", { name: "Aloita peli" }).click();
   await lesson(host, phone, bots);
-  await host.getByText("Kierros 1/5").waitFor();
+  await pastTopic(host);
   await sleep(600);
   await shot(host, "06-host-question");
   await shot(phone, "07-phone-question");
@@ -183,7 +184,7 @@ async function fullGame(browser: Browser) {
 
   for (let round = 2; round <= 5; round++) {
     await next(host);
-    await host.getByText(`Kierros ${round}/5`).waitFor();
+    await pastTopic(host);
     await next(host);
     await phone.getByLabel("Vastauksesi").waitFor();
     // Only answers that clear the bar, so that everyone is done and the reveal starts.
@@ -214,7 +215,7 @@ async function limbo(browser: Browser) {
   const bots = await joinBots(url, code, 5);
   await noLesson(host);
   await host.getByRole("button", { name: "Aloita peli" }).click();
-  await host.getByText("Kierros 1/10").waitFor();
+  await pastTopic(host);
   await next(host);
   await sleep(400);
   const answers = ["Slovakia", "Malta", "Latvia", "Monaco", "Slovakia"];
@@ -241,7 +242,7 @@ async function crowd(browser: Browser) {
   await noLesson(host);
   await host.getByRole("button", { name: "20 s" }).click();
   await host.getByRole("button", { name: "Aloita peli" }).click();
-  await host.getByText("Kierros 1/10").waitFor();
+  await pastTopic(host);
   await next(host);
   await sleep(400);
   const answers = [
@@ -303,7 +304,7 @@ async function longNames(browser: Browser) {
     const bots = await joinBots(url, code, 4);
     await noLesson(host);
     await host.getByRole("button", { name: "Aloita peli" }).click();
-    await host.getByText("Kierros 1/10").waitFor();
+    await pastTopic(host);
     await next(host);
     await phone.getByLabel("Vastauksesi").waitFor();
     for (const [i, bot] of bots.entries()) await bot.submit(round.answers[i + 1]!);
@@ -350,7 +351,7 @@ async function looks(browser: Browser) {
 
   const lit = new Map([[1, "morning"], [4, "day"], [8, "evening"], [10, "night"]]);
   for (let round = 1; round <= 10; round++) {
-    await host.getByText(`Kierros ${round}/10`).waitFor();
+    await pastTopic(host);
     const light = lit.get(round);
     if (light) {
       await sleep(1400);
@@ -398,8 +399,95 @@ async function looks(browser: Browser) {
 }
 
 execSync("npx vite build --logLevel warn", { cwd: root, stdio: "inherit" });
+/** Choosing a topic, and the golden jump from the offer to the last chance. */
+async function topics(browser: Browser) {
+  const questions = ["eu-since", "area-classic"].map((id, i) => ({
+    ...all.questions.find((q) => q.id === id)!,
+    thresholds: [[1995, 350_000][i]!],
+  }));
+  const app = await createApp({
+    content: { datasets: all.datasets, questions },
+    port: 0, host: "127.0.0.1", clientDir: path.join(root, "dist/client"), log: () => {},
+    addresses: () => [{ address: "192.168.1.23", label: "Wi-Fi" }],
+  });
+  const url = `http://127.0.0.1:${app.port}`;
+  const { page: host, code } = await openHost(browser, url);
+  const phone = await openPhone(browser, url, code);
+  await phone.getByLabel("Nimesi").fill("Miina");
+  await phone.getByRole("button", { name: "Mukaan", exact: true }).click();
+  await phone.getByText("Olet mukana!").waitFor();
+  const bots = await joinBots(url, code, 7);
+  await host.getByText("8 pelaajaa").waitFor();
+  await noLesson(host);
+  await host.getByRole("button", { name: "5", exact: true }).click();
+  await host.getByRole("button", { name: "Aloita peli" }).click();
+
+  await host.locator(".topic-screen").waitFor();
+  await sleep(700);
+  await shot(host, "80-host-topic-drawn");
+  await shot(phone, "81-phone-golden-offer");
+  await phone.getByRole("button", { name: "Käytä kultahyppy" }).click();
+  bots[0]!.golden(true);
+  await sleep(500);
+  await shot(phone, "82-phone-golden-armed");
+  await shot(host, "83-host-topic-golden");
+  await host.locator(".question-screen").waitFor();
+  await sleep(400);
+  await shot(host, "84-host-question-golden");
+  await next(host);
+  await phone.getByLabel("Vastauksesi").waitFor();
+  await shot(phone, "85-phone-answering-golden");
+  // Cleared by one of each pair, whichever question came up; the phone stays without points.
+  for (const [i, bot] of bots.entries()) {
+    const [eu, area] = i === 0 ? ["Suomi", "Saksa"] : ["Puola", "Japani"];
+    await bot.submit(eu!);
+    await bot.submit(area!);
+  }
+  await next(host);
+  await host.locator(".reveal").waitFor();
+  const { timeline, at } = revealClock(2, 2);
+  await at(timeline.jumpAt.at(-1)! + timeline.bestMs * 0.45);
+  await shot(host, "86-host-golden-jump");
+  await next(host);
+  await host.getByText("Paras mahdollinen").waitFor();
+  await sleep(500);
+  await shot(host, "87-host-golden-done");
+  await next(host);
+  await host.getByRole("heading", { name: "Tilanne" }).waitFor();
+  await next(host);
+  await phone.getByRole("heading", { name: "Valitse aihe" }).waitFor();
+  await sleep(500);
+  await shot(host, "88-host-topic-choosing");
+  await shot(phone, "89-phone-topic-choosing");
+  await phone.getByRole("button", { name: "Maantiede" }).click();
+  await sleep(700);
+  await shot(host, "90-host-topic-chosen");
+  await shot(phone, "91-phone-golden-used");
+
+  // On to round four, the last with golden jumps, and five, which is doubled anyway.
+  const onTo = async (round: number) => {
+    const label = host.locator(".topic-screen").getByText(`Kierros ${round}/5`);
+    for (let i = 0; i < 40 && (await label.count()) === 0; i++) {
+      await next(host);
+      await sleep(300);
+    }
+    // Draw the topic if somebody is choosing, but stay on the topic screen.
+    if ((await host.locator(".topic-options").count()) > 0) await next(host);
+    await sleep(600);
+    if ((await label.count()) === 0) throw new Error(`lost the topic of round ${round}`);
+  };
+  await onTo(4);
+  await shot(host, "92-host-topic-last-chance");
+  await onTo(5);
+  await shot(host, "93-host-topic-double");
+  for (const bot of bots) bot.close();
+  await phone.context().close();
+  await host.context().close();
+  await app.close();
+}
+
 // Names after the command limit the run to those parts, keeping the other pictures.
-const scenes = { fullGame, limbo, crowd, longNames, looks };
+const scenes = { fullGame, limbo, crowd, longNames, looks, topics };
 const wanted = process.argv.slice(2);
 if (wanted.length === 0) rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });

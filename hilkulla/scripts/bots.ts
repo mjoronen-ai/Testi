@@ -32,6 +32,7 @@ function guess(view: PlayerView): string {
 function play(bot: Bot, delayMs: () => number, timings: number[]) {
   let answered = -1;
   bot.onView = async (view) => {
+    bot.handleTopic(view);
     const round = view.question?.id;
     if (view.phase !== "answering" || round === undefined || round === answered) return;
     answered = round;
@@ -114,6 +115,13 @@ async function loadTest() {
   await command({ type: "start" });
   const phaseChange: number[] = [];
   for (let round = 1; round <= 5; round++) {
+    // Give the bots a moment with the topic, then go on to the question.
+    await until((v) => v.phase === "topic", `aihe ${round}`);
+    await sleep(500);
+    if (view!.topic?.category === null) await command({ type: "next" });
+    await until((v) => v.topic?.category != null, "aihe näkyvissä");
+    await sleep(500);
+    await command({ type: "next" });
     await until((v) => v.phase === "question" && v.question?.number === round, `kysymys ${round}`);
     const before = performance.now();
     await command({ type: "next" });

@@ -1,9 +1,9 @@
 /**
  * The game as an explicit state machine:
- * lobby → question → answering → reveal → scoreboard → (next question) → podium.
+ * lobby → topic → question → answering → reveal → scoreboard → (next topic) → podium.
  *
  * With practice on, a tutorial (intro) and one round without points come first; its reveal
- * leads straight to the first real question.
+ * leads straight to the first real topic.
  *
  * No clock, no network: every function that depends on time takes `now` (ms).
  */
@@ -15,9 +15,13 @@ import type { Content } from "./content.ts";
 import { recognize, type MatchIndex, type Recognition } from "./match.ts";
 import { createRng, pick } from "./random.ts";
 import { MAX_REJECTIONS, scoreRound, type PlayerScore } from "./scoring.ts";
+import { chooserFor, drawTopics } from "./topic.ts";
 import { barKey, drawBar, fairBars, metricOf, qualifiers, qualify } from "./threshold.ts";
 
 export const QUESTION_MS = 4000;
+export const TOPIC_CHOOSE_MS = 8000;
+/** The topic is shown this long, and this is the window for the golden jump. */
+export const TOPIC_SHOW_MS = 4000;
 export const INTRO_MS = 20_000;
 export const EXTEND_MS = 15_000;
 /** Extra time, after the deadline, only for confirming a suggested spelling. */
@@ -25,14 +29,15 @@ export const CONFIRM_GRACE_MS = 6000;
 export const MAX_PLAYERS = 50;
 
 export const TRANSITIONS: Record<Phase, readonly Phase[]> = {
-  lobby: ["intro", "question"],
+  lobby: ["intro", "topic"],
   intro: ["question", "lobby"],
+  topic: ["question", "lobby"],
   question: ["answering", "question", "lobby"],
   answering: ["reveal", "question", "lobby"],
-  // Straight to a question only after the practice round.
-  reveal: ["scoreboard", "question", "lobby"],
-  scoreboard: ["question", "podium", "lobby"],
-  podium: ["intro", "question", "lobby"],
+  // Straight to the next topic only after the practice round.
+  reveal: ["scoreboard", "topic", "lobby"],
+  scoreboard: ["topic", "podium", "lobby"],
+  podium: ["intro", "topic", "lobby"],
 };
 
 export interface Player {
@@ -41,6 +46,8 @@ export interface Player {
   avatar: Avatar;
   connected: boolean;
   score: number;
+  /** The golden jump is there once a game. */
+  goldenUsed: boolean;
 }
 
 export interface Answer {
@@ -58,6 +65,17 @@ export interface Unrecognized {
   elapsedMs: number;
 }
 
+/** The moment before a question: its subject is picked, and golden jumps are called. */
+export interface Topic {
+  /** The round it leads to. */
+  number: number;
+  options: string[];
+  chooserId: string | null;
+  /** Null while it is being chosen. */
+  category: string | null;
+  golden: Set<string>;
+}
+
 export interface Round {
   id: number;
   /** 0 for the practice round. */
@@ -66,6 +84,10 @@ export interface Round {
   question: Question;
   bar: number;
   double: boolean;
+  /** The topic the question was drawn from; null in the practice round. */
+  category: string | null;
+  /** Whose points are doubled by their golden jump. */
+  golden: Set<string>;
   /** When answering opened, pushed forward by pauses. */
   startedAt: number;
   extraMs: number;
@@ -97,6 +119,9 @@ export interface Game {
   usedBars: Set<string>;
   seed: number;
   introStartedAt: number;
+  topic: Topic | null;
+  /** Who chose a topic last, so that nobody chooses twice in a row. */
+  lastChooser: string | null;
 }
 
 export function createGame(seed: number, settings: Settings = DEFAULT_SETTINGS): Game {
@@ -116,6 +141,8 @@ export function createGame(seed: number, settings: Settings = DEFAULT_SETTINGS):
     usedBars: new Set(),
     seed,
     introStartedAt: 0,
+    topic: null,
+    lastChooser: null,
   };
 }
 
@@ -138,7 +165,7 @@ export const nameTaken = (game: Game, name: string, exceptId?: string) =>
 export function addPlayer(game: Game, id: string, name: string, avatar: Avatar): "ok" | "full" | "name-taken" {
   if (game.players.size >= MAX_PLAYERS) return "full";
   if (nameTaken(game, name)) return "name-taken";
-  game.players.set(id, { id, name, avatar, connected: true, score: 0 });
+  game.players.set(id, { id, name, avatar, connected: true, score: 0, goldenUsed: false });
   return "ok";
 }
 
@@ -159,7 +186,10 @@ export function removePlayer(game: Game, content: Content, id: string, now: numb
     round.answers.delete(id);
     round.scores.delete(id);
     round.unrecognized = round.unrecognized.filter((u) => u.playerId !== id);
+    round.golden.delete(id);
   }
+  game.topic?.golden.delete(id);
+  if (game.phase === "topic" && game.topic!.chooserId === id && game.topic!.category === null) drawTopic(game, now);
   finishIfAllDone(game, content, now);
 }
 
@@ -181,11 +211,11 @@ export function categoriesOf(content: Content): { id: string; questions: number 
   return [...counts].map(([id, questions]) => ({ id, questions }));
 }
 
+const categoryOf = (content: Content, question: Question) => content.datasets.get(question.dataset)!.dataset.category;
+
 function questionPool(game: Game, content: Content, difficulty: Settings["difficulty"]): Question[] {
   const { categories } = game.settings;
-  let pool = content.questions.filter(
-    (q) => categories.length === 0 || categories.includes(content.datasets.get(q.dataset)!.dataset.category),
-  );
+  let pool = content.questions.filter((q) => categories.length === 0 || categories.includes(categoryOf(content, q)));
   if (pool.length === 0) pool = [...content.questions];
   const byDifficulty = pool.filter((q) =>
     difficulty === "easy" ? q.difficulty <= 2 : difficulty === "hard" ? q.difficulty >= 2 : true,
@@ -203,10 +233,12 @@ function questionPool(game: Game, content: Content, difficulty: Settings["diffic
  * Picks a question that has not been used, preferring another dataset than the last one and
  * the datasets used least, so that one big dataset does not fill the whole game.
  */
-function drawQuestion(game: Game, content: Content, practice: boolean): { question: Question; bar: number } {
+function drawQuestion(game: Game, content: Content, practice: boolean, category: string | null): { question: Question; bar: number } {
   const rng = createRng(game.seed);
   const difficulty = practice ? "easy" : game.settings.difficulty;
   let pool = questionPool(game, content, difficulty);
+  const inTopic = category === null ? [] : pool.filter((q) => categoryOf(content, q) === category);
+  if (inTopic.length > 0) pool = inTopic;
   if (practice) {
     // The simplest kind there is: clearing a bar, with the easiest questions.
     for (const simpler of [(q: Question) => q.difficulty === 1, (q: Question) => q.direction === "min"]) {
@@ -237,20 +269,34 @@ function drawQuestion(game: Game, content: Content, practice: boolean): { questi
   return { question, bar };
 }
 
+export const isDouble = (settings: Settings, number: number) => settings.doubleLast && number === settings.rounds;
+/** The last round in which a golden jump can still be used. */
+export const lastGoldenRound = (settings: Settings) => (settings.doubleLast ? settings.rounds - 1 : settings.rounds);
+
 /** Question number 0 is the practice round. */
-function openQuestion(game: Game, content: Content, number: number, now: number) {
+function openQuestion(
+  game: Game,
+  content: Content,
+  number: number,
+  now: number,
+  { category, golden }: { category: string | null; golden: Set<string> },
+) {
   const practice = number === 0;
-  const { question, bar } = drawQuestion(game, content, practice);
+  const { question, bar } = drawQuestion(game, content, practice, category);
   game.usedQuestions.add(question.id);
   game.usedBars.add(barKey(question.id, bar));
   goto(game, "question");
+  game.topic = null;
+  for (const id of golden) game.players.get(id)!.goldenUsed = true;
   game.round = {
     id: ++game.roundSeq,
     number,
     practice,
     question,
     bar,
-    double: game.settings.doubleLast && number === game.settings.rounds,
+    double: isDouble(game.settings, number),
+    category,
+    golden,
     startedAt: 0,
     extraMs: 0,
     answers: new Map(),
@@ -264,25 +310,102 @@ function openQuestion(game: Game, content: Content, number: number, now: number)
   game.deadline = now + QUESTION_MS;
 }
 
+/* ---------- the topic ---------- */
+
+function openTopic(game: Game, content: Content, number: number, now: number) {
+  const rng = createRng(game.seed);
+  const pool = questionPool(game, content, game.settings.difficulty);
+  const topics = (list: Question[]) => [...new Set(list.map((q) => categoryOf(content, q)))];
+  const options = drawTopics(
+    topics(pool),
+    new Set(topics(pool.filter((q) => !game.usedQuestions.has(q.id)))),
+    game.round?.category ?? null,
+    rng,
+  );
+  // The game draws the first topic itself, and there is nothing to choose from one.
+  const chooserId =
+    game.history.length > 0 && options.length > 1 ? chooserFor([...game.players.values()], game.lastChooser, rng) : null;
+  const category = chooserId === null ? pick(options, rng) : null;
+  game.seed = rng.seed();
+  goto(game, "topic");
+  game.topic = { number, options, chooserId, category, golden: new Set() };
+  game.lastChooser = chooserId;
+  game.deadline = now + (category === null ? TOPIC_CHOOSE_MS : TOPIC_SHOW_MS);
+}
+
+function showTopic(game: Game, category: string, now: number) {
+  game.topic!.category = category;
+  if (game.pausedMs !== null) game.pausedMs = TOPIC_SHOW_MS;
+  else game.deadline = now + TOPIC_SHOW_MS;
+}
+
+/** Nobody chose in time, or the chooser left. */
+function drawTopic(game: Game, now: number) {
+  const rng = createRng(game.seed);
+  const category = pick(game.topic!.options, rng);
+  game.seed = rng.seed();
+  showTopic(game, category, now);
+}
+
+export function chooseTopic(game: Game, playerId: string, category: string, now: number): boolean {
+  const { topic } = game;
+  if (game.phase !== "topic" || game.pausedMs !== null || !topic) return false;
+  if (topic.category !== null || topic.chooserId !== playerId || !topic.options.includes(category)) return false;
+  showTopic(game, category, now);
+  return true;
+}
+
+/** Whether golden jumps can be called right now: the topic is up and the round is not doubled. */
+export const goldenOpen = (game: Game) =>
+  game.phase === "topic" && game.pausedMs === null && game.topic!.category !== null && !isDouble(game.settings, game.topic!.number);
+
+/** Until the window closes, a golden jump can also be taken back. */
+export function setGolden(game: Game, playerId: string, on: boolean): boolean {
+  const player = game.players.get(playerId);
+  if (!player || player.goldenUsed || !goldenOpen(game)) return false;
+  if (on) game.topic!.golden.add(playerId);
+  else game.topic!.golden.delete(playerId);
+  return true;
+}
+
+/** From the topic on to its question. */
+function askTopic(game: Game, content: Content, now: number) {
+  const { number, category, golden } = game.topic!;
+  if (category === null) return drawTopic(game, now);
+  openQuestion(game, content, number, now, { category, golden });
+}
+
+const PRACTICE = () => ({ category: null, golden: new Set<string>() });
+
 export function start(game: Game, content: Content, now: number): boolean {
   if ((game.phase !== "lobby" && game.phase !== "podium") || game.players.size === 0) return false;
-  for (const p of game.players.values()) p.score = 0;
+  resetPlayers(game);
   game.history = [];
   game.round = null;
   if (game.settings.practice) {
     goto(game, "intro");
     game.introStartedAt = now;
     game.deadline = now + INTRO_MS;
-  } else openQuestion(game, content, 1, now);
+  } else openTopic(game, content, 1, now);
   return true;
+}
+
+/** A new game: no points, and everybody has their golden jump back. */
+function resetPlayers(game: Game) {
+  for (const p of game.players.values()) {
+    p.score = 0;
+    p.goldenUsed = false;
+  }
+  game.lastChooser = null;
 }
 
 export function toLobby(game: Game) {
   if (game.phase === "lobby") return;
   goto(game, "lobby");
   game.round = null;
+  game.topic = null;
   game.history = [];
-  for (const p of game.players.values()) p.score = 0;
+  resetPlayers(game);
 }
 
 function openAnswering(game: Game, now: number) {
@@ -441,7 +564,13 @@ export function computeScores(game: Game, content: Content, round: Round): Map<s
   const metric = metricOf(index.dataset, round.question.metric);
   const answers = [...round.answers].flatMap(([playerId, a]) =>
     a.accepted
-      ? [{ playerId, value: a.accepted.value, elapsedMs: a.accepted.elapsedMs, rejections: a.rejected.length }]
+      ? [{
+          playerId,
+          value: a.accepted.value,
+          elapsedMs: a.accepted.elapsedMs,
+          rejections: a.rejected.length,
+          golden: round.golden.has(playerId),
+        }]
       : [],
   );
   // The reference scale is what truly clears the bar; an answer that got the benefit of the
@@ -530,14 +659,16 @@ export function next(game: Game, content: Content, now: number) {
   if (game.pausedMs !== null) return resume(game, now);
   switch (game.phase) {
     case "intro":
-      return openQuestion(game, content, 0, now);
+      return openQuestion(game, content, 0, now, PRACTICE());
+    case "topic":
+      return askTopic(game, content, now);
     case "question":
       return openAnswering(game, now);
     case "answering":
       return openReveal(game, content, now);
     case "reveal":
       if (!game.revealDone) return finishReveal(game);
-      if (game.round!.practice) return openQuestion(game, content, 1, now);
+      if (game.round!.practice) return openTopic(game, content, 1, now);
       game.history.push(game.round!);
       return goto(game, "scoreboard");
     case "scoreboard":
@@ -547,7 +678,7 @@ export function next(game: Game, content: Content, now: number) {
         game.settings = { ...game.settings, practice: false };
         return;
       }
-      return openQuestion(game, content, game.round!.number + 1, now);
+      return openTopic(game, content, game.round!.number + 1, now);
     case "lobby":
     case "podium":
       start(game, content, now);
@@ -583,7 +714,11 @@ export function extend(game: Game) {
 
 export function skip(game: Game, content: Content, now: number) {
   if (game.phase !== "question" && game.phase !== "answering") return;
-  openQuestion(game, content, game.round!.number, now);
+  const { number, category, golden } = game.round!;
+  // Another question on the same topic, if it has one left.
+  const left = questionPool(game, content, game.settings.difficulty)
+    .some((q) => categoryOf(content, q) === category && !game.usedQuestions.has(q.id));
+  openQuestion(game, content, number, now, { category: left ? category : null, golden });
 }
 
 /** Call when `game.deadline` has passed. */
@@ -591,7 +726,9 @@ export function tick(game: Game, content: Content, now: number) {
   if (game.deadline === null || now < game.deadline) return;
   switch (game.phase) {
     case "intro":
-      return openQuestion(game, content, 0, now);
+      return openQuestion(game, content, 0, now, PRACTICE());
+    case "topic":
+      return askTopic(game, content, now);
     case "question":
       return openAnswering(game, now);
     case "answering": {

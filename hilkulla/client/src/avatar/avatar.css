@@ -5,6 +5,7 @@
 .avatar.pose-done .figure { animation: hop 0.5s ease-out 1; }
 .avatar.pose-celebrate .figure { animation: cheer 0.8s ease-in-out infinite; }
 .avatar .arm { transform-box: view-box; }
+.avatar.golden { filter: drop-shadow(0 0 5px #ffd54a) drop-shadow(0 0 9px #ffd54a); }
 .avatar.cheer-1 .figure { transform-origin: 50px 76px; animation: spin 1.4s cubic-bezier(0.5, 0, 0.4, 1) infinite; }
 .avatar.cheer-2 .figure { animation: dab 1.3s ease-in-out infinite; }
 .avatar.cheer-3 .figure { animation: breathe 1.2s ease-in-out infinite; }

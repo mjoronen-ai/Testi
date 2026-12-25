@@ -7,8 +7,8 @@ import Fastify from "fastify";
 import { Server, type Socket } from "socket.io";
 import { z } from "zod";
 import {
-  ClapSchema, ConfirmSchema, HostCommandSchema, HostResumeSchema, PlayerJoinSchema, PlayerProfileSchema,
-  ROOM_CODE_LENGTH, ROOM_CODE_LETTERS, SearchSchema, SubmitSchema,
+  ClapSchema, ConfirmSchema, GoldenSchema, HostCommandSchema, HostResumeSchema, PlayerJoinSchema, PlayerProfileSchema,
+  ROOM_CODE_LENGTH, ROOM_CODE_LETTERS, SearchSchema, SubmitSchema, TopicSchema,
 } from "../../shared/protocol.ts";
 import type { Content } from "../core/content.ts";
 import { lanAddresses, type LanAddress } from "./network.ts";
@@ -176,6 +176,16 @@ export async function createApp(options: AppOptions) {
       if (!room || !playerId) return { ok: false, error: "forbidden" };
       const reply = room.confirm(playerId, round, entityId);
       return reply === "rate" ? { ok: false, error: "rate" } : { ok: true, reply };
+    });
+
+    on("player:topic", TopicSchema, ({ category }) => {
+      if (!room || !playerId) return { ok: false, error: "forbidden" };
+      return room.chooseTopic(playerId, category) ? { ok: true } : { ok: false, error: "closed" };
+    });
+
+    on("player:golden", GoldenSchema, ({ on }) => {
+      if (!room || !playerId) return { ok: false, error: "forbidden" };
+      return room.golden(playerId, on) ? { ok: true } : { ok: false, error: "closed" };
     });
 
     // No reply and no share of the other messages' allowance: a clap that is lost is lost.

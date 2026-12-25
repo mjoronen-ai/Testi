@@ -3,9 +3,9 @@ import type { HostView } from "../../../shared/protocol.ts";
 
 export type Light = "morning" | "day" | "evening" | "night";
 
-export function lightFor(view: Pick<HostView, "phase" | "question">): Light {
+export function lightFor(view: Pick<HostView, "phase" | "question" | "topic">): Light {
   if (view.phase === "podium") return "night";
-  const q = view.question;
+  const q = view.topic ? { ...view.topic, practice: false } : view.question;
   // The lobby, the lesson and the practice round happen in the morning.
   if (!q || q.practice) return "morning";
   if (q.number >= q.total) return "night";

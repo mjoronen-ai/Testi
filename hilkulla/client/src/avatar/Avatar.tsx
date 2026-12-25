@@ -61,9 +61,19 @@ const LEGS: Record<Pose, { d: string; feet: [number, number][] }> = {
   knock: { d: "M40 101l-12 16M60 101l14 10", feet: [[28, 117], [74, 111]] },
 };
 
-export function Avatar({ avatar, pose = "wait", title }: { avatar: AvatarData; pose?: Pose; title?: string }) {
+/** A four-pointed sparkle centred on x,y. */
+const sparkle = (x: number, y: number, r: number) =>
+  `M${x} ${y - r}Q${x} ${y} ${x + r} ${y}Q${x} ${y} ${x} ${y + r}Q${x} ${y} ${x - r} ${y}Q${x} ${y} ${x} ${y - r}z`;
+
+export function Avatar({ avatar, pose = "wait", title, golden = false }: {
+  avatar: AvatarData;
+  pose?: Pose;
+  title?: string;
+  /** Painted gold: a golden jump. */
+  golden?: boolean;
+}) {
   const body = BODIES[avatar.body]!;
-  const color = COLORS[avatar.color]!;
+  const color = golden ? "#ffc61a" : COLORS[avatar.color]!;
   const cheer = avatar.cheer ?? 0;
   const [left, right] = arms(pose, body.left, body.right, cheer, body.eyes - 18);
   const look: [number, number] = pose === "think" ? [2.5, -3] : pose === "nervous" ? [-3, 0] : [0, 0];
@@ -72,7 +82,7 @@ export function Avatar({ avatar, pose = "wait", title }: { avatar: AvatarData; p
   const legs = LEGS[pose];
 
   return (
-    <svg className={`avatar pose-${pose}${pose === "celebrate" ? ` cheer-${cheer}` : ""}`} viewBox="0 0 100 130" role={title ? "img" : undefined} aria-hidden={title ? undefined : true} aria-label={title}>
+    <svg className={`avatar pose-${pose}${pose === "celebrate" ? ` cheer-${cheer}` : ""}${golden ? " golden" : ""}`} viewBox="0 0 100 130" role={title ? "img" : undefined} aria-hidden={title ? undefined : true} aria-label={title}>
       <g className="figure">
         <path d={legs.d} {...limb} stroke={INK} strokeWidth={9} />
         <path d={legs.d} {...limb} stroke={color} strokeWidth={4} />
@@ -103,6 +113,12 @@ export function Avatar({ avatar, pose = "wait", title }: { avatar: AvatarData; p
         {ACCESSORIES[avatar.accessory]!(body)}
         {HATS[avatar.hat]!(body)}
       </g>
+      {golden && (
+        <path
+          className="sparkles" d={sparkle(10, 30, 9) + sparkle(90, 58, 7) + sparkle(14, 92, 6) + sparkle(84, 14, 6)}
+          fill="#fff6c2" stroke={INK} strokeWidth={1.5}
+        />
+      )}
       {pose === "think" && (
         <g className="thought" fill="#fff" stroke={INK} strokeWidth={2}>
           <circle cx={84} cy={38} r={3} /><circle cx={91} cy={28} r={4.5} /><circle cx={94} cy={12} r={7} />
