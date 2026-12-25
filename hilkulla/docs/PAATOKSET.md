@@ -1,0 +1,56 @@
+# Päätökset
+
+Tekniset ja suunnittelulliset ratkaisut sekä poikkeamat määrittelystä, lyhyin perusteluin.
+
+## Rakenne ja tekniikka
+
+- **Peli on alihakemistossa `hilkulla/`.** Säilössä oli jo toinen, tähän liittymätön projekti, johon ei haluttu koskea.
+- **Palvelin lähettää jäljellä olevan ajan, ei määräaikaa.** Puhelimen kelloon ei tarvitse luottaa edes näytössä; laskuri kulkee `performance.now()`-ajassa.
+- **Koko pelilogiikka on puhdasta koodia** (`server/core/`): aika annetaan parametrina, satunnaisuus siemenestä. Siksi tilakonetta voi testata ilman verkkoa ja odottelua.
+- **`views.ts` on ainoa paikka, jossa tila muuttuu viesteiksi.** Tietovuoto voi syntyä vain siellä, ja testi tarkistaa puhelimen saaman liikenteen.
+- **Zod ilman JIT-kääntäjää** (`shared/zod.ts`): kääntäjä kokeilee `eval`ia, jonka sisältöturvakäytäntö (CSP) estää.
+- **Tiukka CSP ja ei `data:`-upotuksia**: kaikki tiedostot tulevat omalta palvelimelta, myös fontit (Sofia Sans, OFL).
+- **Äänet syntetisoidaan Web Audiolla.** Ei tiedostoja, ei lisenssikysymyksiä.
+- **Rajoitukset:** enintään 50 pelaajaa huoneessa ja 300 huonetta, viestimäärä rajattu yhteyttä ja pelaajaa kohti, huoneiden luonti osoitetta kohti.
+- **Poistettu pelaaja ei voi liittyä samaan huoneeseen uudelleen** samalla laitteella.
+- **Tunnistamattomien vastausten lokissa ei ole pelaajien nimiä.**
+
+## Pelin kulku
+
+- **Välilyönti paljastuksessa** hyppää ensin esityksen loppuun ja vasta toisella painalluksella etenee. Näin lopputulos ei vilahda ohi.
+- **Viimeinen kutsu:** jos aika loppuu, kun joku katsoo "Tarkoititko?"-ehdotusta, hän saa 6 sekuntia aikaa vahvistaa. Vastausajaksi jää ensimmäisen lähetyksen aika.
+- **Ehdotuksen hylkääminen ei maksa mitään.** Alkuperäinen teksti säilyy isännälle yhdistettäväksi.
+- **Jos isäntä yhdistää kirjoitusasun**, sen jälkeen tehdyt hylätyt yritykset mitätöidään: pelaaja ei olisi tehnyt niitä, jos vastaus olisi tunnistunut.
+- **Isäntä voi palata aulaan mistä tahansa vaiheesta.**
+- **Sama vastaus hyppää yhdessä**, ja yli viiden ryhmästä piirretään viisi; nimet näkyvät listassa.
+
+## Pisteytys (poikkeamat luvun 4 kaavasta)
+
+Satunnaistestit löysivät kaksi kohtaa, joissa kaava rikkoi omat sääntönsä:
+
+- **Ryhmien väliin jää vähintään 2 pistettä, ei 1.** Kahden hylkäyksen jälkeen kerroin on 0,6, ja `round` voi pyöristää yhden pisteen eron tasapeliksi: parempi vastaus ei silloin saisikaan enempää.
+- **Katto painaa pinoutuneet parhaat alaspäin.** Kun samalla kierroksella on monta lähes yhtä hyvää arvoa, "+10 edelliseen" veisi parhaan yli 1200 pisteen. Ylimmät puristetaan 10 pisteen välein katon alle.
+
+Kultainen testi (luku 4) menee läpi sellaisenaan.
+
+## Rajan arvonta
+
+- **Kielissä epävarmuusvyöhyke koskee vain tunnettuja kieliä** (`zoneFamiliarity: 3`). Aineistossa on 455 kieltä, joten jokaisen pyöreän luvun 10 prosentin sisällä on jokin harvinainen kieli, eikä yksikään raja kelpaisi. Harvinaisen kielen vastaus arvostellaan silti pelaajan eduksi.
+- **Vaihteluvälit estävät rajan vain, kun ne muuttaisivat tuomion** (välin päät eri puolilla rajaa).
+- **Ansa** = kaikkien tuntema vastaus, joka jää niukasti väärälle puolelle (logaritmisella asteikolla 1,25-kertaisen sisään, lineaarisella yhden rajavälin sisään).
+- **Väkiluvuissa epävarmuus on 2 %**, vaikka määrittelyssä viralliset väkiluvut saivat nollan: käytetty sarja on vuosiarvio.
+
+## Aineistot
+
+- **Kaikki luvut haetaan skripteillä** (`scripts/data/`); lähde, päiväys ja määritelmä kulkevat aineiston mukana ja näkyvät paljastuksessa.
+- **Maat:** npm-paketti `world-countries` (ODbL), pinta-alat, rajanaapurit ja nimet. Nimivirheet korjataan `scripts/data/curation/countries.ts`:ssä.
+- **Väkiluvut:** Maailmanpankin sarja GitHub-peilin `datasets/population` kautta; Vatikaani Unicode CLDR:stä.
+- **Kielten puhujamäärät:** Unicode CLDR:n alueittaiset tiedot (äidinkieli ja toinen kieli). Ethnologueta ei kopioida. Aluetta kohti lasketaan kielen suurin osuus, ettei esimerkiksi kirjanorja ja uusnorja laskeudu kahdesti.
+- **Alkuaineet:** `Periodic-Table-JSON`; sen README sallii vapaan käytön, mutta lisenssitiedostoa ei saatu haettua.
+
+## Ulkoasu
+
+- **Yleisurheilukenttä:** tiilenpunainen rata, kalkkiviivat, kilpanumerot, tumma tulostaulu, keltainen rima. Ei liukuvärejä eikä lasikortteja.
+- **Hahmot ovat omaa SVG:tä:** kuusi osaa, kahdeksan vaihtoehtoa kussakin.
+- **Värin lisäksi aina merkki tai sana** (✓, ✕, ★, ▲ vähintään, ▼ enintään).
+- **`prefers-reduced-motion`:** hahmo ilmestyy suoraan hypyn huippuun ilman juoksua ja kierrettä.
