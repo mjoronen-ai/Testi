@@ -13,6 +13,10 @@ import "../styles/reveal.css";
 const REJECT_MS = 900;
 /** Athletes drawn for one group; more than this are only listed by name. */
 const MAX_TOGETHER = 5;
+/** Names longer than this are set smaller, and may wrap, so that they stay whole. */
+const LONG_CARD_NAME = 28;
+const LONG_TALLY_NAME = 17;
+const TALLY_HEIGHT = 690;
 
 /** Milliseconds into the show: the server's figure, then counted locally. */
 function useShowClock(view: HostView): number {
@@ -121,6 +125,10 @@ export function Reveal({ view, send, socket }: { view: HostView; send: (c: HostC
   };
   const card = current.jump ?? (current.fallen !== null ? reveal.rejected[current.fallen]! : null);
   const failedCard = current.jump === null;
+  const nameClass = (base: string, name: string, limit: number) => (name.length > limit ? `${base} long` : base);
+  // The tally switches to one line per answer when two lines each would not fit.
+  const compact = [...reveal.jumps, ...reveal.rejected]
+    .reduce((height, r) => height + (r.name.length > LONG_TALLY_NAME ? 105 : 88), 0) > TALLY_HEIGHT;
 
   return (
     <div className="screen-host reveal">
@@ -142,7 +150,7 @@ export function Reveal({ view, send, socket }: { view: HostView; send: (c: HostC
         {!outro && card && !suspense && (
           <div key={card.key} className={`call ${failedCard ? "failed" : ""}`}>
             <p className="call-verdict">{failedCard ? `✕ ${fi.reveal.knocked}` : `✓ ${limbo ? fi.reveal.under : fi.reveal.cleared}`}</p>
-            <p className="call-name">{card.name}</p>
+            <p className={nameClass("call-name", card.name, LONG_CARD_NAME)}>{card.name}</p>
             <p className="call-value">{card.value}</p>
             <p className="call-diff">{card.difference}</p>
             <p className="call-who">{names(card.playerIds)}</p>
@@ -164,7 +172,7 @@ export function Reveal({ view, send, socket }: { view: HostView; send: (c: HostC
         {outro && winners && (
           <div className="call">
             <p className="call-verdict">★ {winners.perfect ? fi.reveal.exact : fi.reveal.cleared}</p>
-            <p className="call-name">{winners.name}</p>
+            <p className={nameClass("call-name", winners.name, LONG_CARD_NAME)}>{winners.name}</p>
             <p className="call-value">{winners.value}</p>
             <p className="call-diff">{winners.difference}</p>
             <p className="call-who">{names(winners.playerIds)}</p>
@@ -174,11 +182,11 @@ export function Reveal({ view, send, socket }: { view: HostView; send: (c: HostC
       </div>
 
       <aside className="tally">
-        <ol className={`tally-list ${reveal.jumps.length + reveal.rejected.length > 7 ? "compact" : ""}`}>
+        <ol className={`tally-list ${compact ? "compact" : ""}`}>
           {[...landed].reverse().map((j) => (
             <li key={j.key} className="tally-row">
               <span className="tally-diff">{j.difference}</span>
-              <span className="tally-name">{j.name}</span>
+              <span className={nameClass("tally-name", j.name, LONG_TALLY_NAME)}>{j.name}</span>
               <span className="tally-points">{formatNumber(j.players[0]!.points)}</span>
               <span className="tally-who">{names(j.playerIds, 3)}</span>
             </li>
@@ -186,7 +194,7 @@ export function Reveal({ view, send, socket }: { view: HostView; send: (c: HostC
           {dropped.map((r) => (
             <li key={`x${r.key}`} className="tally-row failed">
               <span className="tally-diff">{r.difference}</span>
-              <span className="tally-name">✕ {r.name}</span>
+              <span className={nameClass("tally-name", r.name, LONG_TALLY_NAME)}>✕ {r.name}</span>
               <span className="tally-points">0</span>
               <span className="tally-who">{names(r.playerIds, 3)}</span>
             </li>

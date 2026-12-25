@@ -36,6 +36,7 @@ Kultainen testi (luku 4) menee läpi sellaisenaan.
 ## Rajan arvonta
 
 - **Kielissä epävarmuusvyöhyke koskee vain tunnettuja kieliä** (`zoneFamiliarity: 3`). Aineistossa on 455 kieltä, joten jokaisen pyöreän luvun 10 prosentin sisällä on jokin harvinainen kieli, eikä yksikään raja kelpaisi. Harvinaisen kielen vastaus arvostellaan silti pelaajan eduksi.
+- **Joissa sama periaate**, marginaalina 5 %: pituudet mitataan lähteissä niin eri tavoin, että lähes jokaisen pyöreän luvun vierestä löytyy jokin joki.
 - **Vaihteluvälit estävät rajan vain, kun ne muuttaisivat tuomion** (välin päät eri puolilla rajaa).
 - **Ansa** = kaikkien tuntema vastaus, joka jää niukasti väärälle puolelle (logaritmisella asteikolla 1,25-kertaisen sisään, lineaarisella yhden rajavälin sisään).
 - **Väkiluvuissa epävarmuus on 2 %**, vaikka määrittelyssä viralliset väkiluvut saivat nollan: käytetty sarja on vuosiarvio.
@@ -47,6 +48,18 @@ Kultainen testi (luku 4) menee läpi sellaisenaan.
 - **Väkiluvut:** Maailmanpankin sarja GitHub-peilin `datasets/population` kautta; Vatikaani Unicode CLDR:stä.
 - **Kielten puhujamäärät:** Unicode CLDR:n alueittaiset tiedot (äidinkieli ja toinen kieli). Ethnologueta ei kopioida. Aluetta kohti lasketaan kielen suurin osuus, ettei esimerkiksi kirjanorja ja uusnorja laskeudu kahdesti.
 - **Alkuaineet:** `Periodic-Table-JSON`; sen README sallii vapaan käytön, mutta lisenssitiedostoa ei saatu haettua.
+- **Presidentit:** `unitedstates/congress-legislators` (CC0).
+- **Vuoret, joet ja saaret:** käsin valittu nimilista, luvut Wikidatasta (CC0) ja verrattuna englanninkielisen Wikipedian tietolaatikkoon (CC BY-SA). Jos lähteet eroavat yli mittarin epävarmuuden, pelaaja saa hyödyn epäilyksestä; jos yli 25 %, kohde jätetään pois ja pelaajalle kerrotaan syy.
+- **Elokuvat:** Wikipedian tuottoisimpien 50 elokuvan lista sekä käsin valittu joukko tunnettuja elokuvia, joiden tuotto luetaan elokuvan omasta artikkelista. Jos luku on annettu välinä, käytetään keskiarvoa ja väli tallennetaan.
+- **Kunnat:** Tilastokeskus, taulukko 11ra (CC BY 4.0). Ruotsinkieliset nimet hyväksytään. Kuntien tuttuus päätellään väkiluvusta, ei käsin.
+- **EU-maat:** liittymisvuodet Wikidatasta, nimet ja kirjoitusasut maa-aineistosta. Perustajajäsenillä vuosi on 1958 (EEC aloitti), vaikka Rooman sopimus allekirjoitettiin 1957. Iso-Britannia on poissuljettu selityksen kanssa.
+- **Olympiakaupungit:** Wikidata. Vain kisat, joilla on osallistujamäärä, lasketaan, joten perutut ja tulevat kisat putoavat pois ilman käsin kirjoitettuja vuosilukuja.
+- **Puuttuu: eläinten kantoaika** (määrittelyn esimerkki 16). Wikidatassa ominaisuus puuttuu useimmilta tutuilta eläimiltä (esim. norsu, hevonen, lammas, ihminen), eikä AnAge-tietokantaa saatu tästä ympäristöstä. Lukuja ei arvattu.
+
+## Ylläpito
+
+- **Aineistot ovat tilannekuvia.** `npm run data` hakee ne uudelleen; `--refresh` ohittaa välimuistin. Elokuvien tuotot ja väkiluvut muuttuvat, vuoret eivät.
+- **Wikipedia rajoittaa hakuja**, joten ensimmäinen ajo kestää useita kymmeniä minuutteja. Välityspalvelimen takana tarvitaan `NODE_USE_ENV_PROXY=1`.
 
 ## Ulkoasu
 

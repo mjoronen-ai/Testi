@@ -39,7 +39,8 @@ export function formatValue(value: number, metric: FormatSpec): string {
     case "year":
       return String(value);
     case "approx": {
-      if (value >= 1e9) return withUnit(`${formatNumber(value / 1e9, 2)}${NBSP}${fi.format.billionShort}`, metric.unit);
+      // Three decimals, so that 1,004 billion does not look like exactly one.
+      if (value >= 1e9) return withUnit(`${formatNumber(value / 1e9, 3)}${NBSP}${fi.format.billionShort}`, metric.unit);
       if (value >= 1e6) {
         return withUnit(`${formatNumber(value / 1e6, value >= 1e8 ? 0 : 1)}${NBSP}${fi.format.millionShort}`, metric.unit);
       }

@@ -227,6 +227,51 @@ async function crowd(browser: Browser) {
   await app.close();
 }
 
+/** The longest names and biggest figures in the data, and a bar that is a year. */
+async function longNames(browser: Browser) {
+  const rounds: { id: string; bar: number; answers: string[]; name: string }[] = [
+    {
+      id: "film-classic", bar: 1_000_000_000, name: "30-films",
+      answers: [
+        "Taru sormusten herrasta: Kuninkaan paluu", "Harry Potter ja kuoleman varjelukset, osa 2",
+        "Pirates of the Caribbean: Kuolleen miehen kirstu", "Jurassic World: Kaatunut valtakunta", "Avengers: Endgame",
+      ],
+    },
+    {
+      id: "eu-since", bar: 1990, name: "31-years",
+      answers: ["Suomi", "Ruotsi", "Kroatia", "Puola", "Romania"],
+    },
+    {
+      id: "municipality-area-min", bar: 1000, name: "32-municipalities",
+      answers: ["Inari", "Sodankylä", "Kittilä", "Rovaniemi", "Kuusamo"],
+    },
+  ];
+  for (const round of rounds) {
+    const { app, url } = await server(round.id, [round.bar]);
+    const { page: host, code } = await openHost(browser, url);
+    const phone = await openPhone(browser, url, code);
+    await phone.getByLabel("Nimesi").fill("Maksimiliaaninen");
+    await phone.getByRole("button", { name: "Mukaan", exact: true }).click();
+    await phone.getByText("Olet mukana!").waitFor();
+    const bots = await joinBots(url, code, 4);
+    await host.getByRole("button", { name: "Aloita peli" }).click();
+    await host.getByText("Kierros 1/10").waitFor();
+    await next(host);
+    await phone.getByLabel("Vastauksesi").waitFor();
+    for (const [i, bot] of bots.entries()) await bot.submit(round.answers[i + 1]!);
+    await answer(phone, round.answers[0]!);
+    await host.locator(".reveal").waitFor();
+    await next(host);
+    await showDone(host);
+    await shot(host, `${round.name}-host`);
+    await shot(phone, `${round.name}-phone`);
+    for (const bot of bots) bot.close();
+    await phone.context().close();
+    await host.context().close();
+    await app.close();
+  }
+}
+
 execSync("npx vite build --logLevel warn", { cwd: root, stdio: "inherit" });
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
@@ -235,6 +280,7 @@ try {
   await fullGame(browser);
   await limbo(browser);
   await crowd(browser);
+  await longNames(browser);
 } finally {
   await browser.close();
 }

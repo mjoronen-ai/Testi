@@ -1,0 +1,74 @@
+{
+  "id": "eu-members",
+  "name": "EU-maat",
+  "category": "history",
+  "noun": {
+    "is": "EU-maa",
+    "wanted": "EU-maata"
+  },
+  "genericWords": [],
+  "metrics": [
+    {
+      "id": "joined",
+      "unit": "",
+      "scale": "linear",
+      "uncertainty": 0,
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q458",
+        "date": "2026-12-25",
+        "retrieved": "2026-12-25",
+        "license": "CC0"
+      },
+      "definition": "Liittymisvuosi; EEC:n perustajajäsenillä 1958.",
+      "showDefinition": true,
+      "format": "year",
+      "step": 5,
+      "zoneFamiliarity": 1
+    }
+  ],
+  "excluded": [
+    {
+      "name": "Iso-Britannia",
+      "aliases": [
+        "Britannia",
+        "Englanti",
+        "Yhdistynyt kuningaskunta",
+        "Yhdistyneet kuningaskunnat",
+        "UK",
+        "Ison-Britannian ja Pohjois-Irlannin yhdistynyt kuningaskunta",
+        "United Kingdom"
+      ],
+      "reason": "erosi EU:sta vuonna 2020."
+    }
+  ],
+  "entities": [
+    {"id":"nld","name":"Alankomaat","aliases":["Hollanti","Netherlands"],"familiarity":3,"values":{"joined":1958}},
+    {"id":"bel","name":"Belgia","aliases":["Belgian kuningaskunta","Belgium"],"familiarity":3,"values":{"joined":1958}},
+    {"id":"bgr","name":"Bulgaria","aliases":["Bulgarian tasavalta"],"familiarity":3,"values":{"joined":2007}},
+    {"id":"esp","name":"Espanja","aliases":["Espanjan kuningaskunta","Spain"],"familiarity":3,"values":{"joined":1986}},
+    {"id":"irl","name":"Irlanti","aliases":["Irlannin tasavalta","Ireland"],"familiarity":3,"values":{"joined":1973}},
+    {"id":"ita","name":"Italia","aliases":["Italian tasavalta","Italy"],"familiarity":3,"values":{"joined":1958}},
+    {"id":"aut","name":"Itävalta","aliases":["Itävallan tasavalta","Austria"],"familiarity":3,"values":{"joined":1995}},
+    {"id":"grc","name":"Kreikka","aliases":["Helleenien tasavalta","Greece"],"familiarity":3,"values":{"joined":1981}},
+    {"id":"hrv","name":"Kroatia","aliases":["Kroatian tasavalta","Croatia"],"familiarity":3,"values":{"joined":2013}},
+    {"id":"cyp","name":"Kypros","aliases":["Kyproksen tasavalta","Cyprus"],"familiarity":3,"values":{"joined":2004}},
+    {"id":"lva","name":"Latvia","aliases":["Latvian tasavalta"],"familiarity":3,"values":{"joined":2004}},
+    {"id":"ltu","name":"Liettua","aliases":["Liettuan tasavalta","Lithuania"],"familiarity":3,"values":{"joined":2004}},
+    {"id":"lux","name":"Luxemburg","aliases":["Luxemburgin suurherttuakunta","Luxembourg"],"familiarity":3,"values":{"joined":1958}},
+    {"id":"mlt","name":"Malta","aliases":["Maltan tasavalta"],"familiarity":3,"values":{"joined":2004}},
+    {"id":"prt","name":"Portugali","aliases":["Portugalin tasavalta","Portugal"],"familiarity":3,"values":{"joined":1986}},
+    {"id":"pol","name":"Puola","aliases":["Puolan tasavalta","Poland"],"familiarity":3,"values":{"joined":2004}},
+    {"id":"fra","name":"Ranska","aliases":["Ranskan tasavalta","France"],"familiarity":3,"values":{"joined":1958}},
+    {"id":"rou","name":"Romania","aliases":[],"familiarity":3,"values":{"joined":2007}},
+    {"id":"swe","name":"Ruotsi","aliases":["Ruotsin kuningaskunta","Sweden"],"familiarity":3,"values":{"joined":1995}},
+    {"id":"deu","name":"Saksa","aliases":["Saksan liittotasavalta","Germany"],"familiarity":3,"values":{"joined":1958}},
+    {"id":"svk","name":"Slovakia","aliases":["Slovakian tasavalta"],"familiarity":3,"values":{"joined":2004}},
+    {"id":"svn","name":"Slovenia","aliases":["Slovenian tasavalta"],"familiarity":3,"values":{"joined":2004}},
+    {"id":"fin","name":"Suomi","aliases":["Suomen tasavalta","Finland"],"familiarity":3,"values":{"joined":1995}},
+    {"id":"dnk","name":"Tanska","aliases":["Tanskan kuningaskunta","Denmark"],"familiarity":3,"values":{"joined":1973}},
+    {"id":"cze","name":"Tšekki","aliases":["Tšekinmaa","Tšekin tasavalta","Czechia"],"familiarity":3,"values":{"joined":2004}},
+    {"id":"hun","name":"Unkari","aliases":["Hungary"],"familiarity":3,"values":{"joined":2004}},
+    {"id":"est","name":"Viro","aliases":["Eesti","Viron tasavalta","Estonia"],"familiarity":3,"values":{"joined":2004}}
+  ]
+}

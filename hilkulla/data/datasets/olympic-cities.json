@@ -1,0 +1,195 @@
+{
+  "id": "olympic-cities",
+  "name": "Olympiakaupungit",
+  "category": "sport",
+  "noun": {
+    "is": "kesäolympialaisten isäntäkaupunki",
+    "wanted": "kesäolympiakaupunkia"
+  },
+  "genericWords": [
+    "kaupunki"
+  ],
+  "metrics": [
+    {
+      "id": "hosted",
+      "unit": "",
+      "scale": "linear",
+      "uncertainty": 0,
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q159821",
+        "date": "2026-12-25",
+        "retrieved": "2026-12-25",
+        "license": "CC0"
+      },
+      "definition": "Vuosi, jona kaupunki on järjestänyt kesäolympialaiset (Tokion 2020 kisat pidettiin 2021).",
+      "showDefinition": true,
+      "format": "year",
+      "step": 4,
+      "zoneFamiliarity": 1
+    }
+  ],
+  "excluded": [
+    {
+      "name": "Brisbane",
+      "aliases": [],
+      "reason": "kisat ovat vielä edessä."
+    },
+    {
+      "name": "Chamonix",
+      "aliases": [
+        "Chamonix-Mont-Blanc"
+      ],
+      "reason": "ei ole isännöinyt kesäkisoja."
+    },
+    {
+      "name": "Sankt Moritz",
+      "aliases": [
+        "St. Moritz",
+        "St Moritz"
+      ],
+      "reason": "ei ole isännöinyt kesäkisoja."
+    },
+    {
+      "name": "Lake Placid",
+      "aliases": [
+        "Lake Placid, New York"
+      ],
+      "reason": "ei ole isännöinyt kesäkisoja."
+    },
+    {
+      "name": "Garmisch-Partenkirchen",
+      "aliases": [
+        "Garmisch"
+      ],
+      "reason": "ei ole isännöinyt kesäkisoja."
+    },
+    {
+      "name": "Oslo",
+      "aliases": [],
+      "reason": "ei ole isännöinyt kesäkisoja."
+    },
+    {
+      "name": "Cortina d’Ampezzo",
+      "aliases": [
+        "Cortina d'Ampezzo"
+      ],
+      "reason": "ei ole isännöinyt kesäkisoja."
+    },
+    {
+      "name": "Squaw Valley, California",
+      "aliases": [],
+      "reason": "ei ole isännöinyt kesäkisoja."
+    },
+    {
+      "name": "Innsbruck",
+      "aliases": [],
+      "reason": "ei ole isännöinyt kesäkisoja."
+    },
+    {
+      "name": "Grenoble",
+      "aliases": [],
+      "reason": "ei ole isännöinyt kesäkisoja."
+    },
+    {
+      "name": "Sapporo",
+      "aliases": [
+        "Sapporo, Japan"
+      ],
+      "reason": "ei ole isännöinyt kesäkisoja."
+    },
+    {
+      "name": "Sarajevo",
+      "aliases": [],
+      "reason": "ei ole isännöinyt kesäkisoja."
+    },
+    {
+      "name": "Calgary",
+      "aliases": [],
+      "reason": "ei ole isännöinyt kesäkisoja."
+    },
+    {
+      "name": "Albertville",
+      "aliases": [],
+      "reason": "ei ole isännöinyt kesäkisoja."
+    },
+    {
+      "name": "Lillehammer",
+      "aliases": [],
+      "reason": "ei ole isännöinyt kesäkisoja."
+    },
+    {
+      "name": "Nagano",
+      "aliases": [
+        "Nagano (city)"
+      ],
+      "reason": "ei ole isännöinyt kesäkisoja."
+    },
+    {
+      "name": "Salt Lake City",
+      "aliases": [],
+      "reason": "ei ole isännöinyt kesäkisoja."
+    },
+    {
+      "name": "Torino",
+      "aliases": [
+        "Turin"
+      ],
+      "reason": "ei ole isännöinyt kesäkisoja."
+    },
+    {
+      "name": "Vancouver",
+      "aliases": [],
+      "reason": "ei ole isännöinyt kesäkisoja."
+    },
+    {
+      "name": "Sotši",
+      "aliases": [
+        "Sochi",
+        "Sotshi",
+        "Sotsi"
+      ],
+      "reason": "ei ole isännöinyt kesäkisoja."
+    },
+    {
+      "name": "Pyeongchang",
+      "aliases": [
+        "Pyeongchang County",
+        "Pjongchang"
+      ],
+      "reason": "ei ole isännöinyt kesäkisoja."
+    },
+    {
+      "name": "Milano",
+      "aliases": [
+        "Milan"
+      ],
+      "reason": "ei ole isännöinyt kesäkisoja."
+    }
+  ],
+  "entities": [
+    {"id":"athens","name":"Ateena","aliases":["Athens"],"familiarity":3,"values":{"hosted":[1896,2004]}},
+    {"id":"paris","name":"Pariisi","aliases":["Paris"],"familiarity":3,"values":{"hosted":[1900,1924,2024]}},
+    {"id":"st-louis","name":"St. Louis","aliases":["Saint Louis"],"familiarity":2,"values":{"hosted":1904}},
+    {"id":"london","name":"Lontoo","aliases":["London"],"familiarity":3,"values":{"hosted":[1908,1948,2012]}},
+    {"id":"stockholm","name":"Tukholma","aliases":["Stockholm"],"familiarity":3,"values":{"hosted":1912}},
+    {"id":"antwerp","name":"Antwerpen","aliases":["Antwerp"],"familiarity":2,"values":{"hosted":1920}},
+    {"id":"amsterdam","name":"Amsterdam","aliases":[],"familiarity":3,"values":{"hosted":1928}},
+    {"id":"los-angeles","name":"Los Angeles","aliases":["LA"],"familiarity":3,"values":{"hosted":[1932,1984]}},
+    {"id":"berlin","name":"Berliini","aliases":["Berlin"],"familiarity":3,"values":{"hosted":1936}},
+    {"id":"helsinki","name":"Helsinki","aliases":["Hki","Hesa","Helsingin kaupunki"],"familiarity":3,"values":{"hosted":1952}},
+    {"id":"melbourne","name":"Melbourne","aliases":[],"familiarity":3,"values":{"hosted":1956}},
+    {"id":"rome","name":"Rooma","aliases":["Rome"],"familiarity":3,"values":{"hosted":1960}},
+    {"id":"tokyo","name":"Tokio","aliases":["Tokyo"],"familiarity":3,"values":{"hosted":[1964,2021]}},
+    {"id":"mexico-city","name":"México","aliases":["Mexico City","Mexico","Méxicon kaupunki","Meksikon kaupunki"],"familiarity":3,"values":{"hosted":1968}},
+    {"id":"munich","name":"München","aliases":["Munich"],"familiarity":3,"values":{"hosted":1972}},
+    {"id":"montreal","name":"Montreal","aliases":[],"familiarity":3,"values":{"hosted":1976}},
+    {"id":"moscow","name":"Moskova","aliases":["Moscow"],"familiarity":3,"values":{"hosted":1980}},
+    {"id":"seoul","name":"Soul","aliases":["Seoul"],"familiarity":3,"values":{"hosted":1988}},
+    {"id":"barcelona","name":"Barcelona","aliases":[],"familiarity":3,"values":{"hosted":1992}},
+    {"id":"atlanta","name":"Atlanta","aliases":[],"familiarity":3,"values":{"hosted":1996}},
+    {"id":"sydney","name":"Sydney","aliases":[],"familiarity":3,"values":{"hosted":2000}},
+    {"id":"beijing","name":"Peking","aliases":["Beijing"],"familiarity":3,"values":{"hosted":2008}},
+    {"id":"rio-de-janeiro","name":"Rio de Janeiro","aliases":["Rio"],"familiarity":3,"values":{"hosted":2016}}
+  ]
+}

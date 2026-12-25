@@ -18,16 +18,30 @@ export const packageVersion = (name: string) =>
   (JSON.parse(readFileSync(path.join(ROOT, "node_modules", name, "package.json"), "utf8")) as { version: string })
     .version;
 
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/** Fetches, waiting patiently when the server asks us to slow down. */
+async function fetchPolitely(url: string, init?: RequestInit): Promise<Response> {
+  for (let attempt = 1; ; attempt++) {
+    const res = await fetch(url, {
+      ...init,
+      headers: { "User-Agent": "hilkulla-data-build/1.0", ...init?.headers },
+    });
+    if (![429, 502, 503, 504].includes(res.status)) return res;
+    if (attempt === 8) return res;
+    const asked = Number(res.headers.get("retry-after")) || 0;
+    await sleep(Math.max(asked, 10 * attempt) * 1000);
+  }
+}
+
 /** Downloads once and keeps the file in .cache/, so a rebuild is repeatable offline. */
-export async function download(url: string, name: string, init?: RequestInit): Promise<string> {
+export async function download(url: string, name: string, init?: RequestInit, pauseMs = 0): Promise<string> {
   const file = path.join(ROOT, ".cache", name);
   if (existsSync(file) && !process.argv.includes("--refresh")) return readFileSync(file, "utf8");
-  const res = await fetch(url, {
-    ...init,
-    headers: { "User-Agent": "hilkulla-data-build/1.0", ...init?.headers },
-  });
+  const res = await fetchPolitely(url, init);
   if (!res.ok) throw new Error(`${res.status} ${res.statusText} from ${url}`);
   const text = await res.text();
+  if (pauseMs) await sleep(pauseMs);
   mkdirSync(path.dirname(file), { recursive: true });
   writeFileSync(file, text);
   return text;
