@@ -17,11 +17,11 @@
       "scale": "log",
       "uncertainty": 0.04,
       "source": {
-        "name": "Wikidata",
+        "name": "Wikidata, verrattu englanninkieliseen Wikipediaan",
         "url": "https://www.wikidata.org/",
         "date": "2026-12-25",
         "retrieved": "2026-12-25",
-        "license": "CC0"
+        "license": "CC0 (Wikidata), CC BY-SA 4.0 (Wikipedia)"
       },
       "definition": "Saaren pinta-ala.",
       "showDefinition": false,
@@ -33,22 +33,23 @@
     {
       "name": "Seram",
       "aliases": [
+        "Seram Island",
         "Ceram"
       ],
-      "reason": "lähteen pinta-ala on virheellinen, joten saari puuttuu pelistä."
+      "reason": "lähteet ovat liian eri mieltä, joten se puuttuu pelistä."
     }
   ],
   "entities": [
     {"id":"greenland","name":"Grönlanti","aliases":["Greenland"],"familiarity":3,"values":{"area":2166086}},
     {"id":"madagascar","name":"Madagaskar","aliases":["Madagascar","Madagaskarin tasavalta"],"familiarity":3,"values":{"area":587295}},
-    {"id":"great-britain","name":"Iso-Britannia","aliases":["Britannia","Iso-Britannian saari","Great Britain"],"familiarity":3,"values":{"area":228938}},
+    {"id":"great-britain","name":"Iso-Britannia","aliases":["Britannia","Iso-Britannian saari","Great Britain"],"familiarity":3,"values":{"area":228938},"ranges":{"area":[209331,228938]}},
     {"id":"ireland","name":"Irlanti","aliases":["Ireland","Eire"],"familiarity":3,"values":{"area":84421}},
     {"id":"iceland","name":"Islanti","aliases":["Iceland","Islannin tasavalta"],"familiarity":3,"values":{"area":103004}},
     {"id":"cuba","name":"Kuuba","aliases":["Cuba","Kuuban tasavalta"],"familiarity":3,"values":{"area":109884}},
     {"id":"jamaica","name":"Jamaika","aliases":["Jamaica"],"familiarity":3,"values":{"area":10992}},
     {"id":"cyprus","name":"Kypros","aliases":["Kyproksen saari","Cyprus","Kyproksen tasavalta"],"familiarity":3,"values":{"area":9242}},
     {"id":"crete","name":"Kreeta","aliases":["Crete"],"familiarity":3,"values":{"area":8336}},
-    {"id":"gotland","name":"Gotlanti","aliases":["Gotland"],"familiarity":3,"values":{"area":2968}},
+    {"id":"gotland","name":"Gotlanti","aliases":["Gotland"],"familiarity":3,"values":{"area":2968},"ranges":{"area":[2968,3184]}},
     {"id":"sicily","name":"Sisilia","aliases":["Sicily","Sisilian alue"],"familiarity":3,"values":{"area":25711}},
     {"id":"sardinia","name":"Sardinia","aliases":["Sardinian alue"],"familiarity":3,"values":{"area":23949}},
     {"id":"corsica","name":"Korsika","aliases":["Corsica"],"familiarity":3,"values":{"area":8680}},
@@ -66,13 +67,13 @@
     {"id":"bali","name":"Bali","aliases":[],"familiarity":3,"values":{"area":5780}},
     {"id":"baffin-island","name":"Baffininsaari","aliases":["Baffin Island"],"familiarity":2,"values":{"area":507451}},
     {"id":"victoria-island","name":"Victoriansaari","aliases":["Victoria Island"],"familiarity":2,"values":{"area":217291}},
-    {"id":"sulawesi","name":"Sulawesi","aliases":["Celebes"],"familiarity":2,"values":{"area":174600}},
+    {"id":"sulawesi","name":"Sulawesi","aliases":["Celebes"],"familiarity":2,"values":{"area":174600},"ranges":{"area":[174600,186064]}},
     {"id":"south-island","name":"Uuden-Seelannin Eteläsaari","aliases":["Eteläsaari","South Island"],"familiarity":2,"values":{"area":150437}},
     {"id":"north-island","name":"Uuden-Seelannin Pohjoissaari","aliases":["Pohjoissaari","North Island","Northern Island"],"familiarity":2,"values":{"area":113729}},
     {"id":"luzon","name":"Luzon","aliases":[],"familiarity":2,"values":{"area":109965}},
     {"id":"newfoundland-island","name":"Newfoundland","aliases":[],"familiarity":2,"values":{"area":108860}},
     {"id":"mindanao","name":"Mindanao","aliases":[],"familiarity":2,"values":{"area":97530}},
-    {"id":"hokkaido","name":"Hokkaidō","aliases":["Hokkaido","Mosir"],"familiarity":2,"values":{"area":77984}},
+    {"id":"hokkaido","name":"Hokkaidō","aliases":["Hokkaido","Mosir"],"familiarity":2,"values":{"area":77984},"ranges":{"area":[77984,83424]}},
     {"id":"hispaniola","name":"Hispaniola","aliases":["Haiti"],"familiarity":2,"values":{"area":76420}},
     {"id":"sakhalin","name":"Sahalin","aliases":["Sakhalin"],"familiarity":2,"values":{"area":74718}},
     {"id":"tasmania","name":"Tasmania","aliases":["Van Diemenin maa"],"familiarity":2,"values":{"area":68401}},
@@ -107,8 +108,8 @@
     {"id":"new-britain","name":"Uusi-Britannia","aliases":["New Britain"],"familiarity":1,"values":{"area":36520}},
     {"id":"shikoku","name":"Shikoku","aliases":[],"familiarity":1,"values":{"area":18297}},
     {"id":"halmahera","name":"Halmahera","aliases":["Halmahera Island"],"familiarity":1,"values":{"area":17780}},
-    {"id":"flores","name":"Flores","aliases":["Flores Island"],"familiarity":1,"values":{"area":13540}},
-    {"id":"sumbawa","name":"Sumbawa","aliases":["Sumbawa Island"],"familiarity":1,"values":{"area":14386}},
+    {"id":"flores","name":"Flores","aliases":["Flores Island"],"familiarity":1,"values":{"area":13540},"ranges":{"area":[13540,14250]}},
+    {"id":"sumbawa","name":"Sumbawa","aliases":["Sumbawa Island"],"familiarity":1,"values":{"area":14386},"ranges":{"area":[14386,15448]}},
     {"id":"yuzhny-island","name":"Novaja Zemljan eteläsaari","aliases":["Eteläsaari","Juzny","Yuzhny Island"],"familiarity":1,"values":{"area":33275}},
     {"id":"negros","name":"Negros","aliases":[],"familiarity":1,"values":{"area":13075}},
     {"id":"samar","name":"Samar","aliases":["Samar Island"],"familiarity":1,"values":{"area":13429}},
@@ -120,6 +121,6 @@
     {"id":"viti-levu","name":"Viti Levu","aliases":[],"familiarity":1,"values":{"area":10531}},
     {"id":"lombok","name":"Lombok","aliases":["Lombok Island"],"familiarity":1,"values":{"area":4514},"ranges":{"area":[4514,5435]}},
     {"id":"kimitoon","name":"Kemiönsaari","aliases":["Kimitoön","Kemiönsaaren kunta","Kimitoöns kommun"],"familiarity":1,"values":{"area":687}},
-    {"id":"unguja","name":"Unguja","aliases":[],"familiarity":1,"values":{"area":1575}}
+    {"id":"unguja","name":"Unguja","aliases":[],"familiarity":1,"values":{"area":1575},"ranges":{"area":[1575,1666]}}
   ]
 }

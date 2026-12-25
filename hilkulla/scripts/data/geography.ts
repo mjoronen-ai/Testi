@@ -56,11 +56,15 @@ async function build(spec: Spec) {
     const measure = infoboxMeasure(await article(item.title, 0), spec.fields);
     const other = measure === null ? null : round(measure / spec.per);
     if (other === null) unchecked.push(item.title);
-    else if (Math.abs(other - value) > Math.max(other, value) * HOPELESS) {
+    const disagrees = other !== null && Math.abs(other - value) > Math.max(other, value) * HOPELESS;
+    const trusted = spec.selection.trust?.[item.title];
+    if (disagrees && !trusted) {
       console.warn(`${spec.id}: ${item.title}: Wikidata ${value}, Wikipedia ${other}; left out`);
       excluded.push({ name, aliases, reason: "lähteet ovat liian eri mieltä, joten se puuttuu pelistä." });
       continue;
     }
+    // The other figure still counts in the player's favour through the range.
+    const shown = disagrees && trusted === "wikipedia" ? other! : value;
     const all = other === null ? values : [...values, other];
     const [low, high] = [Math.min(...all), Math.max(...all)];
     entities.push({
@@ -68,7 +72,7 @@ async function build(spec: Spec) {
       name,
       aliases,
       familiarity: familiarity.get(item.title)!,
-      values: { [spec.metric.id]: value },
+      values: { [spec.metric.id]: shown },
       ...(high - low > high * spec.metric.uncertainty ? { ranges: { [spec.metric.id]: [low, high] as [number, number] } } : {}),
     });
   }
@@ -117,7 +121,7 @@ export const buildIslands = () =>
   build({
     id: "islands", name: "Saaret", noun: { is: "saari", wanted: "saarta" },
     genericWords: ["saari", "island"], selection: ISLANDS, property: "P2046", per: 1e6,
-    fields: ["area_km2", "area", "area_sqmi"],
+    fields: ["area_land_km2", "area_km2", "area_total_km2", "area", "area_sqmi"],
     metric: {
       id: "area", unit: "km²", scale: "log", uncertainty: 0.04, zoneFamiliarity: 2,
       definition: "Saaren pinta-ala.",

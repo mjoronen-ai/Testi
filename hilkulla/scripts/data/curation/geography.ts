@@ -8,6 +8,8 @@ export interface Selection {
   fairly: string[];
   obscure: string[];
   names?: Record<string, { name?: string; aliases?: string[] }>;
+  /** Where the two sources differ a lot, which one measures what people mean. */
+  trust?: Record<string, "wikidata" | "wikipedia">;
   /** Left out on purpose; the reason is told to a player who tries one. */
   excluded?: { name: string; aliases: string[]; reason: string }[];
 }
@@ -50,6 +52,10 @@ export const MOUNTAINS: Selection = {
 };
 
 export const RIVERS: Selection = {
+  trust: {
+    "Congo River": "wikidata", "Paraná River": "wikidata", "St. Lawrence River": "wikidata",
+    "Mackenzie River": "wikidata", "Dalälven": "wikipedia",
+  },
   well: [
     "Nile", "Amazon River", "Mississippi River", "Danube", "Volga", "Rhine", "Seine", "River Thames", "Yangtze",
     "Yellow River", "Ganges", "Neva", "Kemijoki", "Kymijoki", "Oulujoki", "Torne (Finnish and Swedish river)", "Vuoksi",
