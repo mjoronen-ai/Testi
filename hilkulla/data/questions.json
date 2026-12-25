@@ -17,5 +17,11 @@
   { "id": "atomic-max", "dataset": "elements", "metric": "number", "direction": "max", "difficulty": 1, "thresholds": "auto", "text": "Nimeä alkuaine, jonka järjestysluku on enintään {raja}." },
   { "id": "melting-min", "dataset": "elements", "metric": "melting", "direction": "min", "difficulty": 3, "thresholds": "auto", "text": "Nimeä alkuaine, jonka sulamispiste on vähintään {raja}." },
   { "id": "melting-classic", "dataset": "elements", "metric": "melting", "direction": "min", "difficulty": 3, "thresholds": [1000], "text": "Nimeä alkuaine, jonka sulamispiste on vähintään {raja}." },
-  { "id": "melting-max", "dataset": "elements", "metric": "melting", "direction": "max", "difficulty": 3, "thresholds": "auto", "text": "Nimeä alkuaine, jonka sulamispiste on enintään {raja}." }
+  { "id": "melting-max", "dataset": "elements", "metric": "melting", "direction": "max", "difficulty": 3, "thresholds": "auto", "text": "Nimeä alkuaine, jonka sulamispiste on enintään {raja}." },
+  { "id": "president-since", "dataset": "presidents", "metric": "inaugurated", "direction": "min", "difficulty": 2, "thresholds": "auto", "text": "Nimeä Yhdysvaltain presidentti, joka on astunut virkaan vuonna {raja} tai myöhemmin." },
+  { "id": "president-classic", "dataset": "presidents", "metric": "inaugurated", "direction": "min", "difficulty": 1, "thresholds": [1950], "text": "Nimeä Yhdysvaltain presidentti, joka on astunut virkaan vuonna {raja} tai myöhemmin." },
+  { "id": "president-before", "dataset": "presidents", "metric": "inaugurated", "direction": "max", "difficulty": 2, "thresholds": [1870, 1900], "text": "Nimeä Yhdysvaltain presidentti, joka on astunut virkaan vuonna {raja} tai aiemmin." },
+  { "id": "president-born", "dataset": "presidents", "metric": "born", "direction": "min", "difficulty": 3, "thresholds": "auto", "text": "Nimeä Yhdysvaltain presidentti, joka on syntynyt vuonna {raja} tai myöhemmin." },
+  { "id": "president-young", "dataset": "presidents", "metric": "age", "direction": "max", "difficulty": 3, "thresholds": "auto", "text": "Nimeä Yhdysvaltain presidentti, joka oli virkaan astuessaan enintään {raja}-vuotias." },
+  { "id": "president-old", "dataset": "presidents", "metric": "age", "direction": "min", "difficulty": 3, "thresholds": "auto", "text": "Nimeä Yhdysvaltain presidentti, joka oli virkaan astuessaan vähintään {raja}-vuotias." }
 ]

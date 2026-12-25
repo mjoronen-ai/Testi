@@ -2,11 +2,13 @@
 import { buildCountries } from "./countries.ts";
 import { buildElements } from "./elements.ts";
 import { buildLanguages } from "./languages.ts";
+import { buildPresidents } from "./presidents.ts";
 
 const builders: Record<string, () => Promise<void>> = {
   countries: buildCountries,
   languages: buildLanguages,
   elements: buildElements,
+  presidents: buildPresidents,
 };
 
 const wanted = process.argv.slice(2).filter((a) => !a.startsWith("--"));

@@ -1,0 +1,116 @@
+{
+  "id": "presidents",
+  "name": "Yhdysvaltain presidentit",
+  "category": "history",
+  "noun": {
+    "is": "Yhdysvaltain presidentti",
+    "wanted": "Yhdysvaltain presidenttiä"
+  },
+  "genericWords": [
+    "presidentti"
+  ],
+  "metrics": [
+    {
+      "id": "inaugurated",
+      "unit": "",
+      "scale": "linear",
+      "uncertainty": 0,
+      "source": {
+        "name": "unitedstates/congress-legislators",
+        "url": "https://github.com/unitedstates/congress-legislators",
+        "date": "2026-12-25",
+        "retrieved": "2026-12-25",
+        "license": "CC0"
+      },
+      "definition": "Vuosi, jona presidentti astui virkaan. Jatkokausia ei lasketa erikseen.",
+      "showDefinition": true,
+      "format": "year",
+      "step": 10,
+      "zoneFamiliarity": 1
+    },
+    {
+      "id": "born",
+      "unit": "",
+      "scale": "linear",
+      "uncertainty": 0,
+      "source": {
+        "name": "unitedstates/congress-legislators",
+        "url": "https://github.com/unitedstates/congress-legislators",
+        "date": "2026-12-25",
+        "retrieved": "2026-12-25",
+        "license": "CC0"
+      },
+      "definition": "Presidentin syntymävuosi.",
+      "showDefinition": false,
+      "format": "year",
+      "step": 10,
+      "zoneFamiliarity": 1
+    },
+    {
+      "id": "age",
+      "unit": "",
+      "scale": "linear",
+      "uncertainty": 0,
+      "source": {
+        "name": "unitedstates/congress-legislators",
+        "url": "https://github.com/unitedstates/congress-legislators",
+        "date": "2026-12-25",
+        "retrieved": "2026-12-25",
+        "license": "CC0"
+      },
+      "definition": "Ikä täysinä vuosina, kun presidentti astui virkaan ensimmäisen kerran.",
+      "showDefinition": true,
+      "format": "integer",
+      "step": 5,
+      "zoneFamiliarity": 1
+    }
+  ],
+  "excluded": [],
+  "entities": [
+    {"id":"george-washington","name":"George Washington","aliases":["Washington"],"familiarity":3,"values":{"inaugurated":1789,"born":1732,"age":57}},
+    {"id":"john-adams","name":"John Adams","aliases":["Adams"],"familiarity":2,"values":{"inaugurated":1797,"born":1735,"age":61}},
+    {"id":"thomas-jefferson","name":"Thomas Jefferson","aliases":["Jefferson"],"familiarity":3,"values":{"inaugurated":1801,"born":1743,"age":57}},
+    {"id":"james-madison","name":"James Madison","aliases":["Madison"],"familiarity":2,"values":{"inaugurated":1809,"born":1751,"age":57}},
+    {"id":"james-monroe","name":"James Monroe","aliases":["Monroe"],"familiarity":2,"values":{"inaugurated":1817,"born":1758,"age":58}},
+    {"id":"john-quincy-adams","name":"John Quincy Adams","aliases":["Adams","Quincy Adams"],"familiarity":1,"values":{"inaugurated":1825,"born":1767,"age":57}},
+    {"id":"andrew-jackson","name":"Andrew Jackson","aliases":["Jackson"],"familiarity":2,"values":{"inaugurated":1829,"born":1767,"age":61}},
+    {"id":"martin-van-buren","name":"Martin Van Buren","aliases":["Van Buren"],"familiarity":1,"values":{"inaugurated":1837,"born":1782,"age":54}},
+    {"id":"william-henry-harrison","name":"William Henry Harrison","aliases":["Harrison","William Harrison"],"familiarity":1,"values":{"inaugurated":1841,"born":1773,"age":68}},
+    {"id":"john-tyler","name":"John Tyler","aliases":["Tyler"],"familiarity":1,"values":{"inaugurated":1841,"born":1790,"age":51}},
+    {"id":"james-k-polk","name":"James K. Polk","aliases":["Polk","James Polk"],"familiarity":1,"values":{"inaugurated":1845,"born":1795,"age":49}},
+    {"id":"zachary-taylor","name":"Zachary Taylor","aliases":["Taylor"],"familiarity":1,"values":{"inaugurated":1849,"born":1784,"age":64}},
+    {"id":"millard-fillmore","name":"Millard Fillmore","aliases":["Fillmore"],"familiarity":1,"values":{"inaugurated":1850,"born":1800,"age":50}},
+    {"id":"franklin-pierce","name":"Franklin Pierce","aliases":["Pierce"],"familiarity":1,"values":{"inaugurated":1853,"born":1804,"age":48}},
+    {"id":"james-buchanan","name":"James Buchanan","aliases":["Buchanan"],"familiarity":1,"values":{"inaugurated":1857,"born":1791,"age":65}},
+    {"id":"abraham-lincoln","name":"Abraham Lincoln","aliases":["Lincoln","Abe Lincoln"],"familiarity":3,"values":{"inaugurated":1861,"born":1809,"age":52}},
+    {"id":"andrew-johnson","name":"Andrew Johnson","aliases":["Johnson"],"familiarity":1,"values":{"inaugurated":1865,"born":1808,"age":56}},
+    {"id":"ulysses-s-grant","name":"Ulysses S. Grant","aliases":["Grant","Ulysses Grant"],"familiarity":2,"values":{"inaugurated":1869,"born":1822,"age":46}},
+    {"id":"rutherford-b-hayes","name":"Rutherford B. Hayes","aliases":["Hayes","Rutherford Hayes"],"familiarity":1,"values":{"inaugurated":1877,"born":1822,"age":54}},
+    {"id":"james-a-garfield","name":"James A. Garfield","aliases":["Garfield","James Garfield"],"familiarity":1,"values":{"inaugurated":1881,"born":1831,"age":49}},
+    {"id":"chester-a-arthur","name":"Chester A. Arthur","aliases":["Arthur","Chester Arthur"],"familiarity":1,"values":{"inaugurated":1881,"born":1829,"age":51}},
+    {"id":"benjamin-harrison","name":"Benjamin Harrison","aliases":["Harrison"],"familiarity":1,"values":{"inaugurated":1889,"born":1833,"age":55}},
+    {"id":"grover-cleveland","name":"Grover Cleveland","aliases":["Cleveland"],"familiarity":1,"values":{"inaugurated":[1885,1893],"born":1837,"age":47}},
+    {"id":"william-mckinley","name":"William McKinley","aliases":["McKinley"],"familiarity":1,"values":{"inaugurated":1897,"born":1843,"age":54}},
+    {"id":"theodore-roosevelt","name":"Theodore Roosevelt","aliases":["Roosevelt","Teddy Roosevelt"],"familiarity":2,"values":{"inaugurated":1901,"born":1858,"age":42}},
+    {"id":"william-howard-taft","name":"William Howard Taft","aliases":["Taft","William Taft"],"familiarity":1,"values":{"inaugurated":1909,"born":1857,"age":51}},
+    {"id":"woodrow-wilson","name":"Woodrow Wilson","aliases":["Wilson"],"familiarity":2,"values":{"inaugurated":1913,"born":1856,"age":56}},
+    {"id":"warren-g-harding","name":"Warren G. Harding","aliases":["Harding","Warren Harding"],"familiarity":1,"values":{"inaugurated":1921,"born":1865,"age":55}},
+    {"id":"calvin-coolidge","name":"Calvin Coolidge","aliases":["Coolidge"],"familiarity":1,"values":{"inaugurated":1923,"born":1872,"age":51}},
+    {"id":"herbert-hoover","name":"Herbert Hoover","aliases":["Hoover"],"familiarity":2,"values":{"inaugurated":1929,"born":1874,"age":54}},
+    {"id":"franklin-d-roosevelt","name":"Franklin D. Roosevelt","aliases":["Roosevelt","FDR","Franklin Roosevelt"],"familiarity":3,"values":{"inaugurated":1933,"born":1882,"age":51}},
+    {"id":"harry-s-truman","name":"Harry S. Truman","aliases":["Truman","Harry Truman"],"familiarity":3,"values":{"inaugurated":1945,"born":1884,"age":60}},
+    {"id":"dwight-d-eisenhower","name":"Dwight D. Eisenhower","aliases":["Eisenhower","Dwight Eisenhower","Ike"],"familiarity":3,"values":{"inaugurated":1953,"born":1890,"age":62}},
+    {"id":"john-f-kennedy","name":"John F. Kennedy","aliases":["Kennedy","John Kennedy","JFK"],"familiarity":3,"values":{"inaugurated":1961,"born":1917,"age":43}},
+    {"id":"lyndon-b-johnson","name":"Lyndon B. Johnson","aliases":["Johnson","Lyndon Johnson","LBJ"],"familiarity":3,"values":{"inaugurated":1963,"born":1908,"age":55}},
+    {"id":"richard-nixon","name":"Richard Nixon","aliases":["Nixon"],"familiarity":3,"values":{"inaugurated":1969,"born":1913,"age":56}},
+    {"id":"gerald-ford","name":"Gerald Ford","aliases":["Ford"],"familiarity":3,"values":{"inaugurated":1974,"born":1913,"age":61}},
+    {"id":"jimmy-carter","name":"Jimmy Carter","aliases":["Carter","James Carter"],"familiarity":3,"values":{"inaugurated":1977,"born":1924,"age":52}},
+    {"id":"ronald-reagan","name":"Ronald Reagan","aliases":["Reagan"],"familiarity":3,"values":{"inaugurated":1981,"born":1911,"age":69}},
+    {"id":"george-h-w-bush","name":"George H. W. Bush","aliases":["George Bush","Bush","George Bush vanhempi","Bush vanhempi"],"familiarity":3,"values":{"inaugurated":1989,"born":1924,"age":64}},
+    {"id":"bill-clinton","name":"Bill Clinton","aliases":["Clinton","William Clinton"],"familiarity":3,"values":{"inaugurated":1993,"born":1946,"age":46}},
+    {"id":"george-w-bush","name":"George W. Bush","aliases":["George Bush","Bush","George Bush nuorempi","Bush nuorempi"],"familiarity":3,"values":{"inaugurated":2001,"born":1946,"age":54}},
+    {"id":"joe-biden","name":"Joe Biden","aliases":["Biden","Joseph Biden"],"familiarity":3,"values":{"inaugurated":2021,"born":1942,"age":78}},
+    {"id":"barack-obama","name":"Barack Obama","aliases":["Obama"],"familiarity":3,"values":{"inaugurated":2009,"born":1961,"age":47}},
+    {"id":"donald-trump","name":"Donald Trump","aliases":["Trump"],"familiarity":3,"values":{"inaugurated":[2017,2025],"born":1946,"age":70}}
+  ]
+}

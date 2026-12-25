@@ -165,3 +165,15 @@ describe("other datasets and left-out things", () => {
     expect(find("languages", "latina").kind).toBe("excluded");
   });
 });
+
+describe("presidents", () => {
+  it("asks which George Bush is meant", () => {
+    for (const input of ["George Bush", "Bush", "george bush"]) {
+      const r = find("presidents", input);
+      expect(r.kind).toBe("ambiguous");
+      if (r.kind === "ambiguous") expect(names("presidents", r.entityIds).sort()).toEqual(["George H. W. Bush", "George W. Bush"]);
+    }
+    expect(nameOfMatch("presidents", "George W Bush")).toBe("George W. Bush");
+    expect(nameOfMatch("presidents", "george h.w. bush")).toBe("George H. W. Bush");
+  });
+});
