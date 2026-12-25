@@ -41,6 +41,9 @@ body { background: var(--chalk); }
 .answer-form .button { flex: none; font-size: 20px; }
 .confirm { display: flex; flex-direction: column; gap: 10px; }
 .confirm-title { font: 900 32px var(--display); }
+/* A series can have ten parts: smaller buttons, so that the screen does not have to scroll far. */
+.confirm.many { gap: 8px; }
+.confirm.many .button.big { font-size: 19px; line-height: 1.2; padding: 10px 14px; min-height: 48px; }
 .notice { border: 3px solid var(--ink); border-radius: 10px; padding: 8px 12px; font-weight: 700; background: var(--paper); }
 .notice.bad { background: #ffe1dc; border-color: var(--bad); color: #7a1a12; }
 .notice.warn { background: #fff0c2; }

@@ -2,7 +2,7 @@
 .screen-host.reveal { display: block; padding: 0; }
 .reveal-head { position: absolute; top: 14px; left: 40px; right: 40px; text-align: center; color: var(--chalk); }
 .reveal-question { font: 700 34px/1.2 var(--body); background: var(--ink); display: inline-block; border-radius: 8px; padding: 4px 20px; }
-.reveal-bar { font: 800 56px var(--display); text-transform: uppercase; margin-top: 4px; text-shadow: 0 4px 0 var(--ink); }
+.reveal-bar { display: table; margin: 4px auto 0; font: 800 56px var(--display); text-transform: uppercase; background: var(--ink); border-radius: 12px; padding: 0 28px; line-height: 1.05; }
 .reveal-bar strong { font: 900 104px/1 var(--display); color: var(--sun); margin-left: 16px; }
 
 /* Arena: 1420 wide, ground 60 px above its bottom edge. Bar centred at x = 710. */
@@ -93,39 +93,44 @@
   animation: tally-in 250ms ease-out both;
 }
 .tally-row.failed { border-left-color: #ff8a7a; background: #4a2320; }
-.tally-name { font: 800 36px var(--display); grid-column: 1; grid-row: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tally-name { font: 800 40px/1.1 var(--display); grid-column: 1 / -1; grid-row: 1; padding-right: 100px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tally-name.long { font-size: 30px; line-height: 1.05; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .tally-points { font: 900 40px var(--display); color: var(--sun); grid-column: 2; grid-row: 1; text-align: right; }
-.tally-who { font-size: 24px; grid-column: 1; grid-row: 2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tally-diff { font: 700 24px var(--body); grid-column: 2; grid-row: 2; text-align: right; white-space: nowrap; color: #cfd6de; }
-/* The name gets the whole first line, leaving room for the points at its end. */
-.tally-list:not(.compact) .tally-name { grid-column: 1 / -1; padding-right: 100px; }
-.tally-list:not(.compact) .tally-name.long {
-  font-size: 28px; line-height: 1.05; white-space: normal;
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
-}
-/* Many different answers: one line each. */
-.tally-list.compact { gap: 4px; }
-.tally-list.compact .tally-row { grid-template-columns: auto 1fr auto; border-left-width: 8px; padding: 0 10px; }
-.tally-list.compact .tally-name { font-size: 28px; }
-.tally-list.compact .tally-who { font-size: 20px; grid-column: 2; grid-row: 1; }
-.tally-list.compact .tally-points { font-size: 30px; grid-column: 3; }
-.tally-list.compact .tally-diff { display: none; }
+.tally-who { font-size: 28px; grid-column: 1; grid-row: 2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tally-diff { font: 700 28px var(--body); grid-column: 2; grid-row: 2; text-align: right; white-space: nowrap; color: #cfd6de; }
+.tally-more { flex: none; align-self: flex-start; font: 800 30px var(--display); color: var(--chalk); background: var(--ink); border-radius: 8px; padding: 2px 14px; }
+/* The list tightens step by step until everything fits; no text goes below 28 px. */
+.tally-list.fit-1 { gap: 5px; }
+.tally-list.fit-1 .tally-row { padding: 0 12px; }
+.tally-list.fit-1 .tally-name { font-size: 32px; }
+.tally-list.fit-1 .tally-name.long { font-size: 28px; }
+.tally-list.fit-1 .tally-points { font-size: 32px; }
+.tally-list.fit-2, .tally-list.fit-3 { gap: 4px; }
+.tally-list.fit-2 .tally-row, .tally-list.fit-3 .tally-row { grid-template-columns: minmax(0, 1fr) auto; border-left-width: 8px; padding: 0 10px; align-items: center; }
+.tally-list.fit-2 .tally-name, .tally-list.fit-3 .tally-name { grid-column: 1; padding-right: 0; }
+.tally-list.fit-2 .tally-who, .tally-list.fit-2 .tally-diff, .tally-list.fit-3 .tally-who, .tally-list.fit-3 .tally-diff { display: none; }
+.tally-list.fit-2 .tally-name { font-size: 32px; }
+.tally-list.fit-2 .tally-name.long, .tally-list.fit-3 .tally-name, .tally-list.fit-3 .tally-name.long { font-size: 28px; }
+.tally-list.fit-2 .tally-points { font-size: 32px; }
+.tally-list.fit-3 { gap: 3px; }
+.tally-list.fit-3 .tally-points { font-size: 28px; line-height: 1.15; }
 @keyframes tally-in { from { opacity: 0; transform: translateX(40px); } }
-.tally-none { font-size: 24px; color: var(--chalk); background: var(--brick-deep); border-radius: 8px; padding: 6px 12px; }
+.tally-none { font-size: 28px; color: var(--chalk); background: var(--brick-deep); border-radius: 8px; padding: 6px 12px; }
 
-.unrecognized { background: var(--chalk); border: 4px solid var(--ink); border-radius: 12px; padding: 10px 14px; font-size: 22px; max-height: 420px; overflow: auto; flex: none; }
+.unrecognized { background: var(--chalk); border: 4px solid var(--ink); border-radius: 12px; padding: 10px 14px; font-size: 28px; max-height: 420px; overflow: auto; flex: none; }
 .unrecognized h3 { font-size: 34px; }
 .unrecognized li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; }
-.unrecognized .button { font-size: 22px; box-shadow: none; }
+.unrecognized .button { font-size: 28px; box-shadow: none; }
 .merge { width: 100%; display: flex; flex-direction: column; gap: 6px; }
 .merge input { font: inherit; padding: 6px 10px; border: 3px solid var(--ink); border-radius: 8px; }
 .merge > div { display: flex; flex-wrap: wrap; gap: 6px; }
 
 .reveal-foot { position: absolute; left: 30px; right: 24px; top: 900px; height: 90px; display: flex; flex-direction: column; justify-content: center; }
 .reveal-foot.show { background: var(--chalk); border: 5px solid var(--ink); border-radius: 14px; padding: 0 26px; }
-.best { font: 700 38px var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.best { display: flex; gap: 40px; font: 700 36px/1.15 var(--display); white-space: nowrap; min-width: 0; }
+.best-answer { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .best strong { font-weight: 900; }
-.source { font-size: 22px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.source { font-size: 28px; line-height: 1.2; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* Without motion: the athlete simply appears where the jump peaks. */
 @media (prefers-reduced-motion: reduce) {

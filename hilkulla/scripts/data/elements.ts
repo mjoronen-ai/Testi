@@ -1,5 +1,6 @@
-import { ALIASES, FAIRLY_KNOWN, FINNISH_NAMES, WELL_KNOWN } from "./curation/elements.ts";
+import { ALIASES, FAIRLY_KNOWN, FINNISH_NAMES, NOT_ELEMENTS, WELL_KNOWN } from "./curation/elements.ts";
 import { cleanAliases, download, today, writeDataset } from "./lib.ts";
+import { namesOf, sparql } from "./wikidata.ts";
 
 const URL = "https://raw.githubusercontent.com/Bowserinator/Periodic-Table-JSON/master/PeriodicTableJSON.json";
 
@@ -18,6 +19,14 @@ export async function buildElements() {
   const real = elements.filter((e) => e.number <= FINNISH_NAMES.length);
   if (real.length !== FINNISH_NAMES.length) throw new Error(`expected ${FINNISH_NAMES.length} elements`);
 
+  // Names from Wikidata, found by atomic number.
+  const rows = await sparql(
+    "SELECT ?item ?number WHERE { ?item wdt:P31 wd:Q11344 ; wdt:P1086 ?number . }",
+    "elements-ids",
+  );
+  const items = new Map(rows.map((r) => [Number(r.number), r.item!.slice(r.item!.lastIndexOf("/") + 1)]));
+  const wikidata = await namesOf([...items.values()], "elements");
+
   const entities = real.map((e) => {
     const name = FINNISH_NAMES[e.number - 1]!;
     const hasMelt = e.melt !== null && e.number <= LAST_MEASURED;
@@ -25,6 +34,7 @@ export async function buildElements() {
       id: e.symbol.toLowerCase(),
       name,
       aliases: cleanAliases(name, [...(ALIASES[e.symbol] ?? []), e.name, e.symbol]),
+      extra: wikidata.get(items.get(e.number) ?? "")?.all ?? [],
       familiarity: WELL_KNOWN.includes(e.symbol) ? 3 : FAIRLY_KNOWN.includes(e.symbol) ? 2 : 1,
       values: {
         number: e.number,
@@ -43,7 +53,7 @@ export async function buildElements() {
     id: "elements",
     name: "Alkuaineet",
     category: "science",
-    noun: { is: "alkuaine", wanted: "alkuainetta" },
+    noun: { as: "alkuaineena", wanted: "alkuainetta" },
     genericWords: ["alkuaine", "metalli"],
     metrics: [
       {
@@ -56,5 +66,6 @@ export async function buildElements() {
       },
     ],
     entities,
+    excluded: NOT_ELEMENTS,
   });
 }

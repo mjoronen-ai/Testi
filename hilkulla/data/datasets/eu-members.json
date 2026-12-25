@@ -3,7 +3,7 @@
   "name": "EU-maat",
   "category": "history",
   "noun": {
-    "is": "EU-maa",
+    "as": "EU-maana",
     "wanted": "EU-maata"
   },
   "genericWords": [],
@@ -27,7 +27,426 @@
       "zoneFamiliarity": 1
     }
   ],
+  "groups": [],
   "excluded": [
+    {
+      "name": "Afganistan",
+      "aliases": [
+        "Afganistanin islamilainen tasavalta",
+        "Afghanistan"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Albania",
+      "aliases": [
+        "Albanian tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Algeria",
+      "aliases": [
+        "Algerian demokraattinen kansantasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Andorra",
+      "aliases": [
+        "Andorran ruhtinaskunta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Angola",
+      "aliases": [
+        "Angolan tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Antigua ja Barbuda",
+      "aliases": [
+        "Antigua",
+        "Antigua and Barbuda"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Arabiemiirikunnat",
+      "aliases": [
+        "Arabiemiraatit",
+        "Yhdistyneet arabiemiirikunnat",
+        "Emiraatit",
+        "Arabiemirikunnat",
+        "United Arab Emirates"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Argentiina",
+      "aliases": [
+        "Argentiinan tasavalta",
+        "Argentina"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Armenia",
+      "aliases": [
+        "Armenian tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Australia",
+      "aliases": [
+        "Australian liittovaltio"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Azerbaidžan",
+      "aliases": [
+        "Azerbaidzan",
+        "Azerbaidzanin tasavalta",
+        "Azerbaijan"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Bahama",
+      "aliases": [
+        "Bahamasaaret",
+        "Bahaman liittovaltio",
+        "Bahamas"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Bahrain",
+      "aliases": [
+        "Bahrainin kuningaskunta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Bangladesh",
+      "aliases": [
+        "Bangladeshin kansantasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Barbados",
+      "aliases": [],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Belize",
+      "aliases": [],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Benin",
+      "aliases": [
+        "Beninin tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Bhutan",
+      "aliases": [
+        "Bhutanin kuningaskunta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Bolivia",
+      "aliases": [
+        "Bolivian monikansainen valtio"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Bosnia ja Hertsegovina",
+      "aliases": [
+        "Bosnia",
+        "Bosnia-Hertsegovina",
+        "Bosnia and Herzegovina"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Botswana",
+      "aliases": [
+        "Botswanan tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Brasilia",
+      "aliases": [
+        "Brasilian liittotasavalta",
+        "Brazil"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Brunei",
+      "aliases": [
+        "Brunei Darussalamin valtio"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Burkina Faso",
+      "aliases": [],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Burundi",
+      "aliases": [
+        "Burundin tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Chile",
+      "aliases": [
+        "Chilen tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Costa Rica",
+      "aliases": [
+        "Costa Rican tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Djibouti",
+      "aliases": [
+        "Dijibouti",
+        "Dijiboutin tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Dominica",
+      "aliases": [
+        "Dominican liittovaltio"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Dominikaaninen tasavalta",
+      "aliases": [
+        "Dominikaaninen",
+        "Dominican Republic"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Ecuador",
+      "aliases": [
+        "Ecuadorin tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Egypti",
+      "aliases": [
+        "Egyptin arabitasavalta",
+        "Egypt"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "El Salvador",
+      "aliases": [
+        "El Salvadorin tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Eritrea",
+      "aliases": [
+        "Eritrean valtio"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Eswatini",
+      "aliases": [
+        "Swazimaa",
+        "Swazimaan kuningaskunta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Etelä-Afrikka",
+      "aliases": [
+        "Etelä-Afrikan tasavalta",
+        "South Africa"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Etelä-Korea",
+      "aliases": [
+        "Korea",
+        "Korean tasavalta",
+        "South Korea"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Etelä-Sudan",
+      "aliases": [
+        "Etelä-Sudanin tasavalta",
+        "South Sudan"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Etiopia",
+      "aliases": [
+        "Etiopian demokraattinen liittotasavalta",
+        "Ethiopia"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Fidži",
+      "aliases": [
+        "Fidžin tasavalta",
+        "Fiji"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Filippiinit",
+      "aliases": [
+        "Filippiinien tasavalta",
+        "Philippines"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Gabon",
+      "aliases": [
+        "Gabonin tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Gambia",
+      "aliases": [
+        "Gambian tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Georgia",
+      "aliases": [],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Ghana",
+      "aliases": [
+        "Ghanan tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Grenada",
+      "aliases": [],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Guatemala",
+      "aliases": [
+        "Guatemalan tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Guinea",
+      "aliases": [
+        "Guinean tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Guinea-Bissau",
+      "aliases": [
+        "Guinea-Bissaun tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Guyana",
+      "aliases": [
+        "Guayana",
+        "Guayanan osuustoiminnallinen tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Haiti",
+      "aliases": [
+        "Haitin tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Honduras",
+      "aliases": [
+        "Hondurasin tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Indonesia",
+      "aliases": [
+        "Indonesian tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Intia",
+      "aliases": [
+        "Intian tasavalta",
+        "India"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Irak",
+      "aliases": [
+        "Irakin tasavalta",
+        "Iraq"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Iran",
+      "aliases": [
+        "Persia",
+        "Iranin islamilainen tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Islanti",
+      "aliases": [
+        "Iceland"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
     {
       "name": "Iso-Britannia",
       "aliases": [
@@ -40,35 +459,870 @@
         "United Kingdom"
       ],
       "reason": "erosi EU:sta vuonna 2020."
+    },
+    {
+      "name": "Israel",
+      "aliases": [
+        "Israelin valtio"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Itä-Timor",
+      "aliases": [
+        "Timor-Leste",
+        "Itä-Timorin demokraattinen tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Jamaika",
+      "aliases": [
+        "Jamaica"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Japani",
+      "aliases": [
+        "Japan"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Jemen",
+      "aliases": [
+        "Jemenin tasavalta",
+        "Yemen"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Jordania",
+      "aliases": [
+        "Jordanian hašemiittinen kunigaskunta",
+        "Jordan"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Kambodža",
+      "aliases": [
+        "Kambodžan kuningaskunta",
+        "Cambodia"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Kamerun",
+      "aliases": [
+        "Kamerunin tasavalta",
+        "Cameroon"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Kanada",
+      "aliases": [
+        "Canada"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Kap Verde",
+      "aliases": [
+        "Cabo Verde",
+        "Kap Verden tasavalta",
+        "Cape Verde"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Kazakstan",
+      "aliases": [
+        "Kazakstanin tasavalta",
+        "Kazakhstan"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Kenia",
+      "aliases": [
+        "Kenian tasavalta",
+        "Kenya"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Keski-Afrikan tasavalta",
+      "aliases": [
+        "Keski-Afrikka",
+        "Central African Republic"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Kiina",
+      "aliases": [
+        "Kiinan kansantasavalta",
+        "China"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Kirgisia",
+      "aliases": [
+        "Kirgisian tasavalta",
+        "Kyrgyzstan"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Kiribati",
+      "aliases": [
+        "Kiribatin tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Kolumbia",
+      "aliases": [
+        "Kolumbian tasavalta",
+        "Colombia"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Komorit",
+      "aliases": [
+        "Komorien liitto",
+        "Comoros"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Kongo-Brazzaville",
+      "aliases": [
+        "Kongo",
+        "Kongon tasavalta",
+        "Republic of the Congo"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Kongon demokraattinen tasavalta",
+      "aliases": [
+        "Kongo",
+        "Kongo-Kinshasa",
+        "Zaire",
+        "DR Congo"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Kuuba",
+      "aliases": [
+        "Kuuban tasavalta",
+        "Cuba"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Kuwait",
+      "aliases": [
+        "Kuwaitin valtio"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Laos",
+      "aliases": [
+        "Laosin demokraattinen kansantasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Lesotho",
+      "aliases": [
+        "Lesothon kuningaskunta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Libanon",
+      "aliases": [
+        "Libanonin tasavalta",
+        "Lebanon"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Liberia",
+      "aliases": [
+        "Liberian tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Libya",
+      "aliases": [
+        "Libyan valtio"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Liechtenstein",
+      "aliases": [
+        "Liechenstein",
+        "Liechensteinin ruhtinaskunta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Madagaskar",
+      "aliases": [
+        "Madagaskarin tasavalta",
+        "Madagascar"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Malawi",
+      "aliases": [
+        "Malawin tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Malediivit",
+      "aliases": [
+        "Malediivien tasavalta",
+        "Maldives"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Malesia",
+      "aliases": [
+        "Malaysia"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Mali",
+      "aliases": [
+        "Malin tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Marokko",
+      "aliases": [
+        "Marokon kuningaskunta",
+        "Morocco"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Marshallinsaaret",
+      "aliases": [
+        "Marshallinsaarten tasavalta",
+        "Marshall Islands"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Mauritania",
+      "aliases": [
+        "Mauritanian islamilainen tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Mauritius",
+      "aliases": [
+        "Mauritiuksen tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Meksiko",
+      "aliases": [
+        "Meksikon yhdysvallat",
+        "Mexico"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Mikronesia",
+      "aliases": [
+        "Mikronesian liittovaltio",
+        "Micronesia"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Moldova",
+      "aliases": [
+        "Moldovan tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Monaco",
+      "aliases": [
+        "Monacon ruhtinaskunta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Mongolia",
+      "aliases": [
+        "Mongolian tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Montenegro",
+      "aliases": [],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Mosambik",
+      "aliases": [
+        "Mosambikin tasavalta",
+        "Mozambique"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Myanmar",
+      "aliases": [
+        "Burma",
+        "Birma",
+        "Myanmarin liiton tasavalta",
+        "Myanmar (Burma)"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Namibia",
+      "aliases": [
+        "Namibian tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Nauru",
+      "aliases": [
+        "Naurun tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Nepal",
+      "aliases": [
+        "Nepalin demokraattinen liittotasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Nicaragua",
+      "aliases": [
+        "Nicaraguan tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Niger",
+      "aliases": [
+        "Nigerin tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Nigeria",
+      "aliases": [
+        "Nigerian liittotasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Norja",
+      "aliases": [
+        "Norjan kuningaskunta",
+        "Norway"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Norsunluurannikko",
+      "aliases": [
+        "Côte d'Ivoire",
+        "Norsunluurannikon tasavalta",
+        "Côte d’Ivoire",
+        "Ivory Coast"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Oman",
+      "aliases": [
+        "Omanin sulttaanikunta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Pakistan",
+      "aliases": [
+        "Pakistanin islamilainen tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Palau",
+      "aliases": [
+        "Palaun tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Panama",
+      "aliases": [
+        "Panaman tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Papua-Uusi-Guinea",
+      "aliases": [
+        "Papua",
+        "Papua-Uuden-Guinean Itsenäinen valtio",
+        "Papua New Guinea"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Paraguay",
+      "aliases": [
+        "Paraguayn tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Peru",
+      "aliases": [
+        "Perun tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Pohjois-Korea",
+      "aliases": [
+        "Korea",
+        "Korean demokraattinen kansantasavalta",
+        "North Korea"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Pohjois-Makedonia",
+      "aliases": [
+        "Makedonia",
+        "Pohjois-Makedonian tasavalta",
+        "North Macedonia"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Päiväntasaajan Guinea",
+      "aliases": [
+        "Päiväntasaajan Guinean tasavalta",
+        "Equatorial Guinea"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Qatar",
+      "aliases": [
+        "Qatarin valtio"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Ruanda",
+      "aliases": [
+        "Ruandan tasavalta",
+        "Rwanda"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Saint Kitts ja Nevis",
+      "aliases": [
+        "Saint Kitts",
+        "Saint Christopherin ja Nevisin federaatio",
+        "Saint Kitts and Nevis"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Saint Lucia",
+      "aliases": [
+        "Pyhä Lucia"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Saint Vincent ja Grenadiinit",
+      "aliases": [
+        "Saint Vincent",
+        "Saint Vincent and the Grenadines"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Salomonsaaret",
+      "aliases": [
+        "Solomon Islands"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Sambia",
+      "aliases": [
+        "Sambian tasavalta",
+        "Zambia"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Samoa",
+      "aliases": [
+        "Samoan itsenäinen valtio"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "San Marino",
+      "aliases": [
+        "San Marinon seesteinen tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "São Tomé ja Príncipe",
+      "aliases": [
+        "Sao Tome",
+        "São Téme ja Príncipe",
+        "São Tomé ja Príncipen demokraattinen tasavalta",
+        "São Tomé and Príncipe"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Saudi-Arabia",
+      "aliases": [
+        "Saudiarabia",
+        "Saudi-Arabian kuningaskunta",
+        "Saudi Arabia"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Senegal",
+      "aliases": [
+        "Senegalin tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Serbia",
+      "aliases": [
+        "Serbian tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Seychellit",
+      "aliases": [
+        "Seychellien tasavalta",
+        "Seychelles"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Sierra Leone",
+      "aliases": [
+        "Sierra Leonen tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Singapore",
+      "aliases": [
+        "Singaporen tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Somalia",
+      "aliases": [
+        "Somalian liittotasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Sri Lanka",
+      "aliases": [
+        "Ceylon",
+        "Sri Lankan demokraattinen sosialistinen tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Sudan",
+      "aliases": [
+        "Sudanin tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Suriname",
+      "aliases": [
+        "Surinamen tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Sveitsi",
+      "aliases": [
+        "Helvetia",
+        "Sveitsin valaliitto",
+        "Switzerland"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Syyria",
+      "aliases": [
+        "Syyrian arabitasavalta",
+        "Syria"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Tadžikistan",
+      "aliases": [
+        "Tadžikistanin tasavalta",
+        "Tajikistan"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Tansania",
+      "aliases": [
+        "Tansanian yhdistynyt tasavalta",
+        "Tanzania"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Thaimaa",
+      "aliases": [
+        "Siam",
+        "Thaimaan kuningaskunta",
+        "Thailand"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Togo",
+      "aliases": [
+        "Togon tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Tonga",
+      "aliases": [
+        "Tongan kuningaskunta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Trinidad ja Tobago",
+      "aliases": [
+        "Trinidad",
+        "Trinidadin ja Tobagon tasavalta",
+        "Trinidad and Tobago"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Tšad",
+      "aliases": [
+        "Tšadin tasavalta",
+        "Chad"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Tunisia",
+      "aliases": [
+        "Tunisian tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Turkki",
+      "aliases": [
+        "Turkin tasavalta",
+        "Türkiye"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Turkmenistan",
+      "aliases": [],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Tuvalu",
+      "aliases": [],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Uganda",
+      "aliases": [
+        "Ugandan tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Ukraina",
+      "aliases": [
+        "Ukraine"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Uruguay",
+      "aliases": [
+        "Uruguayn itäinen tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Uusi-Seelanti",
+      "aliases": [
+        "Aotearoa",
+        "New Zealand"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Uzbekistan",
+      "aliases": [
+        "Uzbekistanin tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Valko-Venäjä",
+      "aliases": [
+        "Valkovenäjä",
+        "Valko-Venäjän tasavalta",
+        "Belarus"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Vanuatu",
+      "aliases": [
+        "Vanuatun tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Vatikaani",
+      "aliases": [
+        "Vatikaanivaltio",
+        "Pyhä istuin",
+        "Vatikaanin kaupunkivaltio",
+        "Vatican City"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Venezuela",
+      "aliases": [
+        "Venezuelan bolivariaainen tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Venäjä",
+      "aliases": [
+        "Venäjän federaatio",
+        "Russia"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Vietnam",
+      "aliases": [
+        "Vietnamin sosialistinen tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Yhdysvallat",
+      "aliases": [
+        "USA",
+        "Amerikka",
+        "Amerikan yhdysvallat",
+        "US",
+        "Jenkit",
+        "United States"
+      ],
+      "reason": "ei ole EU:n jäsen."
+    },
+    {
+      "name": "Zimbabwe",
+      "aliases": [
+        "Zimbabwen tasavalta"
+      ],
+      "reason": "ei ole EU:n jäsen."
     }
   ],
   "entities": [
-    {"id":"nld","name":"Alankomaat","aliases":["Hollanti","Netherlands"],"familiarity":3,"values":{"joined":1958}},
-    {"id":"bel","name":"Belgia","aliases":["Belgian kuningaskunta","Belgium"],"familiarity":3,"values":{"joined":1958}},
-    {"id":"bgr","name":"Bulgaria","aliases":["Bulgarian tasavalta"],"familiarity":3,"values":{"joined":2007}},
-    {"id":"esp","name":"Espanja","aliases":["Espanjan kuningaskunta","Spain"],"familiarity":3,"values":{"joined":1986}},
-    {"id":"irl","name":"Irlanti","aliases":["Irlannin tasavalta","Ireland"],"familiarity":3,"values":{"joined":1973}},
-    {"id":"ita","name":"Italia","aliases":["Italian tasavalta","Italy"],"familiarity":3,"values":{"joined":1958}},
-    {"id":"aut","name":"Itävalta","aliases":["Itävallan tasavalta","Austria"],"familiarity":3,"values":{"joined":1995}},
-    {"id":"grc","name":"Kreikka","aliases":["Helleenien tasavalta","Greece"],"familiarity":3,"values":{"joined":1981}},
-    {"id":"hrv","name":"Kroatia","aliases":["Kroatian tasavalta","Croatia"],"familiarity":3,"values":{"joined":2013}},
-    {"id":"cyp","name":"Kypros","aliases":["Kyproksen tasavalta","Cyprus"],"familiarity":3,"values":{"joined":2004}},
-    {"id":"lva","name":"Latvia","aliases":["Latvian tasavalta"],"familiarity":3,"values":{"joined":2004}},
-    {"id":"ltu","name":"Liettua","aliases":["Liettuan tasavalta","Lithuania"],"familiarity":3,"values":{"joined":2004}},
-    {"id":"lux","name":"Luxemburg","aliases":["Luxemburgin suurherttuakunta","Luxembourg"],"familiarity":3,"values":{"joined":1958}},
-    {"id":"mlt","name":"Malta","aliases":["Maltan tasavalta"],"familiarity":3,"values":{"joined":2004}},
-    {"id":"prt","name":"Portugali","aliases":["Portugalin tasavalta","Portugal"],"familiarity":3,"values":{"joined":1986}},
-    {"id":"pol","name":"Puola","aliases":["Puolan tasavalta","Poland"],"familiarity":3,"values":{"joined":2004}},
-    {"id":"fra","name":"Ranska","aliases":["Ranskan tasavalta","France"],"familiarity":3,"values":{"joined":1958}},
-    {"id":"rou","name":"Romania","aliases":[],"familiarity":3,"values":{"joined":2007}},
-    {"id":"swe","name":"Ruotsi","aliases":["Ruotsin kuningaskunta","Sweden"],"familiarity":3,"values":{"joined":1995}},
-    {"id":"deu","name":"Saksa","aliases":["Saksan liittotasavalta","Germany"],"familiarity":3,"values":{"joined":1958}},
-    {"id":"svk","name":"Slovakia","aliases":["Slovakian tasavalta"],"familiarity":3,"values":{"joined":2004}},
-    {"id":"svn","name":"Slovenia","aliases":["Slovenian tasavalta"],"familiarity":3,"values":{"joined":2004}},
-    {"id":"fin","name":"Suomi","aliases":["Suomen tasavalta","Finland"],"familiarity":3,"values":{"joined":1995}},
-    {"id":"dnk","name":"Tanska","aliases":["Tanskan kuningaskunta","Denmark"],"familiarity":3,"values":{"joined":1973}},
-    {"id":"cze","name":"Tšekki","aliases":["Tšekinmaa","Tšekin tasavalta","Czechia"],"familiarity":3,"values":{"joined":2004}},
+    {"id":"nld","name":"Alankomaat","aliases":["Hollanti","Holland","Holanti","Netherlands"],"also":["the Netherlands","de Nederlanden","Nederlanden"],"familiarity":3,"values":{"joined":1958}},
+    {"id":"bel","name":"Belgia","aliases":["Belgian kuningaskunta","Belgium"],"also":["Kingdom of Belgium"],"familiarity":3,"values":{"joined":1958}},
+    {"id":"bgr","name":"Bulgaria","aliases":["Bulgarian tasavalta"],"also":["Republic of Bulgaria","Bulgarian Republic"],"familiarity":3,"values":{"joined":2007}},
+    {"id":"esp","name":"Espanja","aliases":["Espanjan kuningaskunta","Spain"],"also":["Kingdom of Spain"],"familiarity":3,"values":{"joined":1986}},
+    {"id":"irl","name":"Irlanti","aliases":["Irlannin tasavalta","Ireland"],"also":["Republic of Ireland","Southern Ireland","Irish Republic"],"familiarity":3,"values":{"joined":1973}},
+    {"id":"ita","name":"Italia","aliases":["Italian tasavalta","Italy"],"also":["Italian Republic","Republic of Italy"],"familiarity":3,"values":{"joined":1958}},
+    {"id":"aut","name":"Itävalta","aliases":["Itävallan tasavalta","Austria"],"also":["Republic of Austria"],"familiarity":3,"values":{"joined":1995}},
+    {"id":"grc","name":"Kreikka","aliases":["Helleenien tasavalta","Greece"],"also":["Kreikan tasavalta","Hellenic Republic","Greek Republic","Hellas, Greece"],"familiarity":3,"values":{"joined":1981}},
+    {"id":"hrv","name":"Kroatia","aliases":["Kroatian tasavalta","Croatia"],"also":["Republic of Croatia"],"familiarity":3,"values":{"joined":2013}},
+    {"id":"cyp","name":"Kypros","aliases":["Kyproksen tasavalta","Cyprus"],"also":["Republic of Cyprus","Greek Administration of Southern Cyprus","Greek Cypriot State"],"familiarity":3,"values":{"joined":2004}},
+    {"id":"lva","name":"Latvia","aliases":["Latvian tasavalta"],"also":["Latveja","Latvejas Republika","Latvian Republic","Latvija","Latvijas Republika","Republic of Latvia"],"familiarity":3,"values":{"joined":2004}},
+    {"id":"ltu","name":"Liettua","aliases":["Liettuan tasavalta","Lithuania"],"also":["Republic of Lithuania"],"familiarity":3,"values":{"joined":2004}},
+    {"id":"lux","name":"Luxemburg","aliases":["Luxemburgin suurherttuakunta","Luxembourg"],"also":["Grand Duchy of Luxembourg"],"familiarity":3,"values":{"joined":1958}},
+    {"id":"mlt","name":"Malta","aliases":["Maltan tasavalta"],"also":["Republic of Malta"],"familiarity":3,"values":{"joined":2004}},
+    {"id":"prt","name":"Portugali","aliases":["Portugalin tasavalta","Portugal"],"also":["Portuguese Republic"],"familiarity":3,"values":{"joined":1986}},
+    {"id":"pol","name":"Puola","aliases":["Puolan tasavalta","Poland"],"also":["Republic of Poland"],"familiarity":3,"values":{"joined":2004}},
+    {"id":"fra","name":"Ranska","aliases":["Ranskan tasavalta","France"],"also":["French Republic"],"familiarity":3,"values":{"joined":1958}},
+    {"id":"rou","name":"Romania","aliases":[],"also":["Roumania","Rumania"],"familiarity":3,"values":{"joined":2007}},
+    {"id":"swe","name":"Ruotsi","aliases":["Ruotsin kuningaskunta","Sweden"],"also":["Kingdom of Sweden","Swedish Kingdom"],"familiarity":3,"values":{"joined":1995}},
+    {"id":"deu","name":"Saksa","aliases":["Saksan liittotasavalta","Germany"],"also":["Federal Republic of Germany"],"familiarity":3,"values":{"joined":1958}},
+    {"id":"svk","name":"Slovakia","aliases":["Slovakian tasavalta"],"also":["Slovak Republic"],"familiarity":3,"values":{"joined":2004}},
+    {"id":"svn","name":"Slovenia","aliases":["Slovenian tasavalta"],"also":["svn","Slovenija","Republic of Slovenia","slo"],"familiarity":3,"values":{"joined":2004}},
+    {"id":"fin","name":"Suomi","aliases":["Suomen tasavalta","Finland"],"also":["Finnia","Land of Thousand Lakes","Republic of Finland","Republiken Finland"],"familiarity":3,"values":{"joined":1995}},
+    {"id":"dnk","name":"Tanska","aliases":["Tanskan kuningaskunta","Denmark"],"also":["Danmark","Dania","Danemark","Denmark proper","metropolitan Denmark"],"familiarity":3,"values":{"joined":1973}},
+    {"id":"cze","name":"Tšekki","aliases":["Tšekinmaa","Tšekin tasavalta","Czechia"],"also":["Czech Republic","Tshekki","Tshekinmaa","Tshekin tasavalta","the Czech Republic"],"familiarity":3,"values":{"joined":2004}},
     {"id":"hun","name":"Unkari","aliases":["Hungary"],"familiarity":3,"values":{"joined":2004}},
-    {"id":"est","name":"Viro","aliases":["Eesti","Viron tasavalta","Estonia"],"familiarity":3,"values":{"joined":2004}}
+    {"id":"est","name":"Viro","aliases":["Eesti","Viron tasavalta","Estonia"],"also":["Estland","Eesti Vabariik","Republic of Estonia"],"familiarity":3,"values":{"joined":2004}}
   ]
 }

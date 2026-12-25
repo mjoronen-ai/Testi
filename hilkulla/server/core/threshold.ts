@@ -66,7 +66,7 @@ export const MAX_VALID_SHARE = 0.6;
 export const MIN_FAMILIAR_VALID = 3;
 /** For log scales: a famous miss within this factor of the bar counts as a trap. */
 const TRAP_FACTOR = 1.25;
-const MANTISSAS = [1, 1.2, 1.5, 2, 2.5, 3, 3.5, 4, 5, 6, 7, 7.5, 8, 9];
+const MANTISSAS = [1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 2, 2.2, 2.5, 3, 3.5, 4, 4.5, 5, 6, 7, 7.5, 8, 9];
 
 export interface BarCandidate {
   bar: number;
@@ -123,7 +123,8 @@ function roundNumbers(dataset: Dataset, metric: Metric): number[] {
     for (let k = Math.floor(Math.log10(Math.max(lo, 1))); k <= Math.ceil(Math.log10(hi)); k++) {
       for (const m of MANTISSAS) {
         const n = Math.round(m * 10 ** k);
-        if (n >= lo && n <= hi && n === m * 10 ** k) out.push(n);
+        // Only whole numbers: 1,1 × 10⁹ is 1100000000.0000002 in floating point.
+        if (n >= lo && n <= hi && Math.abs(n - m * 10 ** k) < 1e-6 * n) out.push(n);
       }
     }
   } else {
@@ -148,6 +149,44 @@ export function metricOf(dataset: Dataset, id: string): Metric {
 
 export type Difficulty = "easy" | "mixed" | "hard";
 
+/**
+ * How far from the bar the first answer everybody knows may be, counted in valid answers.
+ * Otherwise the round rewards knowing rarities instead of knowing how big things are.
+ */
+export const FAMILIAR_WITHIN: Record<Difficulty, number> = { easy: 3, mixed: 8, hard: Infinity };
+
+/** 1 = the valid answer nearest the bar is a familiar one; Infinity = none is. */
+export function familiarRank(dataset: Dataset, metric: Metric, direction: Direction, bar: number): number {
+  const valid = qualifiers(dataset, metric, direction, bar);
+  const familiar = valid.filter((x) => x.entity.familiarity === 3).map((x) => x.q.scored);
+  if (familiar.length === 0) return Infinity;
+  const first = direction === "min" ? Math.min(...familiar) : Math.max(...familiar);
+  return 1 + valid.filter((x) => (direction === "min" ? x.q.scored < first : x.q.scored > first)).length;
+}
+
+const barCache = new WeakMap<Dataset, Map<string, (BarCandidate & { rank: number })[]>>();
+
+/** Every bar the question can have, with how soon a familiar answer comes. */
+function allBars(dataset: Dataset, question: Question): (BarCandidate & { rank: number })[] {
+  let cache = barCache.get(dataset);
+  if (!cache) barCache.set(dataset, (cache = new Map()));
+  let bars = cache.get(question.id);
+  if (!bars) {
+    const metric = metricOf(dataset, question.metric);
+    const { direction, thresholds } = question;
+    const candidates = thresholds === "auto"
+      ? barCandidates(dataset, question)
+      : thresholds.map((bar) => ({ bar, valid: qualifiers(dataset, metric, direction, bar).length }));
+    bars = candidates.map((c) => ({ ...c, rank: familiarRank(dataset, metric, direction, c.bar) }));
+    cache.set(question.id, bars);
+  }
+  return bars;
+}
+
+/** The bars that are fair at this difficulty. */
+export const fairBars = (dataset: Dataset, question: Question, difficulty: Difficulty): BarCandidate[] =>
+  allBars(dataset, question).filter((c) => c.rank <= FAMILIAR_WITHIN[difficulty]);
+
 /** Draw a bar. Easy games favour bars many answers clear, hard games the opposite. */
 export function drawBar(
   dataset: Dataset,
@@ -156,13 +195,9 @@ export function drawBar(
   difficulty: Difficulty,
   used: ReadonlySet<string>,
 ): number | null {
-  const manual = question.thresholds === "auto" ? null : question.thresholds;
-  let pool: BarCandidate[] = manual
-    ? manual.map((bar) => ({
-        bar,
-        valid: qualifiers(dataset, metricOf(dataset, question.metric), question.direction, bar).length,
-      }))
-    : barCandidates(dataset, question);
+  let pool: BarCandidate[] = fairBars(dataset, question, difficulty);
+  // Only reached when the game has no fair question at all to offer.
+  if (pool.length === 0) pool = allBars(dataset, question);
   const fresh = pool.filter((c) => !used.has(barKey(question.id, c.bar)));
   if (fresh.length > 0) pool = fresh;
   if (pool.length === 0) return null;

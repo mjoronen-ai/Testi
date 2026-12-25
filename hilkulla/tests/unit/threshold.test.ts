@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Dataset, Entity, Metric } from "../../shared/data.ts";
 import { createRng } from "../../server/core/random.ts";
 import {
-  barCandidates, drawBar, isNearMiss, MAX_VALID_SHARE, metricOf, MIN_FAMILIAR_VALID, MIN_VALID, qualifiers,
+  barCandidates, drawBar, fairBars, isNearMiss, MAX_VALID_SHARE, metricOf, MIN_FAMILIAR_VALID, MIN_VALID, qualifiers,
   qualify, valuesOf,
 } from "../../server/core/threshold.ts";
 import { loadContent } from "../../server/src/data-loader.ts";
@@ -15,9 +15,13 @@ describe("every question template", () => {
     const data = dataset(question.dataset);
     const metric = metricOf(data, question.metric);
 
-    it(`${question.id} produces a valid bar at every difficulty`, () => {
+    it(`${question.id} produces a valid bar wherever it is asked`, () => {
       const rng = createRng(1);
+      // Hard games have no familiarity rule, so every template must work there.
+      expect(fairBars(data, question, "hard").length).toBeGreaterThan(0);
       for (const difficulty of ["easy", "mixed", "hard"] as const) {
+        // Some templates are left out of easier games: no familiar answer is near enough.
+        if (fairBars(data, question, difficulty).length === 0) continue;
         for (let i = 0; i < 10; i++) {
           const bar = drawBar(data, question, rng, difficulty, new Set());
           expect(bar).not.toBeNull();

@@ -1,6 +1,7 @@
 import { load } from "js-yaml";
-import { PRESIDENTS } from "./curation/presidents.ts";
+import { NOT_PRESIDENTS, PRESIDENTS } from "./curation/presidents.ts";
 import { cleanAliases, download, slugify, today, writeDataset } from "./lib.ts";
+import { namesOf, sparql } from "./wikidata.ts";
 
 const URL = "https://raw.githubusercontent.com/unitedstates/congress-legislators/main/executive.yaml";
 
@@ -28,6 +29,11 @@ function age(born: Date, on: Date): number {
 
 export async function buildPresidents() {
   const people = load(await download(URL, "executive.yaml")) as Person[];
+  // Everyone Wikidata says has held the office, for their other names.
+  const rows = await sparql("SELECT ?item WHERE { ?item wdt:P39 wd:Q11696 . }", "presidents-ids");
+  const wikidata = await namesOf(rows.map((r) => r.item!.slice(r.item!.lastIndexOf("/") + 1)), "presidents");
+  const namesFor = (name: string) => [...wikidata.values()].find((n) => n.en === name || n.fi === name)?.all ?? [];
+
   const entities = [];
   for (const person of people) {
     const terms = person.terms.filter((t) => t.type === "prez").sort((a, b) => +day(a.start) - +day(b.start));
@@ -41,6 +47,7 @@ export async function buildPresidents() {
       id: slugify(known.name),
       name: known.name,
       aliases: cleanAliases(known.name, known.aliases),
+      extra: namesFor(known.name),
       familiarity: known.familiarity,
       values: {
         inaugurated: years.length > 1 ? years : years[0]!,
@@ -64,7 +71,7 @@ export async function buildPresidents() {
     id: "presidents",
     name: "Yhdysvaltain presidentit",
     category: "history",
-    noun: { is: "Yhdysvaltain presidentti", wanted: "Yhdysvaltain presidenttiä" },
+    noun: { as: "Yhdysvaltain presidenttinä", wanted: "Yhdysvaltain presidenttiä" },
     genericWords: ["presidentti"],
     metrics: [
       {
@@ -78,5 +85,6 @@ export async function buildPresidents() {
       },
     ],
     entities,
+    excluded: NOT_PRESIDENTS,
   });
 }

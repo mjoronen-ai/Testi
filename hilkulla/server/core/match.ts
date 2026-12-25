@@ -1,8 +1,9 @@
 /**
  * Turns what a player typed into an entity.
  *
- * Order matters: exact own dataset → exact other dataset / left-out list → fuzzy.
- * That is what guarantees that a correctly written name never turns into another one.
+ * Order matters: exactly written → series name → without diacritics → left-out list →
+ * other datasets → fuzzy. That is what guarantees that a correctly written name never turns
+ * into another one.
  */
 import type { Dataset } from "../../shared/data.ts";
 import { damerau } from "./distance.ts";
@@ -14,25 +15,35 @@ interface Term {
   strict: string;
   folded: string;
   length: number;
-  entityId: string;
+  /** Either an entity or a series. */
+  entityId?: string;
+  group?: Group;
+}
+
+interface Group {
+  entityIds: string[];
+  series: boolean;
 }
 
 export interface MatchIndex {
   dataset: Dataset;
+  /** What a misspelling is compared with: names, aliases and series names. */
   terms: Term[];
   strict: Map<string, string[]>;
   folded: Map<string, string[]>;
+  groups: Map<string, Group>;
   excluded: Map<string, { name: string; reason: string }>;
   generic: string[];
 }
 
 export type Recognition =
   | { kind: "match"; entityId: string }
-  /** Several entities are spelled exactly like this ("George Bush"). */
-  | { kind: "ambiguous"; entityIds: string[] }
+  /** Several entities are spelled exactly like this ("George Bush", "Harry Potter"). */
+  | { kind: "ambiguous"; entityIds: string[]; series?: boolean }
   /** Misspelling: one clear suggestion, or up to three equally close ones. */
-  | { kind: "suggest"; entityIds: string[] }
-  | { kind: "otherDataset"; datasetId: string; entityId: string }
+  | { kind: "suggest"; entityIds: string[]; series?: boolean }
+  /** Not in this list, but spelled exactly like something in others. */
+  | { kind: "otherDataset"; found: { datasetId: string; entityId: string }[] }
   | { kind: "excluded"; name: string; reason: string }
   | { kind: "none" };
 
@@ -45,15 +56,36 @@ export function buildIndex(dataset: Dataset): MatchIndex {
     if (!ids) map.set(key, [id]);
     else if (!ids.includes(id)) ids.push(id);
   };
+  const term = (spelling: string, target: Pick<Term, "entityId" | "group">) => {
+    const s = compact(normalize(spelling));
+    if (!s) return null;
+    const f = fold(s);
+    terms.push({ strict: s, folded: f, length: [...f].length, ...target });
+    return { s, f };
+  };
 
   for (const entity of dataset.entities) {
     for (const spelling of [entity.name, ...entity.aliases]) {
+      const keys = term(spelling, { entityId: entity.id });
+      if (!keys) continue;
+      add(strict, keys.s, entity.id);
+      add(folded, keys.f, entity.id);
+    }
+    // Further spellings from the sources count when written exactly, but invite no guessing.
+    for (const spelling of entity.also ?? []) {
       const s = compact(normalize(spelling));
       if (!s) continue;
-      const f = fold(s);
       add(strict, s, entity.id);
-      add(folded, f, entity.id);
-      terms.push({ strict: s, folded: f, length: [...f].length, entityId: entity.id });
+      add(folded, fold(s), entity.id);
+    }
+  }
+
+  const groups = new Map<string, Group>();
+  for (const item of dataset.groups) {
+    const group = { entityIds: item.members, series: item.series ?? false };
+    for (const spelling of [item.name, ...item.aliases]) {
+      const keys = term(spelling, { group });
+      if (keys) groups.set(keys.f, group);
     }
   }
 
@@ -65,7 +97,10 @@ export function buildIndex(dataset: Dataset): MatchIndex {
     }
   }
 
-  return { dataset, terms, strict, folded, excluded, generic: dataset.genericWords.map((w) => fold(normalize(w))) };
+  return {
+    dataset, terms, strict, folded, groups, excluded,
+    generic: dataset.genericWords.map((w) => fold(normalize(w))),
+  };
 }
 
 /** Finnish genitive back to nominative, for "ruotsin kieli" and friends. */
@@ -99,8 +134,22 @@ function variants(input: string, generic: readonly string[]): string[] {
   return [...new Set(out.filter(Boolean))];
 }
 
-function exact(index: MatchIndex, key: string): string[] | undefined {
-  return index.strict.get(key) ?? index.folded.get(fold(key));
+function exact(index: MatchIndex, keys: readonly string[]): Recognition | null {
+  const found = (ids: string[]): Recognition =>
+    ids.length === 1 ? { kind: "match", entityId: ids[0]! } : { kind: "ambiguous", entityIds: ids.slice(0, MAX_CHOICES) };
+  for (const key of keys) {
+    const ids = index.strict.get(key);
+    if (ids) return found(ids);
+  }
+  for (const key of keys) {
+    const group = index.groups.get(fold(key));
+    if (group) return { kind: "ambiguous", ...group };
+  }
+  for (const key of keys) {
+    const ids = index.folded.get(fold(key));
+    if (ids) return found(ids);
+  }
+  return null;
 }
 
 /** How many typos a word of this length may contain. */
@@ -109,10 +158,10 @@ export function allowedDistance(length: number): number {
   return length <= 7 ? 1 : 2;
 }
 
-function fuzzy(index: MatchIndex, key: string): { entityIds: string[]; distance: number } | null {
+function fuzzy(index: MatchIndex, key: string): (Group & { distance: number }) | null {
   const input = fold(key);
   const inputLength = [...input].length;
-  const best = new Map<string, number>();
+  let hits: Term[] = [];
   let min = Infinity;
   for (const term of index.terms) {
     const max = allowedDistance(Math.min(inputLength, term.length));
@@ -120,41 +169,47 @@ function fuzzy(index: MatchIndex, key: string): { entityIds: string[]; distance:
     const limit = Math.min(max, min);
     const d = damerau(input, term.folded, limit);
     if (d > limit) continue;
-    if (d < min) min = d;
-    const previous = best.get(term.entityId);
-    if (previous === undefined || d < previous) best.set(term.entityId, d);
+    if (d < min) {
+      min = d;
+      hits = [];
+    }
+    hits.push(term);
   }
   if (min === Infinity) return null;
-  const entityIds = [...best].filter(([, d]) => d === min).map(([id]) => id);
-  return { entityIds: entityIds.slice(0, MAX_CHOICES), distance: min };
+  const groups = hits.flatMap((t) => t.group ?? []);
+  const ids = [...new Set([...groups.flatMap((g) => g.entityIds), ...hits.flatMap((t) => t.entityId ?? [])])];
+  return {
+    entityIds: groups.length ? ids : ids.slice(0, MAX_CHOICES),
+    series: groups.some((g) => g.series),
+    distance: min,
+  };
 }
 
 export function recognize(input: string, own: MatchIndex, others: readonly MatchIndex[] = []): Recognition {
   const keys = variants(input, own.generic);
   if (keys.length === 0) return { kind: "none" };
 
-  for (const key of keys) {
-    const ids = exact(own, key);
-    if (ids?.length === 1) return { kind: "match", entityId: ids[0]! };
-    if (ids) return { kind: "ambiguous", entityIds: ids.slice(0, MAX_CHOICES) };
-  }
+  const known = exact(own, keys);
+  if (known) return known;
 
   for (const key of keys) {
     const left = own.excluded.get(fold(key));
     if (left) return { kind: "excluded", name: left.name, reason: left.reason };
   }
 
-  for (const other of others) {
-    for (const key of variants(input, other.generic)) {
-      const ids = exact(other, key);
-      if (ids) return { kind: "otherDataset", datasetId: other.dataset.id, entityId: ids[0]! };
-    }
-  }
+  const elsewhere = others.flatMap((other) => {
+    const hit = exact(other, variants(input, other.generic));
+    if (hit?.kind !== "match" && hit?.kind !== "ambiguous") return [];
+    const entityId = hit.kind === "match" ? hit.entityId : hit.entityIds[0]!;
+    return [{ datasetId: other.dataset.id, entityId }];
+  });
+  if (elsewhere.length) return { kind: "otherDataset", found: elsewhere };
 
-  let found: { entityIds: string[]; distance: number } | null = null;
+  let found: (Group & { distance: number }) | null = null;
   for (const key of keys) {
     const hit = fuzzy(own, key);
     if (hit && (!found || hit.distance < found.distance)) found = hit;
   }
-  return found ? { kind: "suggest", entityIds: found.entityIds } : { kind: "none" };
+  if (!found) return { kind: "none" };
+  return { kind: "suggest", entityIds: found.entityIds, ...(found.series ? { series: true } : {}) };
 }

@@ -67,9 +67,9 @@ export type SubmitReply =
   | { kind: "accepted"; name: string }
   | { kind: "rejected"; name: string; direction: "min" | "max"; attemptsLeft: number }
   | { kind: "repeat"; name: string }
-  | { kind: "confirm"; options: { id: string; name: string }[] }
+  | { kind: "confirm"; options: { id: string; name: string }[]; series: boolean }
   | { kind: "notFound" }
-  | { kind: "otherDataset"; name: string; is: string; wanted: string }
+  | { kind: "otherDataset"; name: string; as: string[]; wanted: string }
   | { kind: "excluded"; name: string; reason: string }
   | { kind: "noData"; name: string }
   | { kind: "declined" }
@@ -125,12 +125,21 @@ export interface RevealJump extends RevealAttempt {
   perfect: boolean;
 }
 
+export interface BestAnswer {
+  names: string[];
+  more: number;
+  value: string;
+  difference: string;
+}
+
 export interface RevealView {
   rejected: RevealAttempt[];
   /** Worst first; the last one is the best answer of the round. */
   jumps: RevealJump[];
   noAnswer: string[];
-  best: { names: string[]; more: number; value: string; difference: string };
+  best: BestAnswer;
+  /** The best answer everybody knows, when the best possible one is something rarer. */
+  familiar: BestAnswer | null;
   source: { name: string; url: string; date: string };
   definition: string;
   /** How far into the show we are, when this view was sent. */
@@ -192,6 +201,8 @@ export interface PlayerView {
     accepted: string | null;
     rejected: string[];
     options: { id: string; name: string }[];
+    /** The options are parts of a series ("which film?"). */
+    series: boolean;
     attemptsLeft: number;
     /** Only confirming is possible: time is up. */
     lastCall: boolean;

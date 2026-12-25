@@ -24,6 +24,14 @@ Tekniset ja suunnittelulliset ratkaisut sekä poikkeamat määrittelystä, lyhyi
 - **Isäntä voi palata aulaan mistä tahansa vaiheesta.**
 - **Sama vastaus hyppää yhdessä**, ja yli viiden ryhmästä piirretään viisi; nimet näkyvät listassa.
 
+## Vastausten tunnistus
+
+- **Kirjoitusasut haetaan lähteistä** (Wikidatan suomen ja englannin nimet ja vaihtoehtoiset nimet) ja karsitaan koneellisesti: alle kolmen merkin asut, maakoodit ja muut kuin latinalaiset aakkoset pois, ja kahdelle kohteelle osuva asu poistetaan. Lähteiden sivuasut (`also`) kelpaavat vain täsmälleen kirjoitettuina eivätkä koskaan ole kirjoitusvirheen korjausehdotus.
+- **Sarjan tai ryhmän nimi** ("Harry Potter", "LOTR", "Hobitti") avaa valintalistan kaikista osista, vaikka niitä olisi yli kolme ("Mikä osa?").
+- **Peli ei väitä, mitä se ei tiedä.** Toisesta aineistosta löytyvästä nimestä sanotaan "löytyy pelistä vain jokena", se kirjataan lokiin ja isäntä voi yhdistää sen. Poisjätetyille kohteille on syy ("on vuoristo, ei yksittäinen vuori", "on yhdiste, ei alkuaine").
+- **Lakanneen kunnan seuraaja nimetään vain**, jos liitos on tehty 1967 jälkeen ja seuraajia on tasan yksi. Vanhempia kuntia on usein jaettu, eikä lähteistä voi päätellä, mihin ne päätyivät.
+- **Kattavuustesti** (`tests/unit/coverage.test.ts`): 30 todennäköistä vastausta jokaiselle aineistolle sekä määrittelyn taulukko. Jokaisen on löydyttävä tai saatava selitys.
+
 ## Pisteytys (poikkeamat luvun 4 kaavasta)
 
 Satunnaistestit löysivät kaksi kohtaa, joissa kaava rikkoi omat sääntönsä:
@@ -40,6 +48,15 @@ Kultainen testi (luku 4) menee läpi sellaisenaan.
 - **Vaihteluvälit estävät rajan vain, kun ne muuttaisivat tuomion** (välin päät eri puolilla rajaa).
 - **Ansa** = kaikkien tuntema vastaus, joka jää niukasti väärälle puolelle (logaritmisella asteikolla 1,25-kertaisen sisään, lineaarisella yhden rajavälin sisään).
 - **Väkiluvuissa epävarmuus on 2 %**, vaikka määrittelyssä viralliset väkiluvut saivat nollan: käytetty sarja on vuosiarvio.
+- **Tuttu vastaus lähellä rimaa.** Ensimmäisen tutun (tuttuus 3) vastauksen on oltava helpossa pelissä kolmen ja sekalaisessa kahdeksan rimaa lähimmän joukossa; vaikeassa rajoitusta ei ole. Kysymys, jolla ei ole yhtään tällaista rajaa, jää siltä tasolta pois: sekalaisesta kuntien enimmäisväkiluku, helposta lisäksi muun muassa sulamispisteet, presidentit, saaret ja kuntien pinta-alat. Jokaiseen aiheeseen jää kysymyksiä. Jos mitään reilua kysymystä ei olisi (tulevat omat kysymykset), peli kysyy silti.
+- **Pyöreitä lukuja on tiheämmin** (1, 1,1, 1,2 … 9), jotta lipputuloille ja rajanaapureille on useampi kuin yksi raja. Rajanaapureissa epävarmuusvyöhyke koskee vain tunnettuja maita.
+- **Puhujamäärän enimmäisrajat vaihdettiin** 3 ja 8 miljoonasta 1 ja 7 miljoonaan, koska vanhoilla yksikään tuttu kieli ei ollut lähellä rimaa.
+- **Paljastus näyttää myös parhaan tutun vastauksen**, jos paras mahdollinen ei ole tuttu.
+
+## Kunniamaininnat
+
+- **Maininnat jaetaan mahdollisimman monelle.** Jokaiselle lasketaan paremmuusjärjestys, ja viiden mainintaa jaetaan niin, että saajia on mahdollisimman paljon; tasatilanteessa pysytään mahdollisimman lähellä järjestyksen kärkeä. Siksi tekstit eivät väitä "nopeinta" tai "lähintä".
+- **"Rohkea"** on se, joka yritti eniten vastauksia, joita kaikki eivät keksi (tuttuus alle 3), osuivat ne tai eivät.
 
 ## Aineistot
 
@@ -66,4 +83,6 @@ Kultainen testi (luku 4) menee läpi sellaisenaan.
 - **Yleisurheilukenttä:** tiilenpunainen rata, kalkkiviivat, kilpanumerot, tumma tulostaulu, keltainen rima. Ei liukuvärejä eikä lasikortteja.
 - **Hahmot ovat omaa SVG:tä:** kuusi osaa, kahdeksan vaihtoehtoa kussakin.
 - **Värin lisäksi aina merkki tai sana** (✓, ✕, ★, ▲ vähintään, ▼ enintään).
+- **Päänäytöllä pienin teksti on 28 px** (1920 px leveällä näyttämöllä), ja selaintesti tarkistaa sen. Paljastuksen tuloslista tiivistyy portaittain mittaamalla: ensin pienempi väli, sitten nimet ja pisteet yhdelle riville, ja vasta viimeiseksi rivejä jää pois ("ja 4 muuta").
+- **Radalla oleva teksti on umpinaisella taustalla**, ettei viiva kulje sen läpi. Konfetti putoaa tekstien takana.
 - **`prefers-reduced-motion`:** hahmo ilmestyy suoraan hypyn huippuun ilman juoksua ja kierrettä.

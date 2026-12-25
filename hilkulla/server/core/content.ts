@@ -33,6 +33,10 @@ function checkDataset(data: Dataset, problems: string[]) {
       if (!metrics.has(key) || lo > hi) problems.push(`${where}: virheellinen vaihteluväli "${key}"`);
     }
   }
+  for (const group of data.groups) {
+    const unknown = group.members.filter((id) => !ids.has(id));
+    if (unknown.length) problems.push(`${data.id}/${group.name}: ryhmässä on tuntemattomia kohteita ${unknown.join(", ")}`);
+  }
   for (const metric of data.metrics) {
     if (metric.scale === "log" && data.entities.some((e) => [e.values[metric.id] ?? []].flat().some((v) => v < 0))) {
       problems.push(`${data.id}: logaritmisella mittarilla "${metric.id}" on negatiivinen arvo`);

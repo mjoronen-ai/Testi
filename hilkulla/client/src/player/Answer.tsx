@@ -21,12 +21,18 @@ function messageFor(reply: SubmitReply): Message | null {
       };
     case "repeat": return { tone: "warn", text: fi.player.repeat(reply.name) };
     case "notFound": return { tone: "warn", text: fi.player.notFound };
-    case "otherDataset": return { tone: "warn", text: fi.player.otherDataset(reply.name, reply.is, reply.wanted) };
+    case "otherDataset": return { tone: "warn", text: fi.player.otherDataset(reply.name, reply.as, reply.wanted) };
     case "excluded": return { tone: "warn", text: fi.player.excluded(reply.name, reply.reason) };
     case "noData": return { tone: "warn", text: fi.player.noData(reply.name) };
     case "closed": return { tone: "warn", text: fi.player.timeUp };
     default: return null;
   }
+}
+
+function confirmTitle(series: boolean, options: number): string {
+  if (series) return fi.player.whichPart;
+  if (options > 2) return fi.player.whichOfThese;
+  return options > 1 ? fi.player.whichOne : fi.player.didYouMean;
 }
 
 /** The answer field. Question, clock and send button must fit above the phone keyboard. */
@@ -95,8 +101,8 @@ export function Answer({ view, socket, remainingMs }: { view: PlayerView; socket
       )}
 
       {answer.state === "confirm" && (
-        <div className="confirm">
-          <p className="confirm-title">{answer.options.length > 1 ? fi.player.whichOne : fi.player.didYouMean}</p>
+        <div className={answer.options.length > 3 ? "confirm many" : "confirm"}>
+          <p className="confirm-title">{confirmTitle(answer.series, answer.options.length)}</p>
           {answer.options.map((o) => (
             <Button key={o.id} className="primary big" disabled={busy} onClick={() => choose(o.id)}>
               {o.name}

@@ -18,7 +18,7 @@ export async function buildEuMembers() {
     "eu-members",
   );
   const countries = JSON.parse(readFileSync(path.join(ROOT, "data/datasets/countries.json"), "utf8")) as {
-    entities: { id: string; name: string; aliases: string[]; familiarity: 1 | 2 | 3 }[];
+    entities: { id: string; name: string; aliases: string[]; also?: string[]; familiarity: 1 | 2 | 3 }[];
     genericWords: string[];
   };
   const alpha3 = new Map(packageJson<{ cca2: string; cca3: string }[]>("world-countries").map((c) => [c.cca2, c.cca3]));
@@ -37,13 +37,16 @@ export async function buildEuMembers() {
   const excluded: { name: string; aliases: string[]; reason: string }[] = [];
   const entities = countries.entities.flatMap((country) => {
     const membership = joined.get(country.id);
-    if (!membership) return [];
+    if (!membership) {
+      excluded.push({ name: country.name, aliases: country.aliases, reason: "ei ole EU:n jäsen." });
+      return [];
+    }
     if (membership.left) {
       excluded.push({ name: country.name, aliases: country.aliases, reason: `erosi EU:sta vuonna ${membership.left}.` });
       return [];
     }
-    const { id, name, aliases, familiarity } = country;
-    return [{ id, name, aliases, familiarity, values: { joined: membership.year } }];
+    const { id, name, aliases, also, familiarity } = country;
+    return [{ id, name, aliases, extra: also ?? [], familiarity, values: { joined: membership.year } }];
   });
   if (entities.length !== 27) throw new Error(`expected 27 EU members, found ${entities.length}`);
 
@@ -51,7 +54,7 @@ export async function buildEuMembers() {
     id: "eu-members",
     name: "EU-maat",
     category: "history",
-    noun: { is: "EU-maa", wanted: "EU-maata" },
+    noun: { as: "EU-maana", wanted: "EU-maata" },
     genericWords: countries.genericWords,
     metrics: [{
       id: "joined", unit: "", scale: "linear", uncertainty: 0, format: "year", step: 5, showDefinition: true,

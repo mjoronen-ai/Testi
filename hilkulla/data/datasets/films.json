@@ -3,7 +3,7 @@
   "name": "Elokuvat",
   "category": "entertainment",
   "noun": {
-    "is": "elokuva",
+    "as": "elokuvana",
     "wanted": "elokuvaa"
   },
   "genericWords": [
@@ -29,127 +29,303 @@
       "zoneFamiliarity": 1
     }
   ],
+  "groups": [
+    {
+      "name": "Harry Potter",
+      "aliases": [
+        "Potter"
+      ],
+      "members": [
+        "harry-potter-and-the-philosopher-s-stone-film",
+        "harry-potter-and-the-chamber-of-secrets-film",
+        "harry-potter-and-the-prisoner-of-azkaban-film",
+        "harry-potter-and-the-goblet-of-fire-film",
+        "harry-potter-and-the-order-of-the-phoenix-film",
+        "harry-potter-and-the-half-blood-prince-film",
+        "harry-potter-and-the-deathly-hallows-part-1",
+        "harry-potter-and-the-deathly-hallows-part-2"
+      ],
+      "series": true
+    },
+    {
+      "name": "Taru sormusten herrasta",
+      "aliases": [
+        "LOTR",
+        "Lord of the Rings",
+        "The Lord of the Rings",
+        "Sormusten herra",
+        "Sormusten herrasta"
+      ],
+      "members": [
+        "the-lord-of-the-rings-the-fellowship-of-the-ring",
+        "the-lord-of-the-rings-the-two-towers",
+        "the-lord-of-the-rings-the-return-of-the-king"
+      ],
+      "series": true
+    },
+    {
+      "name": "Hobitti",
+      "aliases": [
+        "The Hobbit",
+        "Hobbit"
+      ],
+      "members": [
+        "the-hobbit-an-unexpected-journey",
+        "the-hobbit-the-desolation-of-smaug",
+        "the-hobbit-the-battle-of-the-five-armies"
+      ],
+      "series": true
+    },
+    {
+      "name": "Star Wars",
+      "aliases": [
+        "Tähtien sodat"
+      ],
+      "members": [
+        "star-wars-film",
+        "the-empire-strikes-back",
+        "return-of-the-jedi",
+        "star-wars-episode-i-the-phantom-menace",
+        "star-wars-episode-ii-attack-of-the-clones",
+        "star-wars-episode-iii-revenge-of-the-sith",
+        "star-wars-the-force-awakens",
+        "star-wars-the-last-jedi",
+        "star-wars-the-rise-of-skywalker",
+        "rogue-one"
+      ],
+      "series": true
+    },
+    {
+      "name": "Pirates of the Caribbean",
+      "aliases": [
+        "Karibian merirosvot"
+      ],
+      "members": [
+        "pirates-of-the-caribbean-the-curse-of-the-black-pearl",
+        "pirates-of-the-caribbean-dead-man-s-chest",
+        "pirates-of-the-caribbean-at-world-s-end",
+        "pirates-of-the-caribbean-on-stranger-tides"
+      ],
+      "series": true
+    },
+    {
+      "name": "Avengers",
+      "aliases": [
+        "Kostajat"
+      ],
+      "members": [
+        "the-avengers-2012-film",
+        "avengers-age-of-ultron",
+        "avengers-infinity-war",
+        "avengers-endgame"
+      ],
+      "series": true
+    },
+    {
+      "name": "Spider-Man",
+      "aliases": [
+        "Spiderman",
+        "Spider Man",
+        "Hämähäkkimies"
+      ],
+      "members": [
+        "spider-man-2002-film",
+        "spider-man-far-from-home",
+        "spider-man-no-way-home",
+        "spider-man-brand-new-day"
+      ],
+      "series": true
+    },
+    {
+      "name": "James Bond",
+      "aliases": [
+        "Bond",
+        "007"
+      ],
+      "members": [
+        "casino-royale-2006-film",
+        "skyfall"
+      ],
+      "series": true
+    },
+    {
+      "name": "Transformers",
+      "aliases": [],
+      "members": [
+        "transformers-dark-of-the-moon",
+        "transformers-age-of-extinction"
+      ],
+      "series": true
+    },
+    {
+      "name": "Fast & Furious",
+      "aliases": [
+        "Fast and Furious",
+        "Nopeat ja raivokkaat"
+      ],
+      "members": [
+        "furious-7",
+        "the-fate-of-the-furious"
+      ],
+      "series": true
+    },
+    {
+      "name": "Itse ilkimys",
+      "aliases": [
+        "Despicable Me"
+      ],
+      "members": [
+        "despicable-me-2",
+        "despicable-me-3"
+      ],
+      "series": true
+    },
+    {
+      "name": "Jurassic",
+      "aliases": [
+        "Jurassic-elokuva"
+      ],
+      "members": [
+        "jurassic-park",
+        "jurassic-world",
+        "jurassic-world-fallen-kingdom",
+        "jurassic-world-dominion"
+      ],
+      "series": true
+    }
+  ],
   "excluded": [],
   "entities": [
-    {"id":"avengers-endgame","name":"Avengers: Endgame","aliases":[],"familiarity":3,"values":{"gross":2942779953}},
+    {"id":"avengers-endgame","name":"Avengers: Endgame","aliases":["Endgame"],"also":["Avengers 4"],"familiarity":3,"values":{"gross":2942779953}},
     {"id":"avatar-2009-film","name":"Avatar","aliases":[],"familiarity":3,"values":{"gross":2923710708}},
-    {"id":"spider-man-brand-new-day","name":"Spider-Man: Brand New Day","aliases":["Brand New Day"],"familiarity":3,"values":{"gross":2540668328}},
-    {"id":"avatar-the-way-of-water","name":"Avatar: The Way of Water","aliases":[],"familiarity":3,"values":{"gross":2334484620}},
+    {"id":"spider-man-brand-new-day","name":"Spider-Man: Brand New Day","aliases":["Brand New Day"],"also":["Spider-Man 4"],"familiarity":3,"values":{"gross":2540668328}},
+    {"id":"avatar-the-way-of-water","name":"Avatar: The Way of Water","aliases":["The Way of Water","Way of Water"],"familiarity":3,"values":{"gross":2334484620}},
     {"id":"titanic-1997-film","name":"Titanic","aliases":[],"familiarity":3,"values":{"gross":2257906828}},
-    {"id":"ne-zha-2","name":"Ne Zha 2","aliases":["Nezha 2"],"familiarity":2,"values":{"gross":2217758382}},
-    {"id":"star-wars-the-force-awakens","name":"Star Wars: The Force Awakens","aliases":["Voima herää","The Force Awakens"],"familiarity":3,"values":{"gross":2068223624}},
-    {"id":"avengers-infinity-war","name":"Avengers: Infinity War","aliases":[],"familiarity":3,"values":{"gross":2048359754}},
+    {"id":"ne-zha-2","name":"Ne Zha 2","aliases":[],"also":["Ne Zha II","Nezha Zhi Mo Tong Nao Hai","Nezha: Mo tong nao hai"],"familiarity":2,"values":{"gross":2217758382}},
+    {"id":"star-wars-the-force-awakens","name":"Star Wars: The Force Awakens","aliases":["Voima herää","The Force Awakens","Force Awakens"],"familiarity":3,"values":{"gross":2068223624}},
+    {"id":"avengers-infinity-war","name":"Avengers: Infinity War","aliases":["Infinity War"],"familiarity":3,"values":{"gross":2048359754}},
     {"id":"spider-man-no-way-home","name":"Spider-Man: No Way Home","aliases":["No Way Home"],"familiarity":3,"values":{"gross":1922598800}},
-    {"id":"zootopia-2","name":"Zootropolis 2","aliases":["Zootopia 2","Zootropolis – eläinten kaupunki 2"],"familiarity":3,"values":{"gross":1870309291}},
-    {"id":"the-odyssey-2026-film","name":"Odysseia","aliases":["The Odyssey"],"familiarity":3,"values":{"gross":1812772097}},
-    {"id":"inside-out-2","name":"Inside Out 2","aliases":["Inside Out – mielen sopukoissa 2"],"familiarity":3,"values":{"gross":1698863816}},
+    {"id":"zootopia-2","name":"Zootropolis 2","aliases":["Zootopia 2","Zootropolis – eläinten kaupunki 2","eläinten kaupunki 2"],"familiarity":3,"values":{"gross":1870309291}},
+    {"id":"the-odyssey-2026-film","name":"Odysseia","aliases":["The Odyssey","Odyssey"],"familiarity":3,"values":{"gross":1812772097}},
+    {"id":"inside-out-2","name":"Inside Out 2","aliases":["Inside Out – mielen sopukoissa 2","mielen sopukoissa 2"],"also":["IO2"],"familiarity":3,"values":{"gross":1698863816}},
     {"id":"jurassic-world","name":"Jurassic World","aliases":[],"familiarity":3,"values":{"gross":1671537444}},
-    {"id":"the-lion-king-2019-film","name":"Leijonakuningas (2019)","aliases":["Leijonakuningas","The Lion King"],"familiarity":3,"values":{"gross":1656943394}},
-    {"id":"the-avengers-2012-film","name":"The Avengers","aliases":["Avengers","Kostajat"],"familiarity":3,"values":{"gross":1518815515}},
-    {"id":"furious-7","name":"Fast & Furious 7","aliases":["Fast and Furious 7","Furious 7"],"familiarity":3,"values":{"gross":1515341399}},
-    {"id":"top-gun-maverick","name":"Top Gun: Maverick","aliases":[],"familiarity":3,"values":{"gross":1503260455}},
-    {"id":"avatar-fire-and-ash","name":"Avatar: Fire and Ash","aliases":[],"familiarity":2,"values":{"gross":1485999890}},
-    {"id":"frozen-2","name":"Frozen 2","aliases":["Frozen II","Frozen kaksi"],"familiarity":3,"values":{"gross":1450026933}},
-    {"id":"barbie-film","name":"Barbie","aliases":[],"familiarity":3,"values":{"gross":1447138421}},
-    {"id":"avengers-age-of-ultron","name":"The Avengers: Age of Ultron","aliases":["Avengers: Age of Ultron"],"familiarity":3,"values":{"gross":1402809540}},
-    {"id":"the-super-mario-bros-movie","name":"Super Mario Bros. -elokuva","aliases":["Super Mario","Mario","The Super Mario Bros. Movie"],"familiarity":3,"values":{"gross":1360783214}},
+    {"id":"the-lion-king-2019-film","name":"Leijonakuningas (2019)","aliases":["Leijonakuningas","The Lion King","Lion King"],"familiarity":3,"values":{"gross":1656943394}},
+    {"id":"the-avengers-2012-film","name":"The Avengers","aliases":[],"familiarity":3,"values":{"gross":1518815515}},
+    {"id":"furious-7","name":"Fast & Furious 7","aliases":["Fast and Furious 7","Furious 7"],"also":["Fast & Furious 7 (Furious 7)","Fast & the Furious 7","Fast and Furious 7 (Furious 7)","Fast and the Furious 7","Furious Seven"],"familiarity":3,"values":{"gross":1515341399}},
+    {"id":"top-gun-maverick","name":"Top Gun: Maverick","aliases":["Maverick"],"familiarity":3,"values":{"gross":1503260455}},
+    {"id":"avatar-fire-and-ash","name":"Avatar: Fire and Ash","aliases":["Fire and Ash"],"familiarity":2,"values":{"gross":1485999890}},
+    {"id":"frozen-2","name":"Frozen 2","aliases":["Frozen II","Frozen kaksi"],"also":["Frozen Two"],"familiarity":3,"values":{"gross":1450026933}},
+    {"id":"barbie-film","name":"Barbie","aliases":[],"also":["Barbie The Movie"],"familiarity":3,"values":{"gross":1447138421}},
+    {"id":"avengers-age-of-ultron","name":"The Avengers: Age of Ultron","aliases":["Avengers: Age of Ultron","Age of Ultron"],"familiarity":3,"values":{"gross":1402809540}},
+    {"id":"the-super-mario-bros-movie","name":"Super Mario Bros. -elokuva","aliases":["Super Mario","Mario","The Super Mario Bros. Movie","Super Mario Bros. Movie"],"familiarity":3,"values":{"gross":1360783214}},
     {"id":"black-panther-film","name":"Black Panther","aliases":[],"familiarity":3,"values":{"gross":1347280838}},
-    {"id":"harry-potter-and-the-deathly-hallows-part-2","name":"Harry Potter ja kuoleman varjelukset, osa 2","aliases":["Kuoleman varjelukset 2","Kuoleman varjelukset","Harry Potter and the Deathly Hallows – Part 2"],"familiarity":3,"values":{"gross":1342139727}},
-    {"id":"deadpool-wolverine","name":"Deadpool & Wolverine","aliases":[],"familiarity":3,"values":{"gross":1338073645}},
-    {"id":"star-wars-the-last-jedi","name":"Star Wars: The Last Jedi","aliases":["Viimeiset jedit","The Last Jedi","Tähtien sota: Episodi VIII"],"familiarity":3,"values":{"gross":1332539889}},
-    {"id":"jurassic-world-fallen-kingdom","name":"Jurassic World: Kaatunut valtakunta","aliases":["Jurassic World: Fallen Kingdom"],"familiarity":3,"values":{"gross":1308476166}},
-    {"id":"frozen-2013-film","name":"Frozen – huurteinen seikkailu","aliases":["Frozen"],"familiarity":3,"values":{"gross":1288047541}},
+    {"id":"harry-potter-and-the-deathly-hallows-part-2","name":"Harry Potter ja kuoleman varjelukset, osa 2","aliases":["Kuoleman varjelukset 2","Kuoleman varjelukset","Harry Potter and the Deathly Hallows – Part 2","Part 2"],"familiarity":3,"values":{"gross":1342139727}},
+    {"id":"deadpool-wolverine","name":"Deadpool & Wolverine","aliases":[],"also":["Deadpool 3"],"familiarity":3,"values":{"gross":1338073645}},
+    {"id":"star-wars-the-last-jedi","name":"Star Wars: The Last Jedi","aliases":["Viimeiset jedit","The Last Jedi","Tähtien sota: Episodi VIII","Last Jedi","Episodi VIII"],"familiarity":3,"values":{"gross":1332539889}},
+    {"id":"jurassic-world-fallen-kingdom","name":"Jurassic World: Kaatunut valtakunta","aliases":["Jurassic World: Fallen Kingdom","Kaatunut valtakunta","Fallen Kingdom"],"familiarity":3,"values":{"gross":1308476166}},
+    {"id":"frozen-2013-film","name":"Frozen – huurteinen seikkailu","aliases":["Frozen","huurteinen seikkailu"],"familiarity":3,"values":{"gross":1288047541}},
     {"id":"beauty-and-the-beast-2017-film","name":"Kaunotar ja hirviö (2017)","aliases":["Kaunotar ja hirviö","Beauty and the Beast"],"familiarity":3,"values":{"gross":1263521126}},
-    {"id":"avengers-doomsday","name":"Avengers: Doomsday","aliases":[],"familiarity":2,"values":{"gross":1253039013}},
-    {"id":"incredibles-2","name":"Ihmeperhe 2","aliases":["Incredibles 2","The Incredibles 2"],"familiarity":3,"values":{"gross":1242805359}},
-    {"id":"the-fate-of-the-furious","name":"Fast & Furious 8","aliases":["The Fate of the Furious","Fast and Furious 8"],"familiarity":3,"values":{"gross":1238764765}},
+    {"id":"avengers-doomsday","name":"Avengers: Doomsday","aliases":["Doomsday"],"familiarity":2,"values":{"gross":1253039013}},
+    {"id":"incredibles-2","name":"Ihmeperhe 2","aliases":["Incredibles 2"],"also":["The Incredibles 2"],"familiarity":3,"values":{"gross":1242805359}},
+    {"id":"the-fate-of-the-furious","name":"Fast & Furious 8","aliases":["The Fate of the Furious","Fast and Furious 8","Fate of the Furious"],"familiarity":3,"values":{"gross":1238764765}},
     {"id":"iron-man-3","name":"Iron Man 3","aliases":[],"familiarity":3,"values":{"gross":1214811252}},
     {"id":"minions-film","name":"Kätyrit","aliases":["Minions"],"familiarity":3,"values":{"gross":1159444662}},
-    {"id":"captain-america-civil-war","name":"Captain America: Civil War","aliases":[],"familiarity":3,"values":{"gross":1153337496}},
+    {"id":"captain-america-civil-war","name":"Captain America: Civil War","aliases":["Civil War"],"familiarity":3,"values":{"gross":1153337496}},
     {"id":"toy-story-5","name":"Toy Story 5","aliases":[],"familiarity":2,"values":{"gross":1149382073}},
     {"id":"aquaman-film","name":"Aquaman","aliases":[],"familiarity":3,"values":{"gross":1148528393}},
-    {"id":"the-lord-of-the-rings-the-return-of-the-king","name":"Taru sormusten herrasta: Kuninkaan paluu","aliases":["Kuninkaan paluu","The Lord of the Rings: The Return of the King"],"familiarity":3,"values":{"gross":1147997407}},
+    {"id":"the-lord-of-the-rings-the-return-of-the-king","name":"Taru sormusten herrasta: Kuninkaan paluu","aliases":["Kuninkaan paluu","The Lord of the Rings: The Return of the King","Lord of the Rings: The Return of the King","The Return of the King","Return of the King"],"familiarity":3,"values":{"gross":1147997407}},
     {"id":"spider-man-far-from-home","name":"Spider-Man: Far From Home","aliases":["Far From Home"],"familiarity":3,"values":{"gross":1132679685}},
     {"id":"captain-marvel-film","name":"Captain Marvel","aliases":[],"familiarity":3,"values":{"gross":1128274794}},
-    {"id":"transformers-dark-of-the-moon","name":"Transformers: Kuun pimeä puoli","aliases":["Kuun pimeä puoli","Transformers: Dark of the Moon","Transformers 3","Transformers: The Dark of the Moon"],"familiarity":3,"values":{"gross":1123794079}},
-    {"id":"skyfall","name":"007 Skyfall","aliases":["Skyfall","Bond 23"],"familiarity":3,"values":{"gross":1108594137}},
-    {"id":"transformers-age-of-extinction","name":"Transformers 4","aliases":["Transformers: Age of Extinction"],"familiarity":3,"values":{"gross":1104054072}},
-    {"id":"the-dark-knight-rises","name":"Yön ritarin paluu","aliases":["The Dark Knight Rises"],"familiarity":3,"values":{"gross":1081169825}},
+    {"id":"transformers-dark-of-the-moon","name":"Transformers: Kuun pimeä puoli","aliases":["Kuun pimeä puoli","Transformers: Dark of the Moon","Dark of the Moon"],"also":["Transformers 3","Transformers: The Dark of the Moon"],"familiarity":3,"values":{"gross":1123794079}},
+    {"id":"skyfall","name":"007 Skyfall","aliases":["Skyfall"],"also":["Bond 23"],"familiarity":3,"values":{"gross":1108594137}},
+    {"id":"transformers-age-of-extinction","name":"Transformers 4","aliases":["Transformers: Age of Extinction","Age of Extinction"],"familiarity":3,"values":{"gross":1104054072}},
+    {"id":"the-dark-knight-rises","name":"Yön ritarin paluu","aliases":["The Dark Knight Rises","Dark Knight Rises"],"familiarity":3,"values":{"gross":1081169825}},
     {"id":"joker-2019-film","name":"Jokeri","aliases":["Joker"],"familiarity":3,"values":{"gross":1074458282}},
-    {"id":"star-wars-the-rise-of-skywalker","name":"Star Wars: The Rise of Skywalker","aliases":["The Rise of Skywalker"],"familiarity":3,"values":{"gross":1074144248}},
+    {"id":"star-wars-the-rise-of-skywalker","name":"Star Wars: The Rise of Skywalker","aliases":["The Rise of Skywalker","Rise of Skywalker"],"familiarity":3,"values":{"gross":1074144248}},
     {"id":"toy-story-4","name":"Toy Story 4","aliases":[],"familiarity":3,"values":{"gross":1073394593}},
     {"id":"toy-story-3","name":"Toy Story 3","aliases":[],"familiarity":3,"values":{"gross":1066970811}},
-    {"id":"pirates-of-the-caribbean-dead-man-s-chest","name":"Pirates of the Caribbean: Kuolleen miehen kirstu","aliases":["Kuolleen miehen kirstu","Pirates of the Caribbean: Dead Man's Chest","Potc2"],"familiarity":3,"values":{"gross":1066185783}},
+    {"id":"pirates-of-the-caribbean-dead-man-s-chest","name":"Pirates of the Caribbean: Kuolleen miehen kirstu","aliases":["Kuolleen miehen kirstu","Pirates of the Caribbean: Dead Man's Chest","Dead Man's Chest"],"also":["Potc2"],"familiarity":3,"values":{"gross":1066185783}},
     {"id":"moana-2","name":"Vaiana 2","aliases":["Moana 2"],"familiarity":3,"values":{"gross":1059242164}},
-    {"id":"the-dark-knight","name":"Yön ritari","aliases":["The Dark Knight","Dark knight"],"familiarity":3,"values":{"gross":1009000000}},
-    {"id":"the-lion-king","name":"Leijonakuningas (1994)","aliases":["Leijonakuningas","The Lion King"],"familiarity":3,"values":{"gross":979000000}},
+    {"id":"the-dark-knight","name":"Yön ritari","aliases":["The Dark Knight","Dark Knight"],"familiarity":3,"values":{"gross":1009000000}},
+    {"id":"the-lion-king","name":"Leijonakuningas (1994)","aliases":["Leijonakuningas","The Lion King","Lion King"],"familiarity":3,"values":{"gross":979000000}},
     {"id":"harry-potter-and-the-philosopher-s-stone-film","name":"Harry Potter ja viisasten kivi","aliases":["Viisasten kivi","Harry Potter and the Philosopher's Stone"],"familiarity":3,"values":{"gross":1029000000}},
     {"id":"jurassic-park","name":"Jurassic Park","aliases":[],"familiarity":3,"values":{"gross":1058000000}},
     {"id":"alice-in-wonderland-2010-film","name":"Liisa Ihmemaassa","aliases":["Alice in Wonderland","Alice ihmemaassa"],"familiarity":3,"values":{"gross":1025000000}},
-    {"id":"zootopia","name":"Zootropolis","aliases":["Zootopia","Zootropolis – eläinten kaupunki"],"familiarity":3,"values":{"gross":1026000000}},
-    {"id":"rogue-one","name":"Rogue One: A Star Wars Story","aliases":["Rogue One"],"familiarity":3,"values":{"gross":1059000000}},
+    {"id":"zootopia","name":"Zootropolis","aliases":["Zootopia","Zootropolis – eläinten kaupunki","eläinten kaupunki"],"familiarity":3,"values":{"gross":1026000000}},
+    {"id":"rogue-one","name":"Rogue One: A Star Wars Story","aliases":["Rogue One","A Star Wars Story","Star Wars Story"],"familiarity":3,"values":{"gross":1059000000}},
     {"id":"despicable-me-3","name":"Itse ilkimys 3","aliases":["Despicable Me 3"],"familiarity":3,"values":{"gross":1035000000}},
     {"id":"finding-dory","name":"Doria etsimässä","aliases":["Finding Dory"],"familiarity":3,"values":{"gross":1029000000}},
-    {"id":"star-wars-episode-i-the-phantom-menace","name":"Star Wars: Pimeä uhka","aliases":["Pimeä uhka","The Phantom Menace","Star Wars: Episode I – The Phantom Menace","Tähtien sota: Episodi I – Pimeä uhka","Episodi I - Pimeä uhka","Rakettireki","Star Wars 1","Star Wars: Episodi 1 - Pimeä uhka","Star Wars: Episodi I - Pimeä uhka","Star Wars: The Phantom Menace","Tähtien sota: Episodi I","Tähtien sota: Episodi I - Pimeä uhka","Tähtien sota: Pimeä uhka"],"familiarity":3,"values":{"gross":1047000000}},
-    {"id":"the-hobbit-an-unexpected-journey","name":"Hobitti – Odottamaton matka","aliases":["The Hobbit: An Unexpected Journey"],"familiarity":3,"values":{"gross":1017000000}},
+    {"id":"star-wars-episode-i-the-phantom-menace","name":"Star Wars: Pimeä uhka","aliases":["Pimeä uhka","The Phantom Menace","Star Wars: Episode I – The Phantom Menace","Tähtien sota: Episodi I – Pimeä uhka","Phantom Menace","Episode I – The Phantom Menace","Episodi I – Pimeä uhka"],"also":["Rakettireki","Star Wars 1","Star Wars: Episodi 1 - Pimeä uhka","Star Wars: Episodi I - Pimeä uhka","Star Wars: The Phantom Menace","Tähtien sota: Episodi I","Tähtien sota: Pimeä uhka","Star Wars Episode I"],"familiarity":3,"values":{"gross":1047000000}},
+    {"id":"the-hobbit-an-unexpected-journey","name":"Hobitti – odottamaton matka","aliases":["Odottamaton matka","The Hobbit: An Unexpected Journey","Hobbit: An Unexpected Journey","An Unexpected Journey"],"familiarity":3,"values":{"gross":1017000000}},
     {"id":"aladdin-2019-film","name":"Aladdin (2019)","aliases":["Aladdin"],"familiarity":3,"values":{"gross":1051000000}},
-    {"id":"jurassic-world-dominion","name":"Jurassic World: Dominion","aliases":["Jurassic World Dominion"],"familiarity":3,"values":{"gross":1004000000}},
-    {"id":"pirates-of-the-caribbean-on-stranger-tides","name":"Pirates of the Caribbean: Vierailla vesillä","aliases":["Vierailla vesillä","Pirates of the Caribbean: On Stranger Tides","Pirates of the Caribbean 4"],"familiarity":3,"values":{"gross":1046000000}},
+    {"id":"jurassic-world-dominion","name":"Jurassic World: Dominion","aliases":["Jurassic World Dominion","Dominion"],"familiarity":3,"values":{"gross":1004000000}},
+    {"id":"pirates-of-the-caribbean-on-stranger-tides","name":"Pirates of the Caribbean: Vierailla vesillä","aliases":["Vierailla vesillä","Pirates of the Caribbean: On Stranger Tides","On Stranger Tides"],"also":["Pirates of the Caribbean 4"],"familiarity":3,"values":{"gross":1046000000}},
     {"id":"despicable-me-2","name":"Itse ilkimys 2","aliases":["Despicable Me 2"],"familiarity":3,"values":{"gross":971000000}},
     {"id":"harry-potter-and-the-chamber-of-secrets-film","name":"Harry Potter ja salaisuuksien kammio","aliases":["Salaisuuksien kammio","Harry Potter and the Chamber of Secrets"],"familiarity":3,"values":{"gross":883400000}},
     {"id":"harry-potter-and-the-prisoner-of-azkaban-film","name":"Harry Potter ja Azkabanin vanki","aliases":["Azkabanin vanki","Harry Potter and the Prisoner of Azkaban"],"familiarity":3,"values":{"gross":810600000}},
     {"id":"harry-potter-and-the-goblet-of-fire-film","name":"Harry Potter ja liekehtivä pikari","aliases":["Liekehtivä pikari","Harry Potter and the Goblet of Fire"],"familiarity":3,"values":{"gross":900400000}},
-    {"id":"the-lord-of-the-rings-the-fellowship-of-the-ring","name":"Taru sormusten herrasta: Sormuksen ritarit","aliases":["Sormuksen ritarit","The Lord of the Rings: The Fellowship of the Ring","Taru sormusten herrasta sormuksen ritarit"],"familiarity":3,"values":{"gross":897500000}},
-    {"id":"the-lord-of-the-rings-the-two-towers","name":"Taru sormusten herrasta: Kaksi tornia","aliases":["Kaksi tornia","The Lord of the Rings: The Two Towers"],"familiarity":3,"values":{"gross":945100000}},
+    {"id":"the-lord-of-the-rings-the-fellowship-of-the-ring","name":"Taru sormusten herrasta: Sormuksen ritarit","aliases":["Sormuksen ritarit","The Lord of the Rings: The Fellowship of the Ring","Lord of the Rings: The Fellowship of the Ring","The Fellowship of the Ring","Fellowship of the Ring"],"familiarity":3,"values":{"gross":897500000}},
+    {"id":"the-lord-of-the-rings-the-two-towers","name":"Taru sormusten herrasta: Kaksi tornia","aliases":["Kaksi tornia","The Lord of the Rings: The Two Towers","Lord of the Rings: The Two Towers","The Two Towers","Two Towers"],"familiarity":3,"values":{"gross":945100000}},
     {"id":"shrek","name":"Shrek","aliases":[],"familiarity":3,"values":{"gross":494300000}},
     {"id":"shrek-2","name":"Shrek 2","aliases":[],"familiarity":3,"values":{"gross":933800000}},
     {"id":"finding-nemo","name":"Nemoa etsimässä","aliases":["Finding Nemo"],"familiarity":3,"values":{"gross":940300000}},
-    {"id":"the-incredibles","name":"Ihmeperhe","aliases":["The Incredibles","Esa Vaara","Ilona Vaara"],"familiarity":3,"values":{"gross":631600000}},
-    {"id":"monsters-inc","name":"Monsterit Oy","aliases":["Monsters, Inc.","Monsters"],"familiarity":3,"values":{"gross":579700000}},
-    {"id":"toy-story","name":"Toy Story – leluelämää","aliases":["Toy Story","Toy story - leluelämää"],"familiarity":3,"values":{"gross":401200000}},
-    {"id":"up-2009-film","name":"Up – kohti korkeuksia","aliases":["Up","Ylös","Up - kohti korkeuksia"],"familiarity":3,"values":{"gross":735000000}},
-    {"id":"inside-out","name":"Inside Out – mielen sopukoissa","aliases":["Inside Out","Inside Out - mielen sopukoissa"],"familiarity":3,"values":{"gross":859100000}},
-    {"id":"ratatouille-film","name":"Rottatouille","aliases":["Ratatouille","Rottatoille","Rottatuille"],"familiarity":3,"values":{"gross":623700000}},
-    {"id":"wall-e","name":"WALL-E","aliases":["Wall e","WALLE"],"familiarity":3,"values":{"gross":532500000}},
+    {"id":"the-incredibles","name":"Ihmeperhe","aliases":["The Incredibles","Incredibles"],"also":["Esa Vaara","Ilona Vaara"],"familiarity":3,"values":{"gross":631600000}},
+    {"id":"monsters-inc","name":"Monsterit Oy","aliases":["Monsters, Inc."],"also":["Monsters"],"familiarity":3,"values":{"gross":579700000}},
+    {"id":"toy-story","name":"Toy Story – leluelämää","aliases":["Toy Story","leluelämää"],"familiarity":3,"values":{"gross":401200000}},
+    {"id":"up-2009-film","name":"Up – kohti korkeuksia","aliases":["Up","Ylös","kohti korkeuksia"],"familiarity":3,"values":{"gross":735000000}},
+    {"id":"inside-out","name":"Inside Out – mielen sopukoissa","aliases":["Inside Out","Inside Out - mielen sopukoissa","mielen sopukoissa"],"familiarity":3,"values":{"gross":859100000}},
+    {"id":"ratatouille-film","name":"Rottatouille","aliases":["Ratatouille"],"also":["Rottatoille","Rottatuille"],"familiarity":3,"values":{"gross":623700000}},
+    {"id":"wall-e","name":"WALL-E","aliases":[],"familiarity":3,"values":{"gross":532500000}},
     {"id":"cars-film","name":"Autot","aliases":["Cars"],"familiarity":3,"values":{"gross":484000000}},
     {"id":"coco-2017-film","name":"Coco","aliases":[],"familiarity":3,"values":{"gross":830400000}},
     {"id":"moana-2016-film","name":"Vaiana","aliases":["Moana"],"familiarity":3,"values":{"gross":687200000}},
     {"id":"aladdin-1992-disney-film","name":"Aladdin (1992)","aliases":["Aladdin"],"familiarity":3,"values":{"gross":504000000}},
     {"id":"beauty-and-the-beast-1991-film","name":"Kaunotar ja hirviö (1991)","aliases":["Kaunotar ja hirviö","Beauty and the Beast"],"familiarity":3,"values":{"gross":451200000}},
     {"id":"kung-fu-panda-film","name":"Kung Fu Panda","aliases":[],"familiarity":3,"values":{"gross":632000000}},
-    {"id":"ice-age-2002-film","name":"Ice Age – jäätikön sankarit","aliases":["Ice Age"],"familiarity":3,"values":{"gross":383200000}},
-    {"id":"madagascar-2005-film","name":"Madagascar","aliases":["Madagaskar","Madagaskarin joulu"],"familiarity":3,"values":{"gross":557300000}},
+    {"id":"ice-age-2002-film","name":"Ice Age – jäätikön sankarit","aliases":["Ice Age","jäätikön sankarit"],"also":["Ice Age 1"],"familiarity":3,"values":{"gross":383200000}},
+    {"id":"madagascar-2005-film","name":"Madagascar","aliases":[],"also":["Madagaskar","Madagaskarin joulu"],"familiarity":3,"values":{"gross":557300000}},
     {"id":"e-t-the-extra-terrestrial","name":"E.T.","aliases":["E.T. the Extra-Terrestrial"],"familiarity":3,"values":{"gross":797300000}},
     {"id":"forrest-gump","name":"Forrest Gump","aliases":[],"familiarity":3,"values":{"gross":678000000}},
     {"id":"the-matrix","name":"Matrix","aliases":["The Matrix"],"familiarity":3,"values":{"gross":473300000}},
     {"id":"inception","name":"Inception","aliases":[],"familiarity":3,"values":{"gross":863000000}},
     {"id":"interstellar-film","name":"Interstellar","aliases":[],"familiarity":3,"values":{"gross":782700000}},
     {"id":"oppenheimer-film","name":"Oppenheimer","aliases":[],"familiarity":3,"values":{"gross":983100000}},
-    {"id":"star-wars-film","name":"Tähtien sota","aliases":["Star Wars","Uusi toivo","Episodi IV – Uusi toivo","Star Wars: Episodi IV – Uusi toivo","Tähtien sota: Episodi IV – Uusi toivo"],"familiarity":3,"values":{"gross":775400000}},
+    {"id":"star-wars-film","name":"Tähtien sota","aliases":["Uusi toivo"],"also":["Episodi IV – Uusi toivo","Star Wars: Episodi IV – Uusi toivo","Tähtien sota: Episodi IV – Uusi toivo"],"familiarity":3,"values":{"gross":775400000}},
     {"id":"jaws-film","name":"Tappajahai","aliases":["Jaws"],"familiarity":3,"values":{"gross":495000000}},
     {"id":"home-alone","name":"Yksin kotona","aliases":["Home Alone"],"familiarity":3,"values":{"gross":476700000}},
-    {"id":"spider-man-2002-film","name":"Spider-Man (2002)","aliases":["Hämähäkkimies","Spiderman"],"familiarity":3,"values":{"gross":810900000}},
-    {"id":"ghost-1990-film","name":"Ghost – näkymätön rakkaus","aliases":["Ghost"],"familiarity":3,"values":{"gross":505700000}},
+    {"id":"spider-man-2002-film","name":"Spider-Man (2002)","aliases":[],"familiarity":3,"values":{"gross":810900000}},
+    {"id":"ghost-1990-film","name":"Ghost – näkymätön rakkaus","aliases":["Ghost","näkymätön rakkaus"],"familiarity":3,"values":{"gross":505700000}},
     {"id":"gladiator-2000-film","name":"Gladiaattori","aliases":["Gladiator"],"familiarity":3,"values":{"gross":466000000}},
-    {"id":"braveheart","name":"Braveheart – taipumaton","aliases":["Braveheart","Braveheart - taipumaton"],"familiarity":3,"values":{"gross":209000000}},
-    {"id":"pulp-fiction","name":"Pulp Fiction – Tarinoita väkivallasta","aliases":["Pulp Fiction","Pulp Fiction - tarinoita väkivallasta"],"familiarity":3,"values":{"gross":213900000}},
-    {"id":"the-godfather","name":"Kummisetä","aliases":["The Godfather","Kummisetä I"],"familiarity":3,"values":{"gross":270500000},"ranges":{"gross":[250000000,291000000]}},
-    {"id":"top-gun","name":"Top Gun – lentäjistä parhaat","aliases":["Top Gun","Top Gun - lentäjistä parhaat"],"familiarity":3,"values":{"gross":360600000}},
-    {"id":"dirty-dancing","name":"Dirty Dancing – kuuma tanssi","aliases":["Dirty Dancing"],"familiarity":3,"values":{"gross":214000000}},
+    {"id":"braveheart","name":"Braveheart – taipumaton","aliases":["Braveheart","taipumaton"],"familiarity":3,"values":{"gross":209000000}},
+    {"id":"pulp-fiction","name":"Pulp Fiction – Tarinoita väkivallasta","aliases":["Pulp Fiction","Tarinoita väkivallasta"],"familiarity":3,"values":{"gross":213900000}},
+    {"id":"the-godfather","name":"Kummisetä","aliases":["The Godfather","Godfather"],"also":["Kummisetä I"],"familiarity":3,"values":{"gross":270500000},"ranges":{"gross":[250000000,291000000]}},
+    {"id":"top-gun","name":"Top Gun – lentäjistä parhaat","aliases":["Top Gun","lentäjistä parhaat"],"familiarity":3,"values":{"gross":360600000}},
+    {"id":"dirty-dancing","name":"Dirty Dancing – kuuma tanssi","aliases":["Dirty Dancing","kuuma tanssi"],"familiarity":3,"values":{"gross":214000000}},
     {"id":"grease-film","name":"Grease","aliases":[],"familiarity":3,"values":{"gross":396300000}},
     {"id":"pretty-woman","name":"Pretty Woman","aliases":["Kaunis nainen"],"familiarity":3,"values":{"gross":463400000}},
-    {"id":"the-sixth-sense","name":"Kuudes aisti","aliases":["The Sixth Sense","Sixth Sense"],"familiarity":3,"values":{"gross":672800000}},
-    {"id":"twilight-2008-film","name":"Twilight – Houkutus","aliases":["Twilight","Twilight - houkutus"],"familiarity":3,"values":{"gross":412000000}},
-    {"id":"mamma-mia-film","name":"Mamma Mia!","aliases":[],"familiarity":3,"values":{"gross":708200000}},
+    {"id":"the-sixth-sense","name":"Kuudes aisti","aliases":["The Sixth Sense","Sixth Sense"],"also":["6th Sense"],"familiarity":3,"values":{"gross":672800000}},
+    {"id":"twilight-2008-film","name":"Twilight – Houkutus","aliases":["Twilight","Houkutus"],"familiarity":3,"values":{"gross":412000000}},
+    {"id":"mamma-mia-film","name":"Mamma Mia!","aliases":[],"also":["¡Mamá Mia! La película"],"familiarity":3,"values":{"gross":708200000}},
     {"id":"bohemian-rhapsody-film","name":"Bohemian Rhapsody","aliases":[],"familiarity":3,"values":{"gross":911000000}},
-    {"id":"deadpool-film","name":"Deadpool","aliases":[],"familiarity":3,"values":{"gross":782600000}},
+    {"id":"deadpool-film","name":"Deadpool","aliases":[],"also":["X-Men Origins: Deadpool"],"familiarity":3,"values":{"gross":782600000}},
     {"id":"iron-man-2008-film","name":"Iron Man","aliases":[],"familiarity":3,"values":{"gross":585800000}},
     {"id":"thor-film","name":"Thor","aliases":[],"familiarity":3,"values":{"gross":449300000}},
     {"id":"batman-1989-film","name":"Batman","aliases":[],"familiarity":3,"values":{"gross":411600000}},
-    {"id":"casino-royale-2006-film","name":"Casino Royale","aliases":["Bond 21"],"familiarity":3,"values":{"gross":606000000}},
+    {"id":"casino-royale-2006-film","name":"Casino Royale","aliases":[],"also":["Bond 21"],"familiarity":3,"values":{"gross":606000000}},
     {"id":"dune-2021-film","name":"Dyyni","aliases":["Dune"],"familiarity":3,"values":{"gross":411000000}},
-    {"id":"dune-part-two","name":"Dyyni: Osa kaksi","aliases":["Dune: Part Two"],"familiarity":3,"values":{"gross":715200000}},
-    {"id":"wicked-2024-film","name":"Wicked","aliases":[],"familiarity":3,"values":{"gross":764000000}},
-    {"id":"a-minecraft-movie","name":"Minecraft-elokuva","aliases":["A Minecraft Movie"],"familiarity":3,"values":{"gross":961200000}}
+    {"id":"dune-part-two","name":"Dyyni: Osa kaksi","aliases":["Dune: Part Two","Osa kaksi","Part Two"],"familiarity":3,"values":{"gross":715200000}},
+    {"id":"wicked-2024-film","name":"Wicked","aliases":[],"also":["Wicked Part One","Wicked: Part 1"],"familiarity":3,"values":{"gross":764000000}},
+    {"id":"a-minecraft-movie","name":"Minecraft-elokuva","aliases":["Minecraft","A Minecraft Movie","Minecraft Movie"],"familiarity":3,"values":{"gross":961200000}},
+    {"id":"harry-potter-and-the-order-of-the-phoenix-film","name":"Harry Potter ja Feeniksin kilta","aliases":["Feeniksin kilta","Harry Potter and the Order of the Phoenix"],"familiarity":3,"values":{"gross":942900000}},
+    {"id":"harry-potter-and-the-half-blood-prince-film","name":"Harry Potter ja puoliverinen prinssi","aliases":["Puoliverinen prinssi","Harry Potter and the Half-Blood Prince"],"familiarity":3,"values":{"gross":941100000}},
+    {"id":"harry-potter-and-the-deathly-hallows-part-1","name":"Harry Potter ja kuoleman varjelukset, osa 1","aliases":["Kuoleman varjelukset 1","Kuoleman varjelukset","Harry Potter and the Deathly Hallows – Part 1","Part 1"],"familiarity":3,"values":{"gross":960900000}},
+    {"id":"the-hobbit-the-desolation-of-smaug","name":"Hobitti – Smaugin autioittama maa","aliases":["Smaugin autioittama maa","The Hobbit: The Desolation of Smaug","Hobbit: The Desolation of Smaug","The Desolation of Smaug","Desolation of Smaug"],"familiarity":3,"values":{"gross":959000000}},
+    {"id":"the-hobbit-the-battle-of-the-five-armies","name":"Hobitti – viiden armeijan taistelu","aliases":["Viiden armeijan taistelu","The Hobbit: The Battle of the Five Armies","Hobbit: The Battle of the Five Armies","The Battle of the Five Armies","Battle of the Five Armies"],"familiarity":3,"values":{"gross":962700000}},
+    {"id":"star-wars-episode-ii-attack-of-the-clones","name":"Star Wars: Kloonien hyökkäys","aliases":["Kloonien hyökkäys","Attack of the Clones","Star Wars: Episode II – Attack of the Clones","Tähtien sota: Episodi II – Kloonien hyökkäys","Episode II – Attack of the Clones","Episodi II – Kloonien hyökkäys"],"also":["Star wars 2","Star Wars: Attack of the Clones","Star Wars: Episodi II - Kloonien hyökkäys","Tähtien sota: Episodi II","Tähtien sota: Kloonien hyökkäys"],"familiarity":3,"values":{"gross":653800000}},
+    {"id":"star-wars-episode-iii-revenge-of-the-sith","name":"Star Wars: Sithin kosto","aliases":["Sithin kosto","Revenge of the Sith","Star Wars: Episode III – Revenge of the Sith","Tähtien sota: Episodi III – Sithin kosto","Episode III – Revenge of the Sith","Episodi III – Sithin kosto"],"also":["Käsky 66","Star Wars 3","Star Wars Episodi 3","Star wars III Sithin kosto","Star Wars: Episodi III - Sithin kosto","Star Wars: Revenge of the Sith","Tähtien sota: Episodi III","Tähtien sota: Sithin kosto","Star Wars Episode III"],"familiarity":3,"values":{"gross":905600000}},
+    {"id":"the-empire-strikes-back","name":"Imperiumin vastaisku","aliases":["The Empire Strikes Back","Empire Strikes Back"],"also":["Star Wars: Episodi V - Imperiumin vastaisku","Star Wars: The Empire Strikes Back","Tähtien sota: Episodi V","Tähtien sota: Imperiumin vastaisku"],"familiarity":3,"values":{"gross":549500000},"ranges":{"gross":[549000000,550000000]}},
+    {"id":"return-of-the-jedi","name":"Jedin paluu","aliases":["Return of the Jedi"],"also":["Star Wars: Episodi VI - Jedin paluu","Star Wars: Return of the Jedi","Tähtien sota: Episodi VI","Tähtien sota: Episodi VI - Jedin paluu","Tähtien sota: Jedin paluu"],"familiarity":3,"values":{"gross":482000000}},
+    {"id":"pirates-of-the-caribbean-the-curse-of-the-black-pearl","name":"Pirates of the Caribbean: Mustan helmen kirous","aliases":["Mustan helmen kirous","Pirates of the Caribbean: The Curse of the Black Pearl","The Curse of the Black Pearl","Curse of the Black Pearl"],"also":["Potc1"],"familiarity":3,"values":{"gross":654300000}},
+    {"id":"pirates-of-the-caribbean-at-world-s-end","name":"Pirates of the Caribbean: Maailman laidalla","aliases":["Maailman laidalla","Pirates of the Caribbean: At World's End","At World's End"],"familiarity":3,"values":{"gross":963400000}}
   ]
 }

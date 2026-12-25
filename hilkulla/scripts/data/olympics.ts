@@ -1,11 +1,16 @@
 /** Summer Olympics host cities, years and Finnish names from Wikidata. */
 import { slugify, cleanAliases, today, writeDataset } from "./lib.ts";
-import { byTitle, sparql, type Item } from "./wikidata.ts";
+import { byTitle, namesOf, sparql, type Item } from "./wikidata.ts";
 
 const HOSTS = [
   "Athens", "Paris", "St. Louis", "London", "Stockholm", "Antwerp", "Amsterdam", "Los Angeles", "Berlin",
   "Helsinki", "Melbourne", "Rome", "Tokyo", "Mexico City", "Munich", "Montreal", "Moscow", "Seoul",
   "Barcelona", "Atlanta", "Sydney", "Beijing", "Rio de Janeiro",
+];
+/** Big cities people guess that have not hosted the summer games. */
+const NEVER = [
+  "Madrid", "Istanbul", "New York", "Kööpenhamina", "Praha", "Budapest", "Toronto", "Chicago", "Dubai", "Buenos Aires",
+  "Wien", "Zürich", "Delhi", "Kairo", "Varsova", "Lissabon",
 ];
 /** Not hosts of a summer games so far; a player who names one is told why. */
 const FUTURE = ["Brisbane"];
@@ -45,6 +50,8 @@ export async function buildOlympicCities() {
     const name = item.fi || item.title;
     return { name, aliases: cleanAliases(name, [...(OTHER_NAMES[item.title] ?? []), item.title, item.en, ...item.aliases]) };
   };
+  const wikidata = await namesOf(HOSTS.map((t) => byTitleName.get(t)!.qid), "olympic-cities");
+
   const entities = HOSTS.map((title) => {
     const item = byTitleName.get(title)!;
     const held = [...(years.get(item.qid) ?? [])].sort((a, b) => a - b);
@@ -52,20 +59,22 @@ export async function buildOlympicCities() {
     return {
       id: slugify(title),
       ...names(item),
+      extra: wikidata.get(item.qid)?.all ?? [],
       familiarity: FAIRLY_KNOWN.includes(title) ? 2 : 3,
       values: { hosted: held.length === 1 ? held[0]! : held },
     };
   });
   const excluded = [
-    ...FUTURE.map((t) => ({ ...names(byTitleName.get(t)!), reason: "kisat ovat vielä edessä." })),
+    ...FUTURE.map((t) => ({ ...names(byTitleName.get(t)!), reason: "isännöi kesäkisoja vasta tulevaisuudessa." })),
     ...WINTER_ONLY.map((t) => ({ ...names(byTitleName.get(t)!), reason: "ei ole isännöinyt kesäkisoja." })),
+    ...NEVER.map((name) => ({ name, aliases: [] as string[], reason: "ei ole isännöinyt kesäkisoja." })),
   ];
 
   writeDataset({
     id: "olympic-cities",
     name: "Olympiakaupungit",
     category: "sport",
-    noun: { is: "kesäolympialaisten isäntäkaupunki", wanted: "kesäolympiakaupunkia" },
+    noun: { as: "kesäolympialaisten isäntäkaupunkina", wanted: "kesäolympiakaupunkia" },
     genericWords: ["kaupunki"],
     metrics: [{
       id: "hosted", unit: "", scale: "linear", uncertainty: 0, format: "year", step: 4, showDefinition: true,

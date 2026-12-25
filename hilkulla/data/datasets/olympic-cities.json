@@ -3,7 +3,7 @@
   "name": "Olympiakaupungit",
   "category": "sport",
   "noun": {
-    "is": "kesäolympialaisten isäntäkaupunki",
+    "as": "kesäolympialaisten isäntäkaupunkina",
     "wanted": "kesäolympiakaupunkia"
   },
   "genericWords": [
@@ -29,11 +29,12 @@
       "zoneFamiliarity": 1
     }
   ],
+  "groups": [],
   "excluded": [
     {
       "name": "Brisbane",
       "aliases": [],
-      "reason": "kisat ovat vielä edessä."
+      "reason": "isännöi kesäkisoja vasta tulevaisuudessa."
     },
     {
       "name": "Chamonix",
@@ -165,31 +166,111 @@
         "Milan"
       ],
       "reason": "ei ole isännöinyt kesäkisoja."
+    },
+    {
+      "name": "Madrid",
+      "aliases": [],
+      "reason": "ei ole isännöinyt kesäkisoja."
+    },
+    {
+      "name": "Istanbul",
+      "aliases": [],
+      "reason": "ei ole isännöinyt kesäkisoja."
+    },
+    {
+      "name": "New York",
+      "aliases": [],
+      "reason": "ei ole isännöinyt kesäkisoja."
+    },
+    {
+      "name": "Kööpenhamina",
+      "aliases": [],
+      "reason": "ei ole isännöinyt kesäkisoja."
+    },
+    {
+      "name": "Praha",
+      "aliases": [],
+      "reason": "ei ole isännöinyt kesäkisoja."
+    },
+    {
+      "name": "Budapest",
+      "aliases": [],
+      "reason": "ei ole isännöinyt kesäkisoja."
+    },
+    {
+      "name": "Toronto",
+      "aliases": [],
+      "reason": "ei ole isännöinyt kesäkisoja."
+    },
+    {
+      "name": "Chicago",
+      "aliases": [],
+      "reason": "ei ole isännöinyt kesäkisoja."
+    },
+    {
+      "name": "Dubai",
+      "aliases": [],
+      "reason": "ei ole isännöinyt kesäkisoja."
+    },
+    {
+      "name": "Buenos Aires",
+      "aliases": [],
+      "reason": "ei ole isännöinyt kesäkisoja."
+    },
+    {
+      "name": "Wien",
+      "aliases": [],
+      "reason": "ei ole isännöinyt kesäkisoja."
+    },
+    {
+      "name": "Zürich",
+      "aliases": [],
+      "reason": "ei ole isännöinyt kesäkisoja."
+    },
+    {
+      "name": "Delhi",
+      "aliases": [],
+      "reason": "ei ole isännöinyt kesäkisoja."
+    },
+    {
+      "name": "Kairo",
+      "aliases": [],
+      "reason": "ei ole isännöinyt kesäkisoja."
+    },
+    {
+      "name": "Varsova",
+      "aliases": [],
+      "reason": "ei ole isännöinyt kesäkisoja."
+    },
+    {
+      "name": "Lissabon",
+      "aliases": [],
+      "reason": "ei ole isännöinyt kesäkisoja."
     }
   ],
   "entities": [
-    {"id":"athens","name":"Ateena","aliases":["Athens"],"familiarity":3,"values":{"hosted":[1896,2004]}},
-    {"id":"paris","name":"Pariisi","aliases":["Paris"],"familiarity":3,"values":{"hosted":[1900,1924,2024]}},
-    {"id":"st-louis","name":"St. Louis","aliases":["Saint Louis"],"familiarity":2,"values":{"hosted":1904}},
-    {"id":"london","name":"Lontoo","aliases":["London"],"familiarity":3,"values":{"hosted":[1908,1948,2012]}},
-    {"id":"stockholm","name":"Tukholma","aliases":["Stockholm"],"familiarity":3,"values":{"hosted":1912}},
-    {"id":"antwerp","name":"Antwerpen","aliases":["Antwerp"],"familiarity":2,"values":{"hosted":1920}},
-    {"id":"amsterdam","name":"Amsterdam","aliases":[],"familiarity":3,"values":{"hosted":1928}},
-    {"id":"los-angeles","name":"Los Angeles","aliases":["LA"],"familiarity":3,"values":{"hosted":[1932,1984]}},
-    {"id":"berlin","name":"Berliini","aliases":["Berlin"],"familiarity":3,"values":{"hosted":1936}},
-    {"id":"helsinki","name":"Helsinki","aliases":["Hki","Hesa","Helsingin kaupunki"],"familiarity":3,"values":{"hosted":1952}},
-    {"id":"melbourne","name":"Melbourne","aliases":[],"familiarity":3,"values":{"hosted":1956}},
-    {"id":"rome","name":"Rooma","aliases":["Rome"],"familiarity":3,"values":{"hosted":1960}},
-    {"id":"tokyo","name":"Tokio","aliases":["Tokyo"],"familiarity":3,"values":{"hosted":[1964,2021]}},
-    {"id":"mexico-city","name":"México","aliases":["Mexico City","Mexico","Méxicon kaupunki","Meksikon kaupunki"],"familiarity":3,"values":{"hosted":1968}},
-    {"id":"munich","name":"München","aliases":["Munich"],"familiarity":3,"values":{"hosted":1972}},
-    {"id":"montreal","name":"Montreal","aliases":[],"familiarity":3,"values":{"hosted":1976}},
-    {"id":"moscow","name":"Moskova","aliases":["Moscow"],"familiarity":3,"values":{"hosted":1980}},
-    {"id":"seoul","name":"Soul","aliases":["Seoul"],"familiarity":3,"values":{"hosted":1988}},
-    {"id":"barcelona","name":"Barcelona","aliases":[],"familiarity":3,"values":{"hosted":1992}},
-    {"id":"atlanta","name":"Atlanta","aliases":[],"familiarity":3,"values":{"hosted":1996}},
-    {"id":"sydney","name":"Sydney","aliases":[],"familiarity":3,"values":{"hosted":2000}},
-    {"id":"beijing","name":"Peking","aliases":["Beijing"],"familiarity":3,"values":{"hosted":2008}},
-    {"id":"rio-de-janeiro","name":"Rio de Janeiro","aliases":["Rio"],"familiarity":3,"values":{"hosted":2016}}
+    {"id":"athens","name":"Ateena","aliases":["Athens"],"also":["Athenae","Athens city"],"familiarity":3,"values":{"hosted":[1896,2004]}},
+    {"id":"paris","name":"Pariisi","aliases":["Paris"],"also":["Lutetia","City of Light","City of Love"],"familiarity":3,"values":{"hosted":[1900,1924,2024]}},
+    {"id":"st-louis","name":"St. Louis","aliases":["Saint Louis"],"also":["City of St. Louis","Saint Louis, Missouri","Saint Louis, MO","St. Louis City","St. Louis, Missouri","St. Louis, MO"],"familiarity":2,"values":{"hosted":1904}},
+    {"id":"london","name":"Lontoo","aliases":["London"],"also":["Augusta","Lunden","Londinium","Trinovantum","Big Smoke","London, England","Lond.","Londinio","London, United Kingdom","Kaerlud","Karelundein","Llan Dian","Llyn Dain","Loñ","Londini","Londiniensium","Londinion","London U.K.","Loniniensi","Lundenburgh","Lundenburh","Lundenwic","the Big Smoke"],"familiarity":3,"values":{"hosted":[1908,1948,2012]}},
+    {"id":"stockholm","name":"Tukholma","aliases":["Stockholm"],"also":["Sthlm"],"familiarity":3,"values":{"hosted":1912}},
+    {"id":"antwerp","name":"Antwerpen","aliases":["Antwerp"],"also":["Anvers","City of Antwerp"],"familiarity":2,"values":{"hosted":1920}},
+    {"id":"amsterdam","name":"Amsterdam","aliases":[],"also":["Mokum","Amsterdam, Netherlands","A'dam","Amsterdam, NL","Amsterdam, North Holland"],"familiarity":3,"values":{"hosted":1928}},
+    {"id":"los-angeles","name":"Los Angeles","aliases":["LA"],"also":["Double Dubuque","LA, California","La La Land","City of Angels","Pink City","Los Angeles, CA","Tinsel Town","City of Los Angeles"],"familiarity":3,"values":{"hosted":[1932,1984]}},
+    {"id":"berlin","name":"Berliini","aliases":["Berlin"],"also":["Berlin, Germany","DE-BE"],"familiarity":3,"values":{"hosted":1936}},
+    {"id":"helsinki","name":"Helsinki","aliases":["Hki","Hesa","Helsingin kaupunki"],"also":["Helsingia","Stadi"],"familiarity":3,"values":{"hosted":1952}},
+    {"id":"melbourne","name":"Melbourne","aliases":[],"also":["Naarm","Greater Melbourne","Melbourne, AUS","Melbourne, Australia","Melbourne, VIC","Melbourne, VIC, Australia","Melbourne, Victoria","Melbourne, Victoria, Australia","Melbs","Narrm"],"familiarity":3,"values":{"hosted":1956}},
+    {"id":"rome","name":"Rooma","aliases":["Rome"],"also":["Eternal City","The Eternal City","Rome, Italy","City of Seven Hills","Capital of the World","The Capital of the World","The City of Marble","City of Marble"],"familiarity":3,"values":{"hosted":1960}},
+    {"id":"tokyo","name":"Tokio","aliases":["Tokyo"],"also":["Tokyo, Japan","Tokyo Prefecture","Jedo","Tokyo Metropolis","Tokyo Metropolitan prefecture","Tokyo-to","Yedo","Edo","Tokei"],"familiarity":3,"values":{"hosted":[1964,2021]}},
+    {"id":"mexico-city","name":"México","aliases":["Mexico City","Mexico","Méxicon kaupunki","Meksikon kaupunki"],"also":["City of Mexico","Mexico City, Mexico","Mexico D.F."],"familiarity":3,"values":{"hosted":1968}},
+    {"id":"munich","name":"München","aliases":["Munich"],"also":["Munich, Germany","Monachium","Muenchen"],"familiarity":3,"values":{"hosted":1972}},
+    {"id":"montreal","name":"Montreal","aliases":[],"also":["Montreal, Canada","City of Montreal","Montreal, Quebec","Montreal/Tiohtia:ke","Tiohtia:ke/Montreal","Ville de Montreal"],"familiarity":3,"values":{"hosted":1976}},
+    {"id":"moscow","name":"Moskova","aliases":["Moscow"],"also":["Moscow, Russia","City of Moscow","Moscow, Russian Federation","Moscow, Russian SFSR","Moscow, Soviet Union","Moscow, USSR","Moskovĭ","Moskva Federal City, Russia","Moskva, Rossiya","Moskva, Russia","Moskve","Moskvi","Mosky"],"familiarity":3,"values":{"hosted":1980}},
+    {"id":"seoul","name":"Soul","aliases":["Seoul"],"also":["Gyeongseong","Keijō","Wiryeseong","Hanseong","Keijou","Namgyeong","Seoul Special City","Sŏul T'ŭkpyŏlsi","Hanyang"],"familiarity":3,"values":{"hosted":1988}},
+    {"id":"barcelona","name":"Barcelona","aliases":[],"also":["Barcelona, Spain","B'na","Barcelona City","Barcelona, Catalonia","City of Barcelona"],"familiarity":3,"values":{"hosted":1992}},
+    {"id":"atlanta","name":"Atlanta","aliases":[],"also":["Terminus","Atlanta, GA","The A","Hotlanta","Marthasville","Marthasville, Georgia","The ATL","The Big Peach"],"familiarity":3,"values":{"hosted":1996}},
+    {"id":"sydney","name":"Sydney","aliases":[],"also":["Warrane","Port Jackson","Eora","Sydney, New South Wales","Gadi","Greater Sydney","Emerald City","Sydney, New South Wales, Australia","Gadigal","Harbour City","Sydney, Australia","Sydney, N. S. W.","Sydney, NSW, Australia"],"familiarity":3,"values":{"hosted":2000}},
+    {"id":"beijing","name":"Peking","aliases":["Beijing"],"also":["Chi","Khanbalik","Khanbaliq","Pekin","Shun-t'ien","Zhongdu","Beiping","Yanjing","Jicheng","Shuntian","Chi-ch'eng","Bei Jing Shi","Peking Shi","Pei-p'ing","Chungtu","Shuntian Fu","Bākgīng","Beeijing","Pak-kiann","Pei-ching","Poh-cin","Yan-ching","Yanking"],"familiarity":3,"values":{"hosted":2008}},
+    {"id":"rio-de-janeiro","name":"Rio de Janeiro","aliases":["Rio"],"also":["City of Río de Janeiro","Rio de Janeiro city"],"familiarity":3,"values":{"hosted":2016}}
   ]
 }

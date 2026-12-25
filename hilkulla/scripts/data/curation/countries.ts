@@ -10,7 +10,7 @@ export const NAME_OVERRIDES: Record<string, string> = {
 };
 
 export const ALIASES: Record<string, string[]> = {
-  NLD: ["Hollanti"],
+  NLD: ["Hollanti", "Holland", "Holanti"],
   GBR: ["Britannia", "Englanti", "Yhdistynyt kuningaskunta", "Yhdistyneet kuningaskunnat", "UK"],
   USA: ["USA", "Amerikka", "Amerikan yhdysvallat", "US", "Jenkit"],
   BLR: ["Valkovenäjä"],
@@ -22,7 +22,7 @@ export const ALIASES: Record<string, string[]> = {
   PRK: ["Korea"],
   KOR: ["Korea"],
   SWZ: ["Swazimaa", "Eswatini"],
-  MMR: ["Burma"],
+  MMR: ["Burma", "Birma"],
   MKD: ["Makedonia"],
   TLS: ["Timor-Leste"],
   CPV: ["Cabo Verde"],
@@ -73,3 +73,45 @@ export const BORDER_OVERRIDES: Record<string, { value: number; range: [number, n
   FRA: { value: 8, range: [8, 11] },
   LKA: { value: 0, range: [0, 1] },
 };
+
+/** Wikidata items where the country code sits on another item than the everyday names. */
+export const WIKIDATA_ITEMS: Record<string, string> = { NLD: "Q55" };
+
+const NOT_A_STATE = "ei ole itsenäinen valtio.";
+
+/** Why a territory the source knows is not in the game. Keyed by ISO code. */
+export const TERRITORY_REASONS: Record<string, string> = {
+  GRL: "kuuluu Tanskaan, joten se ei ole itsenäinen maa.",
+  FRO: "kuuluu Tanskaan, joten se ei ole itsenäinen maa.",
+  ALA: "kuuluu Suomeen, joten se ei ole itsenäinen maa.",
+  HKG: "on Kiinan erityishallintoalue, ei itsenäinen maa.",
+  MAC: "on Kiinan erityishallintoalue, ei itsenäinen maa.",
+  PRI: "on Yhdysvaltain alue, ei itsenäinen maa.",
+  ESH: "ei ole yleisesti tunnustettu itsenäiseksi.",
+  UNK: "ei ole YK:n jäsen, joten se ei ole mukana.",
+  ATA: "on maanosa, ei maa.",
+};
+export const DEFAULT_REASON = NOT_A_STATE;
+
+/** Names people try that are not countries at all. */
+export const NOT_COUNTRIES: { name: string; aliases: string[]; reason: string }[] = [
+  { name: "Skotlanti", aliases: ["Scotland"], reason: "on osa Isoa-Britanniaa." },
+  { name: "Wales", aliases: [], reason: "on osa Isoa-Britanniaa." },
+  { name: "Pohjois-Irlanti", aliases: [], reason: "on osa Isoa-Britanniaa." },
+  { name: "Dubai", aliases: [], reason: "on kaupunki Arabiemiirikunnissa." },
+  { name: "Abu Dhabi", aliases: [], reason: "on Arabiemiirikuntien pääkaupunki." },
+  { name: "Havaiji", aliases: ["Hawaii"], reason: "on Yhdysvaltain osavaltio." },
+  { name: "Alaska", aliases: [], reason: "on Yhdysvaltain osavaltio." },
+  { name: "Kalifornia", aliases: ["California"], reason: "on Yhdysvaltain osavaltio." },
+  { name: "Texas", aliases: ["Teksas"], reason: "on Yhdysvaltain osavaltio." },
+  { name: "Tiibet", aliases: ["Tibet"], reason: "kuuluu Kiinaan." },
+  { name: "Katalonia", aliases: [], reason: "on Espanjan itsehallintoalue." },
+  { name: "Siperia", aliases: [], reason: "on alue Venäjällä." },
+  { name: "Afrikka", aliases: [], reason: "on maanosa, ei maa." },
+  { name: "Eurooppa", aliases: [], reason: "on maanosa, ei maa." },
+  { name: "Aasia", aliases: [], reason: "on maanosa, ei maa." },
+  { name: "Skandinavia", aliases: [], reason: "on alue, ei maa." },
+  { name: "Neuvostoliitto", aliases: [], reason: "ei ole enää olemassa." },
+  { name: "Jugoslavia", aliases: [], reason: "ei ole enää olemassa." },
+  { name: "Tšekkoslovakia", aliases: [], reason: "ei ole enää olemassa." },
+];

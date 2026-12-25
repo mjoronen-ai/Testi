@@ -3,7 +3,7 @@
   "name": "Kunnat",
   "category": "finland",
   "noun": {
-    "is": "Suomen kunta",
+    "as": "Suomen kuntana",
     "wanted": "Suomen kuntaa"
   },
   "genericWords": [
@@ -47,315 +47,2178 @@
       "zoneFamiliarity": 1
     }
   ],
-  "excluded": [],
+  "groups": [],
+  "excluded": [
+    {
+      "name": "Karunki",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1973. Nykyään se on osa kuntaa Tornio."
+    },
+    {
+      "name": "Rauman maalaiskunta",
+      "aliases": [
+        "Raumo landskommun"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1993. Nykyään se on osa kuntaa Rauma."
+    },
+    {
+      "name": "Seinäjoen maalaiskunta",
+      "aliases": [
+        "Seinäjoki landskommun"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1959."
+    },
+    {
+      "name": "Jääski",
+      "aliases": [
+        "Jäskis"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1948."
+    },
+    {
+      "name": "Uudenkaupungin maalaiskunta",
+      "aliases": [
+        "Nystads landskommun"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1969. Nykyään se on osa kuntaa Uusikaupunki."
+    },
+    {
+      "name": "Hyvinkään maalaiskunta",
+      "aliases": [
+        "Hyvinge landskommun"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1969. Nykyään se on osa kuntaa Hyvinkää."
+    },
+    {
+      "name": "Yli-Ii",
+      "aliases": [
+        "Överijo"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2013. Nykyään se on osa kuntaa Oulu."
+    },
+    {
+      "name": "Pertteli",
+      "aliases": [
+        "S:t Bertils"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Salo."
+    },
+    {
+      "name": "Lahdenpohja",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta."
+    },
+    {
+      "name": "Sortavala",
+      "aliases": [
+        "Sordavala"
+      ],
+      "reason": "ei ole enää oma kunta."
+    },
+    {
+      "name": "Pylkönmäki",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Saarijärvi."
+    },
+    {
+      "name": "Kuivaniemi",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2007. Nykyään se on osa kuntaa Ii."
+    },
+    {
+      "name": "Nauvo",
+      "aliases": [
+        "Nagu"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Parainen."
+    },
+    {
+      "name": "Suomenniemi",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2013. Nykyään se on osa kuntaa Mikkeli."
+    },
+    {
+      "name": "Nurmo",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Seinäjoki."
+    },
+    {
+      "name": "Alastaro",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Loimaa."
+    },
+    {
+      "name": "Sumiainen",
+      "aliases": [
+        "Sumiais"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2007. Nykyään se on osa kuntaa Äänekoski."
+    },
+    {
+      "name": "Äetsä",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Sastamala."
+    },
+    {
+      "name": "Tuupovaara",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2005. Nykyään se on osa kuntaa Joensuu."
+    },
+    {
+      "name": "Sahalahti",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2005. Nykyään se on osa kuntaa Kangasala."
+    },
+    {
+      "name": "Öja",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1969."
+    },
+    {
+      "name": "Korppoo",
+      "aliases": [
+        "Korpo"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Parainen."
+    },
+    {
+      "name": "Nastola",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2016. Nykyään se on osa kuntaa Lahti."
+    },
+    {
+      "name": "Tammisaaren maalaiskunta",
+      "aliases": [
+        "Ekenäs landskommun"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1977."
+    },
+    {
+      "name": "Vahto",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Rusko."
+    },
+    {
+      "name": "Ahlainen",
+      "aliases": [
+        "Vittisbofjärd"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1972."
+    },
+    {
+      "name": "Konginkangas",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1993."
+    },
+    {
+      "name": "Kodisjoki",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2007. Nykyään se on osa kuntaa Rauma."
+    },
+    {
+      "name": "Kemiö",
+      "aliases": [
+        "Kimito"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Kemiönsaari."
+    },
+    {
+      "name": "Punkaharju",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2013. Nykyään se on osa kuntaa Savonlinna."
+    },
+    {
+      "name": "Tytärsaari",
+      "aliases": [
+        "Tyterskär"
+      ],
+      "reason": "ei ole enää oma kunta."
+    },
+    {
+      "name": "Purmo",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1977."
+    },
+    {
+      "name": "Kuusjoki",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Salo."
+    },
+    {
+      "name": "Angelniemi",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1967."
+    },
+    {
+      "name": "Pulkkila",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Siikalatva."
+    },
+    {
+      "name": "Anjalankoski",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Kouvola."
+    },
+    {
+      "name": "Savonranta",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Savonlinna."
+    },
+    {
+      "name": "Alahärmä",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Kauhava."
+    },
+    {
+      "name": "Honkajoki",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2021."
+    },
+    {
+      "name": "Sääksmäki",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1973."
+    },
+    {
+      "name": "Anttola",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2001. Nykyään se on osa kuntaa Mikkeli."
+    },
+    {
+      "name": "Vuolijoki",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2007. Nykyään se on osa kuntaa Kajaani."
+    },
+    {
+      "name": "Kälviä",
+      "aliases": [
+        "Kelviå"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Kokkola."
+    },
+    {
+      "name": "Ylistaro",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Seinäjoki."
+    },
+    {
+      "name": "Viiala",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2007. Nykyään se on osa kuntaa Akaa."
+    },
+    {
+      "name": "Mouhijärvi",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Sastamala."
+    },
+    {
+      "name": "Kisko",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Salo."
+    },
+    {
+      "name": "Bergö",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1973."
+    },
+    {
+      "name": "Kuopion maalaiskunta",
+      "aliases": [
+        "Kuopio landskommun"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1969. Nykyään se on osa kuntaa Kuopio."
+    },
+    {
+      "name": "Pusula",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1981."
+    },
+    {
+      "name": "Nummi",
+      "aliases": [
+        "Nummis"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1981."
+    },
+    {
+      "name": "Artjärvi",
+      "aliases": [
+        "Artsjö"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2011. Nykyään se on osa kuntaa Orimattila."
+    },
+    {
+      "name": "Askainen",
+      "aliases": [
+        "Villnäs"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Masku."
+    },
+    {
+      "name": "Raippaluoto",
+      "aliases": [
+        "Replot"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1973."
+    },
+    {
+      "name": "Maaninka",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2015. Nykyään se on osa kuntaa Kuopio."
+    },
+    {
+      "name": "Vahviala",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta."
+    },
+    {
+      "name": "Vöyri-Maksamaa",
+      "aliases": [
+        "Vörå-Maxmo"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2011. Nykyään se on osa kuntaa Vöyri."
+    },
+    {
+      "name": "Piikkiö",
+      "aliases": [
+        "Pikis"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Kaarina."
+    },
+    {
+      "name": "Uskela",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1967."
+    },
+    {
+      "name": "Joutseno",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Lappeenranta."
+    },
+    {
+      "name": "Alatornio",
+      "aliases": [
+        "Nedertorneå"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1973."
+    },
+    {
+      "name": "Snappertuna",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1977. Nykyään se on osa kuntaa Raasepori."
+    },
+    {
+      "name": "Karinainen",
+      "aliases": [
+        "Karinais"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2005. Nykyään se on osa kuntaa Pöytyä."
+    },
+    {
+      "name": "Metsämaa",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1976."
+    },
+    {
+      "name": "Bromarv",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1977."
+    },
+    {
+      "name": "Kalvola",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Hämeenlinna."
+    },
+    {
+      "name": "Suodenniemi",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2007. Nykyään se on osa kuntaa Sastamala."
+    },
+    {
+      "name": "Velkua",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Naantali."
+    },
+    {
+      "name": "Luvia",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2017. Nykyään se on osa kuntaa Eurajoki."
+    },
+    {
+      "name": "Rovaniemen maalaiskunta",
+      "aliases": [
+        "Rovaniemi landskommun"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2006. Nykyään se on osa kuntaa Rovaniemi."
+    },
+    {
+      "name": "Pertunmaa",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2025. Nykyään se on osa kuntaa Mäntyharju."
+    },
+    {
+      "name": "Kaarlela",
+      "aliases": [
+        "Karleby kommun"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1977."
+    },
+    {
+      "name": "Nilsiä",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2013. Nykyään se on osa kuntaa Kuopio."
+    },
+    {
+      "name": "Haukipudas",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2013. Nykyään se on osa kuntaa Oulu."
+    },
+    {
+      "name": "Kuusankoski",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Kouvola."
+    },
+    {
+      "name": "Sääminki",
+      "aliases": [
+        "Säminge"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1973."
+    },
+    {
+      "name": "Juankoski",
+      "aliases": [
+        "Strömsdal"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2017. Nykyään se on osa kuntaa Kuopio."
+    },
+    {
+      "name": "Karjalohja",
+      "aliases": [
+        "Karislojo"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2013. Nykyään se on osa kuntaa Lohja."
+    },
+    {
+      "name": "Karjaa",
+      "aliases": [
+        "Karis"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Raasepori."
+    },
+    {
+      "name": "Nummi-Pusula",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2013. Nykyään se on osa kuntaa Lohja."
+    },
+    {
+      "name": "Vihanti",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2013. Nykyään se on osa kuntaa Raahe."
+    },
+    {
+      "name": "Kiiminki",
+      "aliases": [
+        "Kiminge"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2013. Nykyään se on osa kuntaa Oulu."
+    },
+    {
+      "name": "Kestilä",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Siikalatva."
+    },
+    {
+      "name": "Oulunsalo",
+      "aliases": [
+        "Uleåsalo"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2013. Nykyään se on osa kuntaa Oulu."
+    },
+    {
+      "name": "Jämsänkoski",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Jämsä."
+    },
+    {
+      "name": "Vammala",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Sastamala."
+    },
+    {
+      "name": "Maaria",
+      "aliases": [
+        "S:t Marie"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1967."
+    },
+    {
+      "name": "Ruotsinpyhtää",
+      "aliases": [
+        "Strömfors"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2010. Nykyään se on osa kuntaa Loviisa."
+    },
+    {
+      "name": "Valkeala",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Kouvola."
+    },
+    {
+      "name": "Jyväskylän maalaiskunta",
+      "aliases": [
+        "Jyväskylä landskommun"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Jyväskylä."
+    },
+    {
+      "name": "Kiikoinen",
+      "aliases": [
+        "Kikois"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2013. Nykyään se on osa kuntaa Sastamala."
+    },
+    {
+      "name": "Korpilahti",
+      "aliases": [
+        "Korpilax"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Jyväskylä."
+    },
+    {
+      "name": "Sippola",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1975."
+    },
+    {
+      "name": "Elimäki",
+      "aliases": [
+        "Elimä"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Kouvola."
+    },
+    {
+      "name": "Köyliö",
+      "aliases": [
+        "Kjulo"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2016. Nykyään se on osa kuntaa Säkylä."
+    },
+    {
+      "name": "Ylikiiminki",
+      "aliases": [
+        "Överkiminge"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Oulu."
+    },
+    {
+      "name": "Mänttä",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Mänttä-Vilppula."
+    },
+    {
+      "name": "Tenhola",
+      "aliases": [
+        "Tenala"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1993."
+    },
+    {
+      "name": "Valtimo",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2020."
+    },
+    {
+      "name": "Kesälahti",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2013. Nykyään se on osa kuntaa Kitee."
+    },
+    {
+      "name": "Naantalin maalaiskunta",
+      "aliases": [
+        "Nådendals landskommun"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1964."
+    },
+    {
+      "name": "Sammatti",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Lohja."
+    },
+    {
+      "name": "Kuorevesi",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2001. Nykyään se on osa kuntaa Jämsä."
+    },
+    {
+      "name": "Tammisaari",
+      "aliases": [
+        "Ekenäs"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Raasepori."
+    },
+    {
+      "name": "Koskenpää",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1969."
+    },
+    {
+      "name": "Liljendal",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2010. Nykyään se on osa kuntaa Loviisa."
+    },
+    {
+      "name": "Pernaja",
+      "aliases": [
+        "Pernå"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2010. Nykyään se on osa kuntaa Loviisa."
+    },
+    {
+      "name": "Lavia",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2015. Nykyään se on osa kuntaa Pori."
+    },
+    {
+      "name": "Dragsfjärd",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Kemiönsaari."
+    },
+    {
+      "name": "Pohja",
+      "aliases": [
+        "Pojo"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Raasepori."
+    },
+    {
+      "name": "Eno",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Joensuu."
+    },
+    {
+      "name": "Jaala",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Kouvola."
+    },
+    {
+      "name": "Tuulos",
+      "aliases": [
+        "Tulois"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Hämeenlinna."
+    },
+    {
+      "name": "Hauho",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Hämeenlinna."
+    },
+    {
+      "name": "Rantsila",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Siikalatva."
+    },
+    {
+      "name": "Piippola",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Siikalatva."
+    },
+    {
+      "name": "Tarvasjoki",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2015. Nykyään se on osa kuntaa Lieto."
+    },
+    {
+      "name": "Karuna",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1969."
+    },
+    {
+      "name": "Messukylä",
+      "aliases": [
+        "Messuby"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1947."
+    },
+    {
+      "name": "Iniö",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Parainen."
+    },
+    {
+      "name": "Kuhmalahti",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2011. Nykyään se on osa kuntaa Kangasala."
+    },
+    {
+      "name": "Merimasku",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Naantali."
+    },
+    {
+      "name": "Temmes",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2001."
+    },
+    {
+      "name": "Lammi",
+      "aliases": [
+        "Lampis"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Hämeenlinna."
+    },
+    {
+      "name": "Leivonmäki",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2008. Nykyään se on osa kuntaa Joutsa."
+    },
+    {
+      "name": "Houtskari",
+      "aliases": [
+        "Houtskär"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Parainen."
+    },
+    {
+      "name": "Pyhäselkä",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Joensuu."
+    },
+    {
+      "name": "Himanka",
+      "aliases": [
+        "Himango"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2010. Nykyään se on osa kuntaa Kalajoki."
+    },
+    {
+      "name": "Ylämaa",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2010. Nykyään se on osa kuntaa Lappeenranta."
+    },
+    {
+      "name": "Kuru",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Ylöjärvi."
+    },
+    {
+      "name": "Hämeenkoski",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2016. Nykyään se on osa kuntaa Hollola."
+    },
+    {
+      "name": "Kerimäki",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2013. Nykyään se on osa kuntaa Savonlinna."
+    },
+    {
+      "name": "Kortesjärvi",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Kauhava."
+    },
+    {
+      "name": "Suursaari",
+      "aliases": [
+        "Hogland"
+      ],
+      "reason": "ei ole enää oma kunta."
+    },
+    {
+      "name": "Johannes",
+      "aliases": [
+        "S:t Johannes, Karelska näset"
+      ],
+      "reason": "ei ole enää oma kunta."
+    },
+    {
+      "name": "Vampula",
+      "aliases": [
+        "Vambula"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Huittinen."
+    },
+    {
+      "name": "Vilppula",
+      "aliases": [
+        "Filpula"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Mänttä-Vilppula."
+    },
+    {
+      "name": "Jurva",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Kurikka."
+    },
+    {
+      "name": "Paraisten maalaiskunta",
+      "aliases": [
+        "Pargas landskommun"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1967."
+    },
+    {
+      "name": "Yläne",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Pöytyä."
+    },
+    {
+      "name": "Kulosaari",
+      "aliases": [
+        "Brändö"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1946."
+    },
+    {
+      "name": "Värtsilä",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2005. Nykyään se on osa kuntaa Tohmajärvi."
+    },
+    {
+      "name": "Lohjan kunta",
+      "aliases": [
+        "Lojo kommun"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1997. Nykyään se on osa kuntaa Lohja."
+    },
+    {
+      "name": "Loimaan kunta",
+      "aliases": [
+        "Loimaa kommun"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2005. Nykyään se on osa kuntaa Loimaa."
+    },
+    {
+      "name": "Pieksänmaa",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2007. Nykyään se on osa kuntaa Pieksämäki."
+    },
+    {
+      "name": "Säynätsalo",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1993."
+    },
+    {
+      "name": "Vähäkyrö",
+      "aliases": [
+        "Lillkyro"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2013. Nykyään se on osa kuntaa Vaasa."
+    },
+    {
+      "name": "Lappi",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Rauma."
+    },
+    {
+      "name": "Ylihärmä",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Kauhava."
+    },
+    {
+      "name": "Halikko",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Salo."
+    },
+    {
+      "name": "Kangaslampi",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2005. Nykyään se on osa kuntaa Varkaus."
+    },
+    {
+      "name": "Haukivuori",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2007. Nykyään se on osa kuntaa Mikkeli."
+    },
+    {
+      "name": "Kakskerta",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1968."
+    },
+    {
+      "name": "Varpaisjärvi",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2011. Nykyään se on osa kuntaa Lapinlahti."
+    },
+    {
+      "name": "Lehtimäki",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Alajärvi."
+    },
+    {
+      "name": "Rymättylä",
+      "aliases": [
+        "Rimito"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Naantali."
+    },
+    {
+      "name": "Kylmäkoski",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2011. Nykyään se on osa kuntaa Akaa."
+    },
+    {
+      "name": "Lemu",
+      "aliases": [
+        "Lemo"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Masku."
+    },
+    {
+      "name": "Perniö",
+      "aliases": [
+        "Bjärnå"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Salo."
+    },
+    {
+      "name": "Suolahti",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2007. Nykyään se on osa kuntaa Äänekoski."
+    },
+    {
+      "name": "Lohtaja",
+      "aliases": [
+        "Lochteå"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Kokkola."
+    },
+    {
+      "name": "Ristiina",
+      "aliases": [
+        "Kristina"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2013. Nykyään se on osa kuntaa Mikkeli."
+    },
+    {
+      "name": "Noormarkku",
+      "aliases": [
+        "Norrmark"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2010. Nykyään se on osa kuntaa Pori."
+    },
+    {
+      "name": "Mellilä",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Loimaa."
+    },
+    {
+      "name": "Västanfjärd",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Kemiönsaari."
+    },
+    {
+      "name": "Kiikala",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Salo."
+    },
+    {
+      "name": "Suomusjärvi",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Salo."
+    },
+    {
+      "name": "Muurla",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Salo."
+    },
+    {
+      "name": "Karjaan maalaiskunta",
+      "aliases": [
+        "Karis landskommun"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1969. Nykyään se on osa kuntaa Raasepori."
+    },
+    {
+      "name": "Kiihtelysvaara",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2005. Nykyään se on osa kuntaa Joensuu."
+    },
+    {
+      "name": "Karttula",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2011. Nykyään se on osa kuntaa Kuopio."
+    },
+    {
+      "name": "Seiskari",
+      "aliases": [
+        "Seitskär"
+      ],
+      "reason": "ei ole enää oma kunta."
+    },
+    {
+      "name": "Kiukainen",
+      "aliases": [
+        "Kiukais"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Eura."
+    },
+    {
+      "name": "Renko",
+      "aliases": [
+        "Rengo"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Hämeenlinna."
+    },
+    {
+      "name": "Kuusisto",
+      "aliases": [
+        "Kustö"
+      ],
+      "reason": "ei ole enää oma kunta."
+    },
+    {
+      "name": "Längelmäki",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2007."
+    },
+    {
+      "name": "Toijala",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2007. Nykyään se on osa kuntaa Akaa."
+    },
+    {
+      "name": "Ullava",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Kokkola."
+    },
+    {
+      "name": "Mietoinen",
+      "aliases": [
+        "Mietois"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2007. Nykyään se on osa kuntaa Mynämäki."
+    },
+    {
+      "name": "Särkisalo",
+      "aliases": [
+        "Finby"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2009. Nykyään se on osa kuntaa Salo."
+    },
+    {
+      "name": "Maksamaa",
+      "aliases": [
+        "Maxmo"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2007. Nykyään se on osa kuntaa Vöyri."
+    },
+    {
+      "name": "Vuoksenranta",
+      "aliases": [
+        "Ozjorskoje"
+      ],
+      "reason": "ei ole enää oma kunta."
+    },
+    {
+      "name": "Nuijamaa",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1989."
+    },
+    {
+      "name": "Suistamo",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta."
+    },
+    {
+      "name": "Oravainen",
+      "aliases": [
+        "Oravais"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2011. Nykyään se on osa kuntaa Vöyri."
+    },
+    {
+      "name": "Ruukki",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2007. Nykyään se on osa kuntaa Siikajoki."
+    },
+    {
+      "name": "Viljakkala",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2007. Nykyään se on osa kuntaa Ylöjärvi."
+    },
+    {
+      "name": "Pieksämäen maalaiskunta",
+      "aliases": [
+        "Pieksämäki landskommun"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2004. Nykyään se on osa kuntaa Pieksämäki."
+    },
+    {
+      "name": "Lavansaari",
+      "aliases": [
+        "Lövskär"
+      ],
+      "reason": "ei ole enää oma kunta."
+    },
+    {
+      "name": "Kaukola",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1939."
+    },
+    {
+      "name": "Rautu",
+      "aliases": [
+        "Rautus"
+      ],
+      "reason": "ei ole enää oma kunta."
+    },
+    {
+      "name": "Peräseinäjoki",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2005. Nykyään se on osa kuntaa Seinäjoki."
+    },
+    {
+      "name": "Uusikirkko",
+      "aliases": [
+        "Nykyrka"
+      ],
+      "reason": "ei ole enää oma kunta."
+    },
+    {
+      "name": "Teisko",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1972."
+    },
+    {
+      "name": "Koiviston maalaiskunta",
+      "aliases": [
+        "Björkö landskommun"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1948."
+    },
+    {
+      "name": "Kemijärven maalaiskunta",
+      "aliases": [
+        "Kemijärvi landskommun"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1973."
+    },
+    {
+      "name": "Säyneinen",
+      "aliases": [
+        "Säyneis"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1971."
+    },
+    {
+      "name": "Ruskeala",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta."
+    },
+    {
+      "name": "Björköby",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1973."
+    },
+    {
+      "name": "Kurkijoki",
+      "aliases": [
+        "Kronoborg"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1948."
+    },
+    {
+      "name": "Valkjärvi",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1948."
+    },
+    {
+      "name": "Impilahti",
+      "aliases": [
+        "Impilax"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1948."
+    },
+    {
+      "name": "Pohjois-Pirkkala",
+      "aliases": [
+        "Norra Birkala"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1937."
+    },
+    {
+      "name": "Muolaa",
+      "aliases": [
+        "Mola"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1948."
+    },
+    {
+      "name": "Äyräpää",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta."
+    },
+    {
+      "name": "Koiviston kauppala",
+      "aliases": [
+        "Björkö"
+      ],
+      "reason": "ei ole enää oma kunta."
+    },
+    {
+      "name": "Heinjoki",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta."
+    },
+    {
+      "name": "Terijoki",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta."
+    },
+    {
+      "name": "Kyyrölä",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta."
+    },
+    {
+      "name": "Säkkijärvi",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta."
+    },
+    {
+      "name": "Räisälä",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1939."
+    },
+    {
+      "name": "Kivennapa",
+      "aliases": [
+        "Kivinebb"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1939."
+    },
+    {
+      "name": "Hiitola",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1948."
+    },
+    {
+      "name": "Jalasjärvi",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2016. Nykyään se on osa kuntaa Kurikka."
+    },
+    {
+      "name": "Töysä",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2013. Nykyään se on osa kuntaa Alavus."
+    },
+    {
+      "name": "Käkisalmi",
+      "aliases": [
+        "Kexholm"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1948."
+    },
+    {
+      "name": "Viipuri",
+      "aliases": [
+        "Viborg"
+      ],
+      "reason": "ei ole enää oma kunta."
+    },
+    {
+      "name": "Antrea",
+      "aliases": [
+        "S:t Andree"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1948."
+    },
+    {
+      "name": "Mikkelin maalaiskunta",
+      "aliases": [
+        "S:t Michels landskommun"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2001. Nykyään se on osa kuntaa Mikkeli."
+    },
+    {
+      "name": "Riistavesi",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1973. Nykyään se on osa kuntaa Kuopio."
+    },
+    {
+      "name": "Kuolemajärvi",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta."
+    },
+    {
+      "name": "Karhula",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1977."
+    },
+    {
+      "name": "Luopioinen",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2007. Nykyään se on osa kuntaa Pälkäne."
+    },
+    {
+      "name": "Metsäpirtti",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1948."
+    },
+    {
+      "name": "Jaakkima",
+      "aliases": [
+        "Jakimvaara"
+      ],
+      "reason": "ei ole enää oma kunta."
+    },
+    {
+      "name": "Oulunkylä",
+      "aliases": [
+        "Åggelby"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1946."
+    },
+    {
+      "name": "Sakkola",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1948."
+    },
+    {
+      "name": "Salmi",
+      "aliases": [
+        "Salmis, Karelska republiken"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1948."
+    },
+    {
+      "name": "Uukuniemi",
+      "aliases": [
+        "Uguniemi"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2005. Nykyään se on osa kuntaa Parikkala."
+    },
+    {
+      "name": "Pielisjärvi",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1973."
+    },
+    {
+      "name": "Virtasalmi",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2004. Nykyään se on osa kuntaa Pieksämäki."
+    },
+    {
+      "name": "Vehmersalmi",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2005. Nykyään se on osa kuntaa Kuopio."
+    },
+    {
+      "name": "Jäppilä",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2004. Nykyään se on osa kuntaa Pieksämäki."
+    },
+    {
+      "name": "Pihlajavesi",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1969."
+    },
+    {
+      "name": "Huopalahti",
+      "aliases": [
+        "Hoplax"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1946."
+    },
+    {
+      "name": "Oulujoki",
+      "aliases": [
+        "Uleå kommun"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1965."
+    },
+    {
+      "name": "Ähtävä",
+      "aliases": [
+        "Esse"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1977."
+    },
+    {
+      "name": "Kymi",
+      "aliases": [
+        "Kymmene"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1977."
+    },
+    {
+      "name": "Äänekosken maalaiskunta",
+      "aliases": [
+        "Äänekoski landskommun"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1969."
+    },
+    {
+      "name": "Vehkalahti",
+      "aliases": [
+        "Veckelax"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2003. Nykyään se on osa kuntaa Hamina."
+    },
+    {
+      "name": "Paavola",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1973. Nykyään se on osa kuntaa Siikajoki."
+    },
+    {
+      "name": "Eräjärvi",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1973."
+    },
+    {
+      "name": "Somerniemi",
+      "aliases": [
+        "Sommarnäs"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1977."
+    },
+    {
+      "name": "Kalanti",
+      "aliases": [
+        "Kaland"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1993."
+    },
+    {
+      "name": "Alaveteli",
+      "aliases": [
+        "Nedervetil"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1969."
+    },
+    {
+      "name": "Jepua",
+      "aliases": [
+        "Jeppo"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1975."
+    },
+    {
+      "name": "Vanaja",
+      "aliases": [
+        "Vånå"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1967."
+    },
+    {
+      "name": "Pirttikylä",
+      "aliases": [
+        "Pörtom"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1973."
+    },
+    {
+      "name": "Koivulahti",
+      "aliases": [
+        "Kvevlax"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1973."
+    },
+    {
+      "name": "Honkilahti",
+      "aliases": [
+        "Honkilax"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1970. Nykyään se on osa kuntaa Eura."
+    },
+    {
+      "name": "Lokalahti",
+      "aliases": [
+        "Lokalax"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1981."
+    },
+    {
+      "name": "Kirvu",
+      "aliases": [
+        "Kirvus"
+      ],
+      "reason": "ei ole enää oma kunta."
+    },
+    {
+      "name": "Pyhäjärvi Vpl",
+      "aliases": [
+        "Pyhäjärvi, Viborgs län"
+      ],
+      "reason": "ei ole enää oma kunta."
+    },
+    {
+      "name": "Rautio",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1973."
+    },
+    {
+      "name": "Munsala",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1975."
+    },
+    {
+      "name": "Suoniemi",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1973."
+    },
+    {
+      "name": "Karjala",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1977."
+    },
+    {
+      "name": "Kiikka",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1981. Nykyään se on osa kuntaa Sastamala."
+    },
+    {
+      "name": "Tottijärvi",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1976."
+    },
+    {
+      "name": "Karkku",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1973."
+    },
+    {
+      "name": "Kauvatsa",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1969."
+    },
+    {
+      "name": "Koijärvi",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1969."
+    },
+    {
+      "name": "Iisalmen maalaiskunta",
+      "aliases": [
+        "Idensalmi landskommun"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1970."
+    },
+    {
+      "name": "Sortavalan maalaiskunta",
+      "aliases": [
+        "Sordavala landskommun"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1948."
+    },
+    {
+      "name": "Tyrväntö",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1971. Nykyään se on osa kuntaa Hattula."
+    },
+    {
+      "name": "Hinnerjoki",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1970."
+    },
+    {
+      "name": "Pyhämaa",
+      "aliases": [
+        "Pyhämaan Luoto"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1974."
+    },
+    {
+      "name": "Porvoon maalaiskunta",
+      "aliases": [
+        "Borgå landskommun"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1997. Nykyään se on osa kuntaa Porvoo."
+    },
+    {
+      "name": "Hämeenlinnan maalaiskunta",
+      "aliases": [
+        "Tavastehus landskommun"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1948."
+    },
+    {
+      "name": "Käkisalmen maalaiskunta",
+      "aliases": [
+        "Kexholms landskommun"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1948."
+    },
+    {
+      "name": "Kajaanin maalaiskunta",
+      "aliases": [
+        "Kajana landskommun"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1977."
+    },
+    {
+      "name": "Lumivaara",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta."
+    },
+    {
+      "name": "Viipurin maalaiskunta",
+      "aliases": [
+        "Viborgs landskommun"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1948."
+    },
+    {
+      "name": "Tiukka",
+      "aliases": [
+        "Tjöck"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1973."
+    },
+    {
+      "name": "Teerijärvi",
+      "aliases": [
+        "Terjärv"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1969."
+    },
+    {
+      "name": "Simpele",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1973. Nykyään se on osa kuntaa Rautjärvi."
+    },
+    {
+      "name": "Revonlahti",
+      "aliases": [
+        "Revolax"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1973. Nykyään se on osa kuntaa Siikajoki."
+    },
+    {
+      "name": "Harlu",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta."
+    },
+    {
+      "name": "Hiittinen",
+      "aliases": [
+        "Hitis"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1969. Nykyään se on osa kuntaa Kemiönsaari."
+    },
+    {
+      "name": "Tyrvää",
+      "aliases": [
+        "Tyrvis"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1973."
+    },
+    {
+      "name": "Lappee",
+      "aliases": [
+        "Lappvesi"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1967."
+    },
+    {
+      "name": "Vuoksela",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1948."
+    },
+    {
+      "name": "Porin maalaiskunta",
+      "aliases": [
+        "Björneborgs landskommun"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1967."
+    },
+    {
+      "name": "Siipyy",
+      "aliases": [
+        "Sideby"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1973."
+    },
+    {
+      "name": "Sulva",
+      "aliases": [
+        "Solf"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1973."
+    },
+    {
+      "name": "Lapväärtti",
+      "aliases": [
+        "Lappfjärd"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1973."
+    },
+    {
+      "name": "Korpiselkä",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1946."
+    },
+    {
+      "name": "Lauritsala",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1967."
+    },
+    {
+      "name": "Haapasaari",
+      "aliases": [
+        "Aspö"
+      ],
+      "reason": "ei ole enää oma kunta."
+    },
+    {
+      "name": "Pattijoki",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2003. Nykyään se on osa kuntaa Raahe."
+    },
+    {
+      "name": "Saloinen",
+      "aliases": [
+        "Salois"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1973."
+    },
+    {
+      "name": "Paattinen",
+      "aliases": [
+        "Patis"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1973."
+    },
+    {
+      "name": "Saari",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2005. Nykyään se on osa kuntaa Parikkala."
+    },
+    {
+      "name": "Kullaa",
+      "aliases": [
+        "Kulla"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 2005. Nykyään se on osa kuntaa Ulvila."
+    },
+    {
+      "name": "Anjala",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1975."
+    },
+    {
+      "name": "Jokijärvi",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1884."
+    },
+    {
+      "name": "Uudenkaarlepyyn maalaiskunta",
+      "aliases": [
+        "Nykarleby landskommun"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1975."
+    },
+    {
+      "name": "Petolahti",
+      "aliases": [
+        "Petalax"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1973."
+    },
+    {
+      "name": "Petsamo",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1944."
+    },
+    {
+      "name": "Suojärvi",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1948."
+    },
+    {
+      "name": "Ylimarkku",
+      "aliases": [
+        "Övermark"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1973."
+    },
+    {
+      "name": "Aitolahti",
+      "aliases": [
+        "Aitolax"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1966."
+    },
+    {
+      "name": "Degerby",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1946."
+    },
+    {
+      "name": "Haaga",
+      "aliases": [
+        "Haga köping"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1946."
+    },
+    {
+      "name": "Heinolan maalaiskunta",
+      "aliases": [
+        "Heinola landskommun"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1997."
+    },
+    {
+      "name": "Ikaalisten maalaiskunta",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1972. Nykyään se on osa kuntaa Ikaalinen."
+    },
+    {
+      "name": "Keikyä",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1981. Nykyään se on osa kuntaa Sastamala."
+    },
+    {
+      "name": "Muuruvesi",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1971."
+    },
+    {
+      "name": "Nurmeksen maalaiskunta",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1973."
+    },
+    {
+      "name": "Pielisensuu",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1954."
+    },
+    {
+      "name": "Pohjaslahti",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1973."
+    },
+    {
+      "name": "Porajärvi",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta."
+    },
+    {
+      "name": "Pyhäjärvi Ul",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1969."
+    },
+    {
+      "name": "Pälkjärvi",
+      "aliases": [],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1948."
+    },
+    {
+      "name": "Soanlahti",
+      "aliases": [
+        "Soanlax"
+      ],
+      "reason": "ei ole enää oma kunta. Se lakkasi vuonna 1948."
+    }
+  ],
   "entities": [
-    {"id":"ku020","name":"Akaa","aliases":["Ackas"],"familiarity":2,"values":{"population":16429,"area":293}},
-    {"id":"ku005","name":"Alajärvi","aliases":[],"familiarity":1,"values":{"population":8982,"area":1009}},
-    {"id":"ku009","name":"Alavieska","aliases":[],"familiarity":1,"values":{"population":2384,"area":252}},
-    {"id":"ku010","name":"Alavus","aliases":["Alavo"],"familiarity":2,"values":{"population":10634,"area":1087}},
-    {"id":"ku016","name":"Asikkala","aliases":[],"familiarity":1,"values":{"population":7841,"area":564}},
-    {"id":"ku018","name":"Askola","aliases":[],"familiarity":1,"values":{"population":4677,"area":213}},
-    {"id":"ku019","name":"Aura","aliases":[],"familiarity":1,"values":{"population":3937,"area":95}},
-    {"id":"ku035","name":"Brändö","aliases":[],"familiarity":1,"values":{"population":430,"area":108}},
+    {"id":"ku020","name":"Akaa","aliases":["Ackas"],"also":["Akaan kaupunki"],"familiarity":2,"values":{"population":16429,"area":293}},
+    {"id":"ku005","name":"Alajärvi","aliases":[],"also":["Alajärven kunta","Alajärven kaupunki"],"familiarity":1,"values":{"population":8982,"area":1009}},
+    {"id":"ku009","name":"Alavieska","aliases":[],"also":["Alavieskan kunta"],"familiarity":1,"values":{"population":2384,"area":252}},
+    {"id":"ku010","name":"Alavus","aliases":["Alavo"],"also":["Alavuden kunta","Alavuden kaupunki"],"familiarity":2,"values":{"population":10634,"area":1087}},
+    {"id":"ku016","name":"Asikkala","aliases":[],"also":["Asikkalan kunta"],"familiarity":1,"values":{"population":7841,"area":564}},
+    {"id":"ku018","name":"Askola","aliases":[],"also":["Askula","Askolan kunta"],"familiarity":1,"values":{"population":4677,"area":213}},
+    {"id":"ku019","name":"Aura","aliases":[],"also":["Auran kunta","Prunkkala"],"familiarity":1,"values":{"population":3937,"area":95}},
+    {"id":"ku035","name":"Brändö","aliases":[],"also":["Brändön kunta","Brändö (kunta)","Präntiö","Brändö (Ahvenanmaa)"],"familiarity":1,"values":{"population":430,"area":108}},
     {"id":"ku043","name":"Eckerö","aliases":[],"familiarity":1,"values":{"population":961,"area":108}},
-    {"id":"ku046","name":"Enonkoski","aliases":[],"familiarity":1,"values":{"population":1273,"area":320}},
-    {"id":"ku047","name":"Enontekiö","aliases":["Enontekis"],"familiarity":1,"values":{"population":1769,"area":7969}},
-    {"id":"ku049","name":"Espoo","aliases":["Esbo"],"familiarity":3,"values":{"population":325716,"area":313}},
-    {"id":"ku050","name":"Eura","aliases":[],"familiarity":2,"values":{"population":11005,"area":579}},
-    {"id":"ku051","name":"Eurajoki","aliases":["Euraåminne"],"familiarity":1,"values":{"population":8920,"area":515}},
-    {"id":"ku052","name":"Evijärvi","aliases":[],"familiarity":1,"values":{"population":2267,"area":354}},
-    {"id":"ku060","name":"Finström","aliases":[],"familiarity":1,"values":{"population":2625,"area":124}},
-    {"id":"ku061","name":"Forssa","aliases":[],"familiarity":2,"values":{"population":16307,"area":249}},
-    {"id":"ku062","name":"Föglö","aliases":[],"familiarity":1,"values":{"population":512,"area":135}},
-    {"id":"ku065","name":"Geta","aliases":[],"familiarity":1,"values":{"population":512,"area":85}},
-    {"id":"ku069","name":"Haapajärvi","aliases":[],"familiarity":1,"values":{"population":6441,"area":766}},
-    {"id":"ku071","name":"Haapavesi","aliases":[],"familiarity":1,"values":{"population":6298,"area":1051}},
-    {"id":"ku072","name":"Hailuoto","aliases":["Karlö"],"familiarity":1,"values":{"population":912,"area":206}},
-    {"id":"ku074","name":"Halsua","aliases":["Halso"],"familiarity":1,"values":{"population":975,"area":413}},
-    {"id":"ku075","name":"Hamina","aliases":["Fredrikshamn"],"familiarity":2,"values":{"population":19113,"area":611}},
-    {"id":"ku076","name":"Hammarland","aliases":[],"familiarity":1,"values":{"population":1644,"area":139}},
-    {"id":"ku077","name":"Hankasalmi","aliases":[],"familiarity":1,"values":{"population":4436,"area":572}},
-    {"id":"ku078","name":"Hanko","aliases":["Hangö"],"familiarity":1,"values":{"population":7620,"area":118}},
-    {"id":"ku079","name":"Harjavalta","aliases":[],"familiarity":1,"values":{"population":6565,"area":123}},
-    {"id":"ku081","name":"Hartola","aliases":["Gustav Adolfs"],"familiarity":1,"values":{"population":2401,"area":543}},
-    {"id":"ku082","name":"Hattula","aliases":[],"familiarity":2,"values":{"population":9346,"area":358}},
-    {"id":"ku086","name":"Hausjärvi","aliases":[],"familiarity":1,"values":{"population":7862,"area":390}},
-    {"id":"ku111","name":"Heinola","aliases":[],"familiarity":2,"values":{"population":17694,"area":676}},
-    {"id":"ku090","name":"Heinävesi","aliases":[],"familiarity":1,"values":{"population":2888,"area":1030}},
-    {"id":"ku091","name":"Helsinki","aliases":["Helsingfors"],"familiarity":3,"values":{"population":694392,"area":215}},
-    {"id":"ku097","name":"Hirvensalmi","aliases":[],"familiarity":1,"values":{"population":2023,"area":465}},
-    {"id":"ku098","name":"Hollola","aliases":[],"familiarity":2,"values":{"population":22775,"area":652}},
-    {"id":"ku102","name":"Huittinen","aliases":["Vittis"],"familiarity":2,"values":{"population":9546,"area":533}},
-    {"id":"ku103","name":"Humppila","aliases":[],"familiarity":1,"values":{"population":2074,"area":148}},
-    {"id":"ku105","name":"Hyrynsalmi","aliases":[],"familiarity":1,"values":{"population":1984,"area":1422}},
-    {"id":"ku106","name":"Hyvinkää","aliases":["Hyvinge"],"familiarity":3,"values":{"population":47015,"area":323}},
-    {"id":"ku108","name":"Hämeenkyrö","aliases":["Tavastkyro"],"familiarity":2,"values":{"population":10249,"area":464}},
-    {"id":"ku109","name":"Hämeenlinna","aliases":["Tavastehus"],"familiarity":3,"values":{"population":68614,"area":1786}},
-    {"id":"ku139","name":"Ii","aliases":["Ijo"],"familiarity":2,"values":{"population":9755,"area":1616}},
-    {"id":"ku140","name":"Iisalmi","aliases":["Idensalmi"],"familiarity":2,"values":{"population":20205,"area":763}},
-    {"id":"ku142","name":"Iitti","aliases":["Itis"],"familiarity":1,"values":{"population":6329,"area":590}},
-    {"id":"ku143","name":"Ikaalinen","aliases":["Ikalis"],"familiarity":1,"values":{"population":6704,"area":750}},
-    {"id":"ku145","name":"Ilmajoki","aliases":["Ilmola"],"familiarity":2,"values":{"population":12405,"area":577}},
-    {"id":"ku146","name":"Ilomantsi","aliases":["Ilomants"],"familiarity":1,"values":{"population":4293,"area":2763}},
-    {"id":"ku153","name":"Imatra","aliases":[],"familiarity":2,"values":{"population":24345,"area":155}},
-    {"id":"ku148","name":"Inari","aliases":["Enare"],"familiarity":1,"values":{"population":7244,"area":15102}},
-    {"id":"ku149","name":"Inkoo","aliases":["Ingå"],"familiarity":1,"values":{"population":5391,"area":351}},
-    {"id":"ku151","name":"Isojoki","aliases":["Storå"],"familiarity":1,"values":{"population":1771,"area":642}},
-    {"id":"ku152","name":"Isokyrö","aliases":["Storkyro"],"familiarity":1,"values":{"population":4261,"area":354}},
-    {"id":"ku165","name":"Janakkala","aliases":[],"familiarity":2,"values":{"population":15867,"area":548}},
-    {"id":"ku167","name":"Joensuu","aliases":[],"familiarity":3,"values":{"population":79129,"area":2382}},
-    {"id":"ku169","name":"Jokioinen","aliases":["Jockis"],"familiarity":1,"values":{"population":4795,"area":180}},
-    {"id":"ku170","name":"Jomala","aliases":[],"familiarity":1,"values":{"population":5817,"area":143}},
-    {"id":"ku171","name":"Joroinen","aliases":["Jorois"],"familiarity":1,"values":{"population":4494,"area":575}},
-    {"id":"ku172","name":"Joutsa","aliases":[],"familiarity":1,"values":{"population":4079,"area":867}},
-    {"id":"ku176","name":"Juuka","aliases":["Juga"],"familiarity":1,"values":{"population":4059,"area":1502}},
-    {"id":"ku177","name":"Juupajoki","aliases":[],"familiarity":1,"values":{"population":1663,"area":258}},
-    {"id":"ku178","name":"Juva","aliases":[],"familiarity":1,"values":{"population":5569,"area":1164}},
-    {"id":"ku179","name":"Jyväskylä","aliases":[],"familiarity":3,"values":{"population":149895,"area":1171}},
-    {"id":"ku181","name":"Jämijärvi","aliases":[],"familiarity":1,"values":{"population":1663,"area":215}},
-    {"id":"ku182","name":"Jämsä","aliases":[],"familiarity":2,"values":{"population":19020,"area":1571}},
-    {"id":"ku186","name":"Järvenpää","aliases":["Träskända"],"familiarity":3,"values":{"population":46944,"area":38}},
-    {"id":"ku202","name":"Kaarina","aliases":["S:t Karins"],"familiarity":3,"values":{"population":36675,"area":151}},
-    {"id":"ku204","name":"Kaavi","aliases":[],"familiarity":1,"values":{"population":2547,"area":674}},
-    {"id":"ku205","name":"Kajaani","aliases":["Kajana"],"familiarity":3,"values":{"population":36370,"area":1835}},
-    {"id":"ku208","name":"Kalajoki","aliases":[],"familiarity":2,"values":{"population":12155,"area":923}},
-    {"id":"ku211","name":"Kangasala","aliases":[],"familiarity":3,"values":{"population":34379,"area":658}},
-    {"id":"ku213","name":"Kangasniemi","aliases":[],"familiarity":1,"values":{"population":4952,"area":1069}},
-    {"id":"ku214","name":"Kankaanpää","aliases":[],"familiarity":2,"values":{"population":12508,"area":1021}},
-    {"id":"ku216","name":"Kannonkoski","aliases":[],"familiarity":1,"values":{"population":1137,"area":445}},
-    {"id":"ku217","name":"Kannus","aliases":[],"familiarity":1,"values":{"population":5246,"area":468}},
-    {"id":"ku218","name":"Karijoki","aliases":["Bötom"],"familiarity":1,"values":{"population":1134,"area":186}},
-    {"id":"ku224","name":"Karkkila","aliases":["Högfors"],"familiarity":1,"values":{"population":8274,"area":242}},
-    {"id":"ku226","name":"Karstula","aliases":[],"familiarity":1,"values":{"population":3514,"area":887}},
-    {"id":"ku230","name":"Karvia","aliases":[],"familiarity":1,"values":{"population":2133,"area":502}},
-    {"id":"ku231","name":"Kaskinen","aliases":["Kaskö"],"familiarity":1,"values":{"population":1248,"area":11}},
-    {"id":"ku232","name":"Kauhajoki","aliases":[],"familiarity":2,"values":{"population":12429,"area":1299}},
-    {"id":"ku233","name":"Kauhava","aliases":[],"familiarity":2,"values":{"population":14909,"area":1314}},
-    {"id":"ku235","name":"Kauniainen","aliases":["Grankulla"],"familiarity":2,"values":{"population":10318,"area":6}},
-    {"id":"ku236","name":"Kaustinen","aliases":["Kaustby"],"familiarity":1,"values":{"population":4074,"area":354}},
-    {"id":"ku239","name":"Keitele","aliases":[],"familiarity":1,"values":{"population":1922,"area":483}},
-    {"id":"ku240","name":"Kemi","aliases":[],"familiarity":2,"values":{"population":19339,"area":96}},
-    {"id":"ku320","name":"Kemijärvi","aliases":[],"familiarity":1,"values":{"population":6919,"area":3504}},
-    {"id":"ku241","name":"Keminmaa","aliases":[],"familiarity":1,"values":{"population":7576,"area":627}},
-    {"id":"ku322","name":"Kemiönsaari","aliases":["Kimitoön"],"familiarity":1,"values":{"population":6340,"area":687}},
-    {"id":"ku244","name":"Kempele","aliases":[],"familiarity":2,"values":{"population":19702,"area":110}},
-    {"id":"ku245","name":"Kerava","aliases":["Kervo"],"familiarity":3,"values":{"population":38767,"area":31}},
-    {"id":"ku249","name":"Keuruu","aliases":["Keuru"],"familiarity":2,"values":{"population":9014,"area":1258}},
-    {"id":"ku250","name":"Kihniö","aliases":[],"familiarity":1,"values":{"population":1670,"area":357}},
-    {"id":"ku256","name":"Kinnula","aliases":[],"familiarity":1,"values":{"population":1472,"area":460}},
-    {"id":"ku257","name":"Kirkkonummi","aliases":["Kyrkslätt"],"familiarity":3,"values":{"population":41725,"area":367}},
-    {"id":"ku260","name":"Kitee","aliases":["Kides"],"familiarity":2,"values":{"population":9397,"area":1254}},
-    {"id":"ku261","name":"Kittilä","aliases":[],"familiarity":1,"values":{"population":6973,"area":8095}},
-    {"id":"ku263","name":"Kiuruvesi","aliases":[],"familiarity":1,"values":{"population":7255,"area":1328}},
-    {"id":"ku265","name":"Kivijärvi","aliases":[],"familiarity":1,"values":{"population":1001,"area":484}},
-    {"id":"ku271","name":"Kokemäki","aliases":["Kumo"],"familiarity":1,"values":{"population":6583,"area":481}},
-    {"id":"ku272","name":"Kokkola","aliases":["Karleby"],"familiarity":3,"values":{"population":48338,"area":1446}},
-    {"id":"ku273","name":"Kolari","aliases":[],"familiarity":1,"values":{"population":4001,"area":2559}},
-    {"id":"ku275","name":"Konnevesi","aliases":[],"familiarity":1,"values":{"population":2404,"area":513}},
-    {"id":"ku276","name":"Kontiolahti","aliases":["Kontiolax"],"familiarity":2,"values":{"population":15060,"area":800}},
-    {"id":"ku280","name":"Korsnäs","aliases":[],"familiarity":1,"values":{"population":1984,"area":236}},
-    {"id":"ku284","name":"Koski Tl","aliases":["Koskis"],"familiarity":1,"values":{"population":2144,"area":192}},
-    {"id":"ku285","name":"Kotka","aliases":[],"familiarity":3,"values":{"population":50029,"area":272}},
-    {"id":"ku286","name":"Kouvola","aliases":[],"familiarity":3,"values":{"population":77625,"area":2559}},
-    {"id":"ku287","name":"Kristiinankaupunki","aliases":["Kristinestad"],"familiarity":1,"values":{"population":6113,"area":683}},
-    {"id":"ku288","name":"Kruunupyy","aliases":["Kronoby"],"familiarity":1,"values":{"population":6268,"area":713}},
-    {"id":"ku290","name":"Kuhmo","aliases":[],"familiarity":1,"values":{"population":7300,"area":4808}},
-    {"id":"ku291","name":"Kuhmoinen","aliases":["Kuhmois"],"familiarity":1,"values":{"population":1979,"area":661}},
-    {"id":"ku295","name":"Kumlinge","aliases":[],"familiarity":1,"values":{"population":271,"area":99}},
-    {"id":"ku297","name":"Kuopio","aliases":[],"familiarity":3,"values":{"population":126572,"area":3242}},
-    {"id":"ku300","name":"Kuortane","aliases":[],"familiarity":1,"values":{"population":3306,"area":462}},
-    {"id":"ku301","name":"Kurikka","aliases":[],"familiarity":2,"values":{"population":19441,"area":1725}},
-    {"id":"ku304","name":"Kustavi","aliases":["Gustavs"],"familiarity":1,"values":{"population":972,"area":167}},
-    {"id":"ku305","name":"Kuusamo","aliases":[],"familiarity":2,"values":{"population":14800,"area":4979}},
-    {"id":"ku312","name":"Kyyjärvi","aliases":[],"familiarity":1,"values":{"population":1129,"area":448}},
-    {"id":"ku316","name":"Kärkölä","aliases":[],"familiarity":1,"values":{"population":4052,"area":257}},
-    {"id":"ku317","name":"Kärsämäki","aliases":[],"familiarity":1,"values":{"population":2324,"area":698}},
-    {"id":"ku318","name":"Kökar","aliases":[],"familiarity":1,"values":{"population":211,"area":64}},
-    {"id":"ku398","name":"Lahti","aliases":["Lahtis"],"familiarity":3,"values":{"population":121832,"area":460}},
-    {"id":"ku399","name":"Laihia","aliases":["Laihela"],"familiarity":1,"values":{"population":7534,"area":505}},
-    {"id":"ku400","name":"Laitila","aliases":["Letala"],"familiarity":1,"values":{"population":8400,"area":532}},
-    {"id":"ku407","name":"Lapinjärvi","aliases":["Lappträsk"],"familiarity":1,"values":{"population":2430,"area":330}},
-    {"id":"ku402","name":"Lapinlahti","aliases":[],"familiarity":1,"values":{"population":8803,"area":1097}},
-    {"id":"ku403","name":"Lappajärvi","aliases":[],"familiarity":1,"values":{"population":2704,"area":421}},
-    {"id":"ku405","name":"Lappeenranta","aliases":["Villmanstrand"],"familiarity":3,"values":{"population":73241,"area":1434}},
-    {"id":"ku408","name":"Lapua","aliases":["Lappo"],"familiarity":2,"values":{"population":13927,"area":737}},
-    {"id":"ku410","name":"Laukaa","aliases":["Laukas"],"familiarity":2,"values":{"population":18808,"area":648}},
-    {"id":"ku416","name":"Lemi","aliases":[],"familiarity":1,"values":{"population":2878,"area":218}},
-    {"id":"ku417","name":"Lemland","aliases":[],"familiarity":1,"values":{"population":2139,"area":113}},
-    {"id":"ku418","name":"Lempäälä","aliases":[],"familiarity":2,"values":{"population":25041,"area":268}},
-    {"id":"ku420","name":"Leppävirta","aliases":[],"familiarity":1,"values":{"population":8924,"area":1136}},
-    {"id":"ku421","name":"Lestijärvi","aliases":[],"familiarity":1,"values":{"population":656,"area":480}},
-    {"id":"ku422","name":"Lieksa","aliases":[],"familiarity":2,"values":{"population":9846,"area":3418}},
-    {"id":"ku423","name":"Lieto","aliases":["Lundo"],"familiarity":2,"values":{"population":20732,"area":301}},
-    {"id":"ku425","name":"Liminka","aliases":["Limingo"],"familiarity":2,"values":{"population":10116,"area":637}},
-    {"id":"ku426","name":"Liperi","aliases":["Libelits"],"familiarity":2,"values":{"population":11980,"area":728}},
-    {"id":"ku444","name":"Lohja","aliases":["Lojo"],"familiarity":3,"values":{"population":45435,"area":940}},
-    {"id":"ku430","name":"Loimaa","aliases":[],"familiarity":2,"values":{"population":15124,"area":848}},
-    {"id":"ku433","name":"Loppi","aliases":[],"familiarity":1,"values":{"population":7574,"area":598}},
-    {"id":"ku434","name":"Loviisa","aliases":["Lovisa"],"familiarity":2,"values":{"population":14196,"area":820}},
-    {"id":"ku435","name":"Luhanka","aliases":[],"familiarity":1,"values":{"population":695,"area":215}},
-    {"id":"ku436","name":"Lumijoki","aliases":[],"familiarity":1,"values":{"population":2018,"area":214}},
-    {"id":"ku438","name":"Lumparland","aliases":[],"familiarity":1,"values":{"population":371,"area":36}},
-    {"id":"ku440","name":"Luoto","aliases":["Larsmo"],"familiarity":1,"values":{"population":5955,"area":143}},
-    {"id":"ku441","name":"Luumäki","aliases":[],"familiarity":1,"values":{"population":4304,"area":750}},
-    {"id":"ku475","name":"Maalahti","aliases":["Malax"],"familiarity":1,"values":{"population":5392,"area":522}},
-    {"id":"ku478","name":"Maarianhamina - Mariehamn","aliases":["Mariehamn"],"familiarity":2,"values":{"population":11957,"area":12}},
-    {"id":"ku480","name":"Marttila","aliases":["S:t Mårtens"],"familiarity":1,"values":{"population":1890,"area":195}},
-    {"id":"ku481","name":"Masku","aliases":[],"familiarity":2,"values":{"population":9612,"area":175}},
-    {"id":"ku483","name":"Merijärvi","aliases":[],"familiarity":1,"values":{"population":1031,"area":230}},
-    {"id":"ku484","name":"Merikarvia","aliases":["Sastmola"],"familiarity":1,"values":{"population":2834,"area":446}},
-    {"id":"ku489","name":"Miehikkälä","aliases":[],"familiarity":1,"values":{"population":1664,"area":423}},
-    {"id":"ku491","name":"Mikkeli","aliases":["S:t Michel"],"familiarity":3,"values":{"population":51551,"area":2548}},
-    {"id":"ku494","name":"Muhos","aliases":[],"familiarity":1,"values":{"population":8767,"area":785}},
-    {"id":"ku495","name":"Multia","aliases":[],"familiarity":1,"values":{"population":1386,"area":733}},
-    {"id":"ku498","name":"Muonio","aliases":[],"familiarity":1,"values":{"population":2323,"area":1904}},
-    {"id":"ku499","name":"Mustasaari","aliases":["Korsholm"],"familiarity":2,"values":{"population":19792,"area":850}},
-    {"id":"ku500","name":"Muurame","aliases":[],"familiarity":2,"values":{"population":10646,"area":144}},
-    {"id":"ku503","name":"Mynämäki","aliases":["Virmo"],"familiarity":1,"values":{"population":7424,"area":520}},
-    {"id":"ku504","name":"Myrskylä","aliases":["Mörskom"],"familiarity":1,"values":{"population":1692,"area":200}},
-    {"id":"ku505","name":"Mäntsälä","aliases":[],"familiarity":2,"values":{"population":20861,"area":581}},
-    {"id":"ku508","name":"Mänttä-Vilppula","aliases":[],"familiarity":2,"values":{"population":9109,"area":535}},
-    {"id":"ku507","name":"Mäntyharju","aliases":[],"familiarity":1,"values":{"population":7034,"area":1356}},
-    {"id":"ku529","name":"Naantali","aliases":["Nådendal"],"familiarity":2,"values":{"population":20390,"area":313}},
-    {"id":"ku531","name":"Nakkila","aliases":[],"familiarity":1,"values":{"population":4890,"area":183}},
-    {"id":"ku535","name":"Nivala","aliases":[],"familiarity":2,"values":{"population":10300,"area":527}},
-    {"id":"ku536","name":"Nokia","aliases":[],"familiarity":3,"values":{"population":36571,"area":288}},
-    {"id":"ku538","name":"Nousiainen","aliases":["Nousis"],"familiarity":1,"values":{"population":4667,"area":199}},
-    {"id":"ku541","name":"Nurmes","aliases":[],"familiarity":1,"values":{"population":8760,"area":2402}},
-    {"id":"ku543","name":"Nurmijärvi","aliases":[],"familiarity":3,"values":{"population":45333,"area":362}},
-    {"id":"ku545","name":"Närpiö","aliases":["Närpes"],"familiarity":2,"values":{"population":9538,"area":978}},
-    {"id":"ku560","name":"Orimattila","aliases":[],"familiarity":2,"values":{"population":15575,"area":785}},
-    {"id":"ku561","name":"Oripää","aliases":[],"familiarity":1,"values":{"population":1264,"area":118}},
-    {"id":"ku562","name":"Orivesi","aliases":[],"familiarity":1,"values":{"population":8858,"area":800}},
-    {"id":"ku563","name":"Oulainen","aliases":[],"familiarity":1,"values":{"population":6832,"area":587}},
-    {"id":"ku564","name":"Oulu","aliases":["Uleåborg"],"familiarity":3,"values":{"population":217469,"area":2972}},
-    {"id":"ku309","name":"Outokumpu","aliases":[],"familiarity":1,"values":{"population":6365,"area":446}},
-    {"id":"ku576","name":"Padasjoki","aliases":[],"familiarity":1,"values":{"population":2656,"area":523}},
-    {"id":"ku577","name":"Paimio","aliases":["Pemar"],"familiarity":2,"values":{"population":11284,"area":239}},
-    {"id":"ku578","name":"Paltamo","aliases":[],"familiarity":1,"values":{"population":2941,"area":919}},
-    {"id":"ku445","name":"Parainen","aliases":["Pargas"],"familiarity":2,"values":{"population":14712,"area":885}},
-    {"id":"ku580","name":"Parikkala","aliases":[],"familiarity":1,"values":{"population":4235,"area":592}},
-    {"id":"ku581","name":"Parkano","aliases":[],"familiarity":1,"values":{"population":6011,"area":853}},
-    {"id":"ku599","name":"Pedersören kunta","aliases":["Pedersöre"],"familiarity":2,"values":{"population":11289,"area":794}},
-    {"id":"ku583","name":"Pelkosenniemi","aliases":[],"familiarity":1,"values":{"population":932,"area":1836}},
-    {"id":"ku854","name":"Pello","aliases":[],"familiarity":1,"values":{"population":3146,"area":1738}},
-    {"id":"ku584","name":"Perho","aliases":[],"familiarity":1,"values":{"population":2547,"area":748}},
-    {"id":"ku592","name":"Petäjävesi","aliases":[],"familiarity":1,"values":{"population":3511,"area":456}},
-    {"id":"ku593","name":"Pieksämäki","aliases":[],"familiarity":2,"values":{"population":17124,"area":1569}},
-    {"id":"ku595","name":"Pielavesi","aliases":[],"familiarity":1,"values":{"population":3873,"area":1153}},
-    {"id":"ku598","name":"Pietarsaari","aliases":["Jakobstad"],"familiarity":2,"values":{"population":19657,"area":88}},
-    {"id":"ku601","name":"Pihtipudas","aliases":[],"familiarity":1,"values":{"population":3676,"area":1075}},
-    {"id":"ku604","name":"Pirkkala","aliases":["Birkala"],"familiarity":2,"values":{"population":21373,"area":81}},
-    {"id":"ku607","name":"Polvijärvi","aliases":[],"familiarity":1,"values":{"population":3942,"area":805}},
-    {"id":"ku608","name":"Pomarkku","aliases":["Påmark"],"familiarity":1,"values":{"population":1893,"area":302}},
-    {"id":"ku609","name":"Pori","aliases":["Björneborg"],"familiarity":3,"values":{"population":83010,"area":1157}},
-    {"id":"ku611","name":"Pornainen","aliases":["Borgnäs"],"familiarity":1,"values":{"population":4919,"area":147}},
-    {"id":"ku638","name":"Porvoo","aliases":["Borgå"],"familiarity":3,"values":{"population":51863,"area":656}},
-    {"id":"ku614","name":"Posio","aliases":[],"familiarity":1,"values":{"population":2826,"area":3039}},
-    {"id":"ku615","name":"Pudasjärvi","aliases":[],"familiarity":1,"values":{"population":7168,"area":5639}},
-    {"id":"ku616","name":"Pukkila","aliases":[],"familiarity":1,"values":{"population":1720,"area":145}},
-    {"id":"ku619","name":"Punkalaidun","aliases":[],"familiarity":1,"values":{"population":2546,"area":361}},
-    {"id":"ku620","name":"Puolanka","aliases":[],"familiarity":1,"values":{"population":2322,"area":2461}},
-    {"id":"ku623","name":"Puumala","aliases":[],"familiarity":1,"values":{"population":2081,"area":794}},
-    {"id":"ku624","name":"Pyhtää","aliases":["Pyttis"],"familiarity":1,"values":{"population":5016,"area":325}},
-    {"id":"ku625","name":"Pyhäjoki","aliases":[],"familiarity":1,"values":{"population":2938,"area":545}},
-    {"id":"ku626","name":"Pyhäjärvi","aliases":[],"familiarity":1,"values":{"population":4551,"area":1311}},
-    {"id":"ku630","name":"Pyhäntä","aliases":[],"familiarity":1,"values":{"population":1678,"area":810}},
-    {"id":"ku631","name":"Pyhäranta","aliases":[],"familiarity":1,"values":{"population":1892,"area":144}},
-    {"id":"ku635","name":"Pälkäne","aliases":[],"familiarity":1,"values":{"population":6146,"area":561}},
-    {"id":"ku636","name":"Pöytyä","aliases":[],"familiarity":1,"values":{"population":7903,"area":750}},
-    {"id":"ku678","name":"Raahe","aliases":["Brahestad"],"familiarity":2,"values":{"population":23413,"area":1014}},
-    {"id":"ku710","name":"Raasepori","aliases":["Raseborg"],"familiarity":2,"values":{"population":26856,"area":1153}},
-    {"id":"ku680","name":"Raisio","aliases":["Reso"],"familiarity":2,"values":{"population":26036,"area":49}},
-    {"id":"ku681","name":"Rantasalmi","aliases":[],"familiarity":1,"values":{"population":3219,"area":560}},
-    {"id":"ku683","name":"Ranua","aliases":[],"familiarity":1,"values":{"population":3530,"area":3454}},
-    {"id":"ku684","name":"Rauma","aliases":["Raumo"],"familiarity":3,"values":{"population":38773,"area":496}},
-    {"id":"ku686","name":"Rautalampi","aliases":[],"familiarity":1,"values":{"population":2928,"area":539}},
-    {"id":"ku687","name":"Rautavaara","aliases":[],"familiarity":1,"values":{"population":1398,"area":1151}},
-    {"id":"ku689","name":"Rautjärvi","aliases":[],"familiarity":1,"values":{"population":2888,"area":351}},
-    {"id":"ku691","name":"Reisjärvi","aliases":[],"familiarity":1,"values":{"population":2476,"area":474}},
-    {"id":"ku694","name":"Riihimäki","aliases":[],"familiarity":2,"values":{"population":28555,"area":121}},
-    {"id":"ku697","name":"Ristijärvi","aliases":[],"familiarity":1,"values":{"population":1158,"area":836}},
-    {"id":"ku698","name":"Rovaniemi","aliases":[],"familiarity":3,"values":{"population":66191,"area":7582}},
-    {"id":"ku700","name":"Ruokolahti","aliases":["Ruokolax"],"familiarity":1,"values":{"population":4679,"area":942}},
-    {"id":"ku702","name":"Ruovesi","aliases":[],"familiarity":1,"values":{"population":3995,"area":777}},
-    {"id":"ku704","name":"Rusko","aliases":[],"familiarity":1,"values":{"population":6381,"area":127}},
-    {"id":"ku707","name":"Rääkkylä","aliases":[],"familiarity":1,"values":{"population":1830,"area":428}},
-    {"id":"ku729","name":"Saarijärvi","aliases":[],"familiarity":1,"values":{"population":8763,"area":1252}},
-    {"id":"ku732","name":"Salla","aliases":[],"familiarity":1,"values":{"population":3231,"area":5730}},
-    {"id":"ku734","name":"Salo","aliases":[],"familiarity":3,"values":{"population":50339,"area":1990}},
-    {"id":"ku736","name":"Saltvik","aliases":[],"familiarity":1,"values":{"population":1802,"area":152}},
-    {"id":"ku790","name":"Sastamala","aliases":[],"familiarity":2,"values":{"population":23332,"area":1429}},
-    {"id":"ku738","name":"Sauvo","aliases":["Sagu"],"familiarity":1,"values":{"population":2957,"area":253}},
-    {"id":"ku739","name":"Savitaipale","aliases":[],"familiarity":1,"values":{"population":3094,"area":540}},
-    {"id":"ku740","name":"Savonlinna","aliases":["Nyslott"],"familiarity":3,"values":{"population":31008,"area":2223}},
-    {"id":"ku742","name":"Savukoski","aliases":[],"familiarity":1,"values":{"population":974,"area":6440}},
-    {"id":"ku743","name":"Seinäjoki","aliases":[],"familiarity":3,"values":{"population":67283,"area":1432}},
-    {"id":"ku746","name":"Sievi","aliases":[],"familiarity":1,"values":{"population":4585,"area":786}},
-    {"id":"ku747","name":"Siikainen","aliases":["Siikais"],"familiarity":1,"values":{"population":1229,"area":463}},
-    {"id":"ku748","name":"Siikajoki","aliases":[],"familiarity":1,"values":{"population":4723,"area":1056}},
-    {"id":"ku791","name":"Siikalatva","aliases":[],"familiarity":1,"values":{"population":4861,"area":2173}},
-    {"id":"ku749","name":"Siilinjärvi","aliases":[],"familiarity":2,"values":{"population":21348,"area":401}},
-    {"id":"ku751","name":"Simo","aliases":[],"familiarity":1,"values":{"population":2701,"area":1446}},
-    {"id":"ku753","name":"Sipoo","aliases":["Sibbo"],"familiarity":2,"values":{"population":23006,"area":340}},
-    {"id":"ku755","name":"Siuntio","aliases":["Sjundeå"],"familiarity":1,"values":{"population":6192,"area":242}},
-    {"id":"ku758","name":"Sodankylä","aliases":[],"familiarity":1,"values":{"population":8095,"area":11704}},
-    {"id":"ku759","name":"Soini","aliases":[],"familiarity":1,"values":{"population":1772,"area":552}},
-    {"id":"ku761","name":"Somero","aliases":[],"familiarity":1,"values":{"population":8339,"area":668}},
-    {"id":"ku762","name":"Sonkajärvi","aliases":[],"familiarity":1,"values":{"population":3521,"area":1466}},
-    {"id":"ku765","name":"Sotkamo","aliases":[],"familiarity":2,"values":{"population":10161,"area":2649}},
-    {"id":"ku766","name":"Sottunga","aliases":[],"familiarity":1,"values":{"population":101,"area":28}},
-    {"id":"ku768","name":"Sulkava","aliases":[],"familiarity":1,"values":{"population":2310,"area":584}},
-    {"id":"ku771","name":"Sund","aliases":[],"familiarity":1,"values":{"population":1018,"area":108}},
-    {"id":"ku777","name":"Suomussalmi","aliases":[],"familiarity":1,"values":{"population":6957,"area":5270}},
-    {"id":"ku778","name":"Suonenjoki","aliases":[],"familiarity":1,"values":{"population":6549,"area":714}},
-    {"id":"ku781","name":"Sysmä","aliases":[],"familiarity":1,"values":{"population":3367,"area":667}},
-    {"id":"ku783","name":"Säkylä","aliases":[],"familiarity":1,"values":{"population":6221,"area":407}},
-    {"id":"ku831","name":"Taipalsaari","aliases":[],"familiarity":1,"values":{"population":4574,"area":345}},
-    {"id":"ku832","name":"Taivalkoski","aliases":[],"familiarity":1,"values":{"population":3555,"area":2438}},
-    {"id":"ku833","name":"Taivassalo","aliases":["Tövsala"],"familiarity":1,"values":{"population":1707,"area":142}},
-    {"id":"ku834","name":"Tammela","aliases":[],"familiarity":1,"values":{"population":5777,"area":641}},
-    {"id":"ku837","name":"Tampere","aliases":["Tammerfors"],"familiarity":3,"values":{"population":263337,"area":526}},
-    {"id":"ku844","name":"Tervo","aliases":[],"familiarity":1,"values":{"population":1388,"area":348}},
-    {"id":"ku845","name":"Tervola","aliases":[],"familiarity":1,"values":{"population":2837,"area":1560}},
-    {"id":"ku846","name":"Teuva","aliases":["Östermark"],"familiarity":1,"values":{"population":4574,"area":555}},
-    {"id":"ku848","name":"Tohmajärvi","aliases":[],"familiarity":1,"values":{"population":3869,"area":838}},
-    {"id":"ku849","name":"Toholampi","aliases":[],"familiarity":1,"values":{"population":2750,"area":609}},
-    {"id":"ku850","name":"Toivakka","aliases":[],"familiarity":1,"values":{"population":2307,"area":361}},
-    {"id":"ku851","name":"Tornio","aliases":["Torneå"],"familiarity":2,"values":{"population":20823,"area":1189}},
-    {"id":"ku853","name":"Turku","aliases":["Åbo"],"familiarity":3,"values":{"population":209633,"area":246}},
-    {"id":"ku857","name":"Tuusniemi","aliases":[],"familiarity":1,"values":{"population":2270,"area":543}},
-    {"id":"ku858","name":"Tuusula","aliases":["Tusby"],"familiarity":3,"values":{"population":42479,"area":220}},
-    {"id":"ku859","name":"Tyrnävä","aliases":[],"familiarity":1,"values":{"population":6470,"area":492}},
-    {"id":"ku886","name":"Ulvila","aliases":["Ulvsby"],"familiarity":2,"values":{"population":12339,"area":401}},
-    {"id":"ku887","name":"Urjala","aliases":[],"familiarity":1,"values":{"population":4440,"area":476}},
-    {"id":"ku889","name":"Utajärvi","aliases":[],"familiarity":1,"values":{"population":2399,"area":1669}},
-    {"id":"ku890","name":"Utsjoki","aliases":[],"familiarity":1,"values":{"population":1112,"area":5148}},
-    {"id":"ku892","name":"Uurainen","aliases":[],"familiarity":1,"values":{"population":3651,"area":348}},
-    {"id":"ku893","name":"Uusikaarlepyy","aliases":["Nykarleby"],"familiarity":1,"values":{"population":7391,"area":733}},
-    {"id":"ku895","name":"Uusikaupunki","aliases":["Nystad"],"familiarity":2,"values":{"population":14783,"area":504}},
-    {"id":"ku785","name":"Vaala","aliases":[],"familiarity":1,"values":{"population":2544,"area":1302}},
-    {"id":"ku905","name":"Vaasa","aliases":["Vasa"],"familiarity":3,"values":{"population":71209,"area":365}},
-    {"id":"ku908","name":"Valkeakoski","aliases":[],"familiarity":2,"values":{"population":20762,"area":272}},
-    {"id":"ku092","name":"Vantaa","aliases":["Vanda"],"familiarity":3,"values":{"population":252956,"area":238}},
-    {"id":"ku915","name":"Varkaus","aliases":[],"familiarity":2,"values":{"population":19433,"area":386}},
-    {"id":"ku918","name":"Vehmaa","aliases":["Vemo"],"familiarity":1,"values":{"population":2263,"area":189}},
-    {"id":"ku921","name":"Vesanto","aliases":[],"familiarity":1,"values":{"population":1787,"area":423}},
-    {"id":"ku922","name":"Vesilahti","aliases":[],"familiarity":1,"values":{"population":4532,"area":301}},
-    {"id":"ku924","name":"Veteli","aliases":["Vetil"],"familiarity":1,"values":{"population":2912,"area":503}},
-    {"id":"ku925","name":"Vieremä","aliases":[],"familiarity":1,"values":{"population":3295,"area":925}},
-    {"id":"ku927","name":"Vihti","aliases":["Vichtis"],"familiarity":2,"values":{"population":28852,"area":522}},
-    {"id":"ku931","name":"Viitasaari","aliases":[],"familiarity":1,"values":{"population":5695,"area":1249}},
-    {"id":"ku934","name":"Vimpeli","aliases":["Vindala"],"familiarity":1,"values":{"population":2554,"area":287}},
-    {"id":"ku935","name":"Virolahti","aliases":["Vederlax"],"familiarity":1,"values":{"population":2751,"area":373}},
-    {"id":"ku936","name":"Virrat","aliases":["Virdois"],"familiarity":1,"values":{"population":6126,"area":1163}},
-    {"id":"ku941","name":"Vårdö","aliases":[],"familiarity":1,"values":{"population":465,"area":102}},
-    {"id":"ku946","name":"Vöyri","aliases":["Vörå"],"familiarity":1,"values":{"population":6185,"area":782}},
-    {"id":"ku976","name":"Ylitornio","aliases":["Övertorneå"],"familiarity":1,"values":{"population":3673,"area":2031}},
-    {"id":"ku977","name":"Ylivieska","aliases":[],"familiarity":2,"values":{"population":15274,"area":570}},
-    {"id":"ku980","name":"Ylöjärvi","aliases":[],"familiarity":3,"values":{"population":33658,"area":1116}},
-    {"id":"ku981","name":"Ypäjä","aliases":[],"familiarity":1,"values":{"population":2186,"area":183}},
-    {"id":"ku989","name":"Ähtäri","aliases":["Etseri"],"familiarity":1,"values":{"population":5121,"area":806}},
-    {"id":"ku992","name":"Äänekoski","aliases":[],"familiarity":2,"values":{"population":17492,"area":885}}
+    {"id":"ku046","name":"Enonkoski","aliases":[],"also":["Enonkosken kunta"],"familiarity":1,"values":{"population":1273,"area":320}},
+    {"id":"ku047","name":"Enontekiö","aliases":["Enontekis"],"also":["Iänudâh","Enontekiön kunta","Eanodat","Enontekiö (Finland)"],"familiarity":1,"values":{"population":1769,"area":7969}},
+    {"id":"ku049","name":"Espoo","aliases":["Esbo"],"also":["Espoon kaupunki"],"familiarity":3,"values":{"population":325716,"area":313}},
+    {"id":"ku050","name":"Eura","aliases":[],"also":["Euran kunta"],"familiarity":2,"values":{"population":11005,"area":579}},
+    {"id":"ku051","name":"Eurajoki","aliases":["Euraåminne"],"also":["Eurajoen kunta"],"familiarity":1,"values":{"population":8920,"area":515}},
+    {"id":"ku052","name":"Evijärvi","aliases":[],"also":["Evijärven kunta"],"familiarity":1,"values":{"population":2267,"area":354}},
+    {"id":"ku060","name":"Finström","aliases":[],"also":["Finströmin kunta","Finström (kunta)"],"familiarity":1,"values":{"population":2625,"area":124}},
+    {"id":"ku061","name":"Forssa","aliases":[],"also":["Forssan kaupunki","Forssan kauppala","Forsa"],"familiarity":2,"values":{"population":16307,"area":249}},
+    {"id":"ku062","name":"Föglö","aliases":[],"also":["Föglön kunta","Föglö (kunta)","Fyghelde"],"familiarity":1,"values":{"population":512,"area":135}},
+    {"id":"ku065","name":"Geta","aliases":[],"also":["Getan kunta","Geta (kunta)","Geta, Åland"],"familiarity":1,"values":{"population":512,"area":85}},
+    {"id":"ku069","name":"Haapajärvi","aliases":[],"also":["Haapajärven kunta","Haapajärven kaupunki","Haapajärven kauppala"],"familiarity":1,"values":{"population":6441,"area":766}},
+    {"id":"ku071","name":"Haapavesi","aliases":[],"also":["Haapaveden kaupunki"],"familiarity":1,"values":{"population":6298,"area":1051}},
+    {"id":"ku072","name":"Hailuoto","aliases":["Karlö"],"also":["Hailuoto (kunta)","Hailuodon kunta","Carlö","Carlöö","Hailuoto (municipality)","Karelö"],"familiarity":1,"values":{"population":912,"area":206}},
+    {"id":"ku074","name":"Halsua","aliases":["Halso"],"also":["Halsuan kunta"],"familiarity":1,"values":{"population":975,"area":413}},
+    {"id":"ku075","name":"Hamina","aliases":["Fredrikshamn"],"also":["Ympyräkaupunki","Vehkalahden Uusikaupunki","Haminan kaupunki","Hamina (Finland)"],"familiarity":2,"values":{"population":19113,"area":611}},
+    {"id":"ku076","name":"Hammarland","aliases":[],"also":["Hammarlandin kunta","Hammarland (kunta)"],"familiarity":1,"values":{"population":1644,"area":139}},
+    {"id":"ku077","name":"Hankasalmi","aliases":[],"also":["Hankasalmen kunta"],"familiarity":1,"values":{"population":4436,"area":572}},
+    {"id":"ku078","name":"Hanko","aliases":["Hangö"],"also":["Hangon kaupunki","Hanko (Finland)"],"familiarity":1,"values":{"population":7620,"area":118}},
+    {"id":"ku079","name":"Harjavalta","aliases":[],"also":["Harjavallan kunta","Harjavallan kaupunki","Harjavallan kauppala"],"familiarity":1,"values":{"population":6565,"area":123}},
+    {"id":"ku081","name":"Hartola","aliases":["Gustav Adolfs"],"also":["Hartolan kunta"],"familiarity":1,"values":{"population":2401,"area":543}},
+    {"id":"ku082","name":"Hattula","aliases":[],"also":["Hattulan kunta"],"familiarity":2,"values":{"population":9346,"area":358}},
+    {"id":"ku086","name":"Hausjärvi","aliases":[],"also":["Hausjärven kunta"],"familiarity":1,"values":{"population":7862,"area":390}},
+    {"id":"ku111","name":"Heinola","aliases":[],"also":["Heinolan kaupunki"],"familiarity":2,"values":{"population":17694,"area":676}},
+    {"id":"ku090","name":"Heinävesi","aliases":[],"also":["Heinäveden kunta"],"familiarity":1,"values":{"population":2888,"area":1030}},
+    {"id":"ku091","name":"Helsinki","aliases":["Helsingfors","Hesa","Stadi"],"also":["Helsingin kaupunki","Hki","Helsingia"],"familiarity":3,"values":{"population":694392,"area":215}},
+    {"id":"ku097","name":"Hirvensalmi","aliases":[],"also":["Hirvensalmen kunta"],"familiarity":1,"values":{"population":2023,"area":465}},
+    {"id":"ku098","name":"Hollola","aliases":[],"also":["Hollolan kunta"],"familiarity":2,"values":{"population":22775,"area":652}},
+    {"id":"ku102","name":"Huittinen","aliases":["Vittis"],"also":["Huittinen (kunta)","Huittinen (kaupunki)","Suur-Huittinen","Hvittis","Huittisten kaupunki","Huittisten kunta"],"familiarity":2,"values":{"population":9546,"area":533}},
+    {"id":"ku103","name":"Humppila","aliases":[],"also":["Humppilan kunta"],"familiarity":1,"values":{"population":2074,"area":148}},
+    {"id":"ku105","name":"Hyrynsalmi","aliases":[],"also":["Hyrynsalmen kunta"],"familiarity":1,"values":{"population":1984,"area":1422}},
+    {"id":"ku106","name":"Hyvinkää","aliases":["Hyvinge"],"also":["Hyvinkään kunta","Hyvinkään kaupunki","Hyvinkään kauppala"],"familiarity":3,"values":{"population":47015,"area":323}},
+    {"id":"ku108","name":"Hämeenkyrö","aliases":["Tavastkyro"],"also":["Hämeenkyrön kunta"],"familiarity":2,"values":{"population":10249,"area":464}},
+    {"id":"ku109","name":"Hämeenlinna","aliases":["Tavastehus"],"also":["Hämeenlinnan kaupunki"],"familiarity":3,"values":{"population":68614,"area":1786}},
+    {"id":"ku139","name":"Ii","aliases":["Ijo"],"also":["Iin kunta","Ii (kunta)","Ii (municipality)","Ii, Finland"],"familiarity":2,"values":{"population":9755,"area":1616}},
+    {"id":"ku140","name":"Iisalmi","aliases":["Idensalmi"],"also":["Iisalmen kaupunki"],"familiarity":2,"values":{"population":20205,"area":763}},
+    {"id":"ku142","name":"Iitti","aliases":["Itis"],"also":["Iitin kunta"],"familiarity":1,"values":{"population":6329,"area":590}},
+    {"id":"ku143","name":"Ikaalinen","aliases":["Ikalis"],"also":["Ikaalisten kaupunki","Ikaalisten kauppala"],"familiarity":1,"values":{"population":6704,"area":750}},
+    {"id":"ku145","name":"Ilmajoki","aliases":["Ilmola"],"also":["Ilmajoen kunta"],"familiarity":2,"values":{"population":12405,"area":577}},
+    {"id":"ku146","name":"Ilomantsi","aliases":["Ilomants"],"also":["Ilomantsin kunta"],"familiarity":1,"values":{"population":4293,"area":2763}},
+    {"id":"ku153","name":"Imatra","aliases":[],"also":["Imatran kaupunki","Imatran kauppala"],"familiarity":2,"values":{"population":24345,"area":155}},
+    {"id":"ku148","name":"Inari","aliases":["Enare"],"also":["Inari (kunta)","Inarin kunta","Anar","Aanar","Aanaar"],"familiarity":1,"values":{"population":7244,"area":15102}},
+    {"id":"ku149","name":"Inkoo","aliases":["Ingå"],"also":["Inkoon kunta"],"familiarity":1,"values":{"population":5391,"area":351}},
+    {"id":"ku151","name":"Isojoki","aliases":["Storå"],"also":["Isojoen kunta"],"familiarity":1,"values":{"population":1771,"area":642}},
+    {"id":"ku152","name":"Isokyrö","aliases":["Storkyro"],"also":["Isokyrö (kunta)","Isonkyrön kunta","Isokyrön kunta"],"familiarity":1,"values":{"population":4261,"area":354}},
+    {"id":"ku165","name":"Janakkala","aliases":[],"also":["Janakkalan kunta"],"familiarity":2,"values":{"population":15867,"area":548}},
+    {"id":"ku167","name":"Joensuu","aliases":[],"also":["Joensuun kaupunki"],"familiarity":3,"values":{"population":79129,"area":2382}},
+    {"id":"ku169","name":"Jokioinen","aliases":["Jockis"],"also":["Jokioisten kunta"],"familiarity":1,"values":{"population":4795,"area":180}},
+    {"id":"ku170","name":"Jomala","aliases":[],"also":["Jomalan kunta","Jomala (kunta)"],"familiarity":1,"values":{"population":5817,"area":143}},
+    {"id":"ku171","name":"Joroinen","aliases":["Jorois"],"also":["Joroisten kunta"],"familiarity":1,"values":{"population":4494,"area":575}},
+    {"id":"ku172","name":"Joutsa","aliases":[],"also":["Joutsan kunta"],"familiarity":1,"values":{"population":4079,"area":867}},
+    {"id":"ku176","name":"Juuka","aliases":["Juga"],"also":["Juuan kunta"],"familiarity":1,"values":{"population":4059,"area":1502}},
+    {"id":"ku177","name":"Juupajoki","aliases":[],"also":["Juupajoen kunta"],"familiarity":1,"values":{"population":1663,"area":258}},
+    {"id":"ku178","name":"Juva","aliases":[],"also":["Juvan kunta"],"familiarity":1,"values":{"population":5569,"area":1164}},
+    {"id":"ku179","name":"Jyväskylä","aliases":["Jyväs"],"also":["Jyväskylän kaupunki","Jkl"],"familiarity":3,"values":{"population":149895,"area":1171}},
+    {"id":"ku181","name":"Jämijärvi","aliases":[],"also":["Jämijärvi (kunta)","Jämijärven kunta"],"familiarity":1,"values":{"population":1663,"area":215}},
+    {"id":"ku182","name":"Jämsä","aliases":[],"also":["Jämsän kunta","Jämsän kaupunki","Jämsän kauppala"],"familiarity":2,"values":{"population":19020,"area":1571}},
+    {"id":"ku186","name":"Järvenpää","aliases":["Träskända"],"also":["Järvenpään kaupunki","Järvenpään kauppala"],"familiarity":3,"values":{"population":46944,"area":38}},
+    {"id":"ku202","name":"Kaarina","aliases":["S:t Karins"],"also":["Sankt Karins","Kaarinan kunta","Kaarinan kaupunki","Kaarina (kunta)","Kaarina (kaupunki)"],"familiarity":3,"values":{"population":36675,"area":151}},
+    {"id":"ku204","name":"Kaavi","aliases":[],"also":["Kaavin kunta"],"familiarity":1,"values":{"population":2547,"area":674}},
+    {"id":"ku205","name":"Kajaani","aliases":["Kajana"],"also":["Kajaanin kaupunki"],"familiarity":3,"values":{"population":36370,"area":1835}},
+    {"id":"ku208","name":"Kalajoki","aliases":[],"also":["Kalajoki (kunta)","Kalajoki (kaupunki)","Kalajoen kunta","Kalajoen kaupunki"],"familiarity":2,"values":{"population":12155,"area":923}},
+    {"id":"ku211","name":"Kangasala","aliases":[],"also":["Kangasalan kunta","Kangasalan kaupunki"],"familiarity":3,"values":{"population":34379,"area":658}},
+    {"id":"ku213","name":"Kangasniemi","aliases":[],"also":["Kangasniemen kunta"],"familiarity":1,"values":{"population":4952,"area":1069}},
+    {"id":"ku214","name":"Kankaanpää","aliases":[],"also":["Kankaanpään kunta","Kankaanpään kaupunki","Kankaanpään kauppala","Kankaanpää (kunta)","Kankaanpää (kaupunki)"],"familiarity":2,"values":{"population":12508,"area":1021}},
+    {"id":"ku216","name":"Kannonkoski","aliases":[],"also":["Kannonkosken kunta"],"familiarity":1,"values":{"population":1137,"area":445}},
+    {"id":"ku217","name":"Kannus","aliases":[],"also":["Kannuksen kunta","Kannuksen kaupunki"],"familiarity":1,"values":{"population":5246,"area":468}},
+    {"id":"ku218","name":"Karijoki","aliases":["Bötom"],"also":["Karijoen kunta"],"familiarity":1,"values":{"population":1134,"area":186}},
+    {"id":"ku224","name":"Karkkila","aliases":["Högfors"],"also":["Karkkilan kaupunki"],"familiarity":1,"values":{"population":8274,"area":242}},
+    {"id":"ku226","name":"Karstula","aliases":[],"also":["Karstulan kunta"],"familiarity":1,"values":{"population":3514,"area":887}},
+    {"id":"ku230","name":"Karvia","aliases":[],"also":["Karvian kunta"],"familiarity":1,"values":{"population":2133,"area":502}},
+    {"id":"ku231","name":"Kaskinen","aliases":["Kaskö"],"also":["Kyperäsaari","Kaskisten kaupunki","Kaskisöyen","Kaskisöö","Kaskin","Casköö"],"familiarity":1,"values":{"population":1248,"area":11}},
+    {"id":"ku232","name":"Kauhajoki","aliases":[],"also":["Kauhajoki (kunta)","Kauhajoki (kaupunki)","Kauhajoen kunta","Kauhajoen kaupunki"],"familiarity":2,"values":{"population":12429,"area":1299}},
+    {"id":"ku233","name":"Kauhava","aliases":[],"also":["Kauhavan kunta","Kauhavan kaupunki"],"familiarity":2,"values":{"population":14909,"area":1314}},
+    {"id":"ku235","name":"Kauniainen","aliases":["Grankulla"],"also":["Kauniaisten kaupunki","Grani"],"familiarity":2,"values":{"population":10318,"area":6}},
+    {"id":"ku236","name":"Kaustinen","aliases":["Kaustby"],"also":["Kaustinen (kunta)","Kaustisen kunta"],"familiarity":1,"values":{"population":4074,"area":354}},
+    {"id":"ku239","name":"Keitele","aliases":[],"also":["Keitele (kunta)","Keiteleen kunta"],"familiarity":1,"values":{"population":1922,"area":483}},
+    {"id":"ku240","name":"Kemi","aliases":[],"also":["Kemin kaupunki"],"familiarity":2,"values":{"population":19339,"area":96}},
+    {"id":"ku320","name":"Kemijärvi","aliases":[],"also":["Kemiträsk","Kemijärven kaupunki","Giemajávri"],"familiarity":1,"values":{"population":6919,"area":3504}},
+    {"id":"ku241","name":"Keminmaa","aliases":[],"also":["Keminmaan kunta","Kemin maalaiskunta","Kemi Rural Municipality"],"familiarity":1,"values":{"population":7576,"area":627}},
+    {"id":"ku322","name":"Kemiönsaari","aliases":["Kimitoön"],"also":["Kimitoöns kommun","Kemiönsaaren kunta"],"familiarity":1,"values":{"population":6340,"area":687}},
+    {"id":"ku244","name":"Kempele","aliases":[],"also":["Kempeleen kunta"],"familiarity":2,"values":{"population":19702,"area":110}},
+    {"id":"ku245","name":"Kerava","aliases":["Kervo"],"also":["Keravan kaupunki","Keravan kauppala"],"familiarity":3,"values":{"population":38767,"area":31}},
+    {"id":"ku249","name":"Keuruu","aliases":["Keuru"],"also":["Keuruun kunta","Keuruun kaupunki"],"familiarity":2,"values":{"population":9014,"area":1258}},
+    {"id":"ku250","name":"Kihniö","aliases":[],"also":["Kihniön kunta"],"familiarity":1,"values":{"population":1670,"area":357}},
+    {"id":"ku256","name":"Kinnula","aliases":[],"also":["Kinnulan kunta"],"familiarity":1,"values":{"population":1472,"area":460}},
+    {"id":"ku257","name":"Kirkkonummi","aliases":["Kyrkslätt"],"also":["Kirkkonummen kunta","Pilvijärvi"],"familiarity":3,"values":{"population":41725,"area":367}},
+    {"id":"ku260","name":"Kitee","aliases":["Kides"],"also":["Kiteen kunta","Kiteen kaupunki"],"familiarity":2,"values":{"population":9397,"area":1254}},
+    {"id":"ku261","name":"Kittilä","aliases":[],"also":["Kittilän kunta","Kittâl","Gihttel","Kittilä (Finland)"],"familiarity":1,"values":{"population":6973,"area":8095}},
+    {"id":"ku263","name":"Kiuruvesi","aliases":[],"also":["Kiuruveden kunta","Kiuruveden kaupunki"],"familiarity":1,"values":{"population":7255,"area":1328}},
+    {"id":"ku265","name":"Kivijärvi","aliases":[],"also":["Kivijärven kunta"],"familiarity":1,"values":{"population":1001,"area":484}},
+    {"id":"ku271","name":"Kokemäki","aliases":["Kumo"],"also":["Kokemäen kauppala","Kokemäen kunta","Kokemäen kaupunki"],"familiarity":1,"values":{"population":6583,"area":481}},
+    {"id":"ku272","name":"Kokkola","aliases":["Karleby"],"also":["Vanhakaarlepyy","Kokkolan kaupunki","Gamla Carleby","Gamlakarleby"],"familiarity":3,"values":{"population":48338,"area":1446}},
+    {"id":"ku273","name":"Kolari","aliases":[],"also":["Kolarin kunta","Kolari (Finland)"],"familiarity":1,"values":{"population":4001,"area":2559}},
+    {"id":"ku275","name":"Konnevesi","aliases":[],"also":["Konnevesi (kunta)","Konneveden kunta"],"familiarity":1,"values":{"population":2404,"area":513}},
+    {"id":"ku276","name":"Kontiolahti","aliases":["Kontiolax"],"also":["Kontiolahden kunta"],"familiarity":2,"values":{"population":15060,"area":800}},
+    {"id":"ku280","name":"Korsnäs","aliases":[],"also":["Korsnäsin kunta"],"familiarity":1,"values":{"population":1984,"area":236}},
+    {"id":"ku284","name":"Koski Tl","aliases":["Koskis","Koski"],"also":["Turun läänin koski","Turun läänin Kosken kunta","Tl. Koski","Tl. Kosken kunta","Koski Tl:n kunta","Kosken Tl kunta"],"familiarity":1,"values":{"population":2144,"area":192}},
+    {"id":"ku285","name":"Kotka","aliases":[],"also":["Kotkan kaupunki"],"familiarity":3,"values":{"population":50029,"area":272}},
+    {"id":"ku286","name":"Kouvola","aliases":[],"also":["Kouvolan kaupunki","Kouvolan kauppala"],"familiarity":3,"values":{"population":77625,"area":2559}},
+    {"id":"ku287","name":"Kristiinankaupunki","aliases":["Kristinestad"],"also":["Kristiina","Kristiinankaupungin kaupunki"],"familiarity":1,"values":{"population":6113,"area":683}},
+    {"id":"ku288","name":"Kruunupyy","aliases":["Kronoby"],"also":["Kruunupyyn pitäjä","Kruunupyyn kunta","Kruununkylä","Kruunupyy (kunta)"],"familiarity":1,"values":{"population":6268,"area":713}},
+    {"id":"ku290","name":"Kuhmo","aliases":[],"also":["Kuhmoniemi","Kuhmoniemen kunta","Kuhmon kunta","Kuhmon kaupunki"],"familiarity":1,"values":{"population":7300,"area":4808}},
+    {"id":"ku291","name":"Kuhmoinen","aliases":["Kuhmois"],"also":["Kuhmoisten kunta"],"familiarity":1,"values":{"population":1979,"area":661}},
+    {"id":"ku295","name":"Kumlinge","aliases":[],"also":["Kumlingin kunta","Kumlingen kunta","Kumlinge (kunta)","Kumlinki"],"familiarity":1,"values":{"population":271,"area":99}},
+    {"id":"ku297","name":"Kuopio","aliases":[],"also":["Kuopion kaupunki","Kpo"],"familiarity":3,"values":{"population":126572,"area":3242}},
+    {"id":"ku300","name":"Kuortane","aliases":[],"also":["Kuortaneen kunta"],"familiarity":1,"values":{"population":3306,"area":462}},
+    {"id":"ku301","name":"Kurikka","aliases":[],"also":["Kurikan kunta","Kurikan kaupunki"],"familiarity":2,"values":{"population":19441,"area":1725}},
+    {"id":"ku304","name":"Kustavi","aliases":["Gustavs"],"also":["Kustavin kunta"],"familiarity":1,"values":{"population":972,"area":167}},
+    {"id":"ku305","name":"Kuusamo","aliases":[],"also":["Kuusamon kunta","Kuusamon kaupunki","Guossán"],"familiarity":2,"values":{"population":14800,"area":4979}},
+    {"id":"ku312","name":"Kyyjärvi","aliases":[],"also":["Kyyjärven kunta"],"familiarity":1,"values":{"population":1129,"area":448}},
+    {"id":"ku316","name":"Kärkölä","aliases":[],"also":["Kärkölän kunta"],"familiarity":1,"values":{"population":4052,"area":257}},
+    {"id":"ku317","name":"Kärsämäki","aliases":[],"also":["Kärsämäki (kunta)","Kärsämäen kunta","Kärsämä"],"familiarity":1,"values":{"population":2324,"area":698}},
+    {"id":"ku318","name":"Kökar","aliases":[],"also":["Kökarin kunta","Kökar (kunta)"],"familiarity":1,"values":{"population":211,"area":64}},
+    {"id":"ku398","name":"Lahti","aliases":["Lahtis"],"also":["Lahden kaupunki"],"familiarity":3,"values":{"population":121832,"area":460}},
+    {"id":"ku399","name":"Laihia","aliases":["Laihela"],"also":["Laihian kunta"],"familiarity":1,"values":{"population":7534,"area":505}},
+    {"id":"ku400","name":"Laitila","aliases":["Letala"],"also":["Laitilan kunta","Laitilan kaupunki"],"familiarity":1,"values":{"population":8400,"area":532}},
+    {"id":"ku407","name":"Lapinjärvi","aliases":["Lappträsk"],"also":["Lapinjärvi (kunta)","Lapinjärven kunta","Lapinjärvi (municipality)"],"familiarity":1,"values":{"population":2430,"area":330}},
+    {"id":"ku402","name":"Lapinlahti","aliases":[],"also":["Lapinlax","Lapinlahden kunta"],"familiarity":1,"values":{"population":8803,"area":1097}},
+    {"id":"ku403","name":"Lappajärvi","aliases":[],"also":["Lappajärvi (kunta)","Lappajärven kunta","Lappajärvi municipality"],"familiarity":1,"values":{"population":2704,"area":421}},
+    {"id":"ku405","name":"Lappeenranta","aliases":["Villmanstrand"],"also":["Lappeenrannan kaupunki","Lappstrand"],"familiarity":3,"values":{"population":73241,"area":1434}},
+    {"id":"ku408","name":"Lapua","aliases":["Lappo"],"also":["Lapuan kunta","Lapuan kaupunki","Lapuan kauppala"],"familiarity":2,"values":{"population":13927,"area":737}},
+    {"id":"ku410","name":"Laukaa","aliases":["Laukas"],"also":["Laukaan kunta"],"familiarity":2,"values":{"population":18808,"area":648}},
+    {"id":"ku416","name":"Lemi","aliases":[],"also":["Lemin kunta","Klemis"],"familiarity":1,"values":{"population":2878,"area":218}},
+    {"id":"ku417","name":"Lemland","aliases":[],"also":["Lemland (kunta)","Lemlanti","Lemlannin kunta","Lemlandin kunta"],"familiarity":1,"values":{"population":2139,"area":113}},
+    {"id":"ku418","name":"Lempäälä","aliases":[],"also":["Lempäälän kunta","Lembois"],"familiarity":2,"values":{"population":25041,"area":268}},
+    {"id":"ku420","name":"Leppävirta","aliases":[],"also":["Leppävirran kunta"],"familiarity":1,"values":{"population":8924,"area":1136}},
+    {"id":"ku421","name":"Lestijärvi","aliases":[],"also":["Lestijärven kunta"],"familiarity":1,"values":{"population":656,"area":480}},
+    {"id":"ku422","name":"Lieksa","aliases":[],"also":["Lieksan kaupunki","Lieksan kauppala"],"familiarity":2,"values":{"population":9846,"area":3418}},
+    {"id":"ku423","name":"Lieto","aliases":["Lundo"],"also":["Liedon kunta","Liedon kaupunki"],"familiarity":2,"values":{"population":20732,"area":301}},
+    {"id":"ku425","name":"Liminka","aliases":["Limingo"],"also":["Limingan kunta"],"familiarity":2,"values":{"population":10116,"area":637}},
+    {"id":"ku426","name":"Liperi","aliases":["Libelits"],"also":["Liperin kunta"],"familiarity":2,"values":{"population":11980,"area":728}},
+    {"id":"ku444","name":"Lohja","aliases":["Lojo"],"also":["Lohjan kaupunki","Lohjan kauppala"],"familiarity":3,"values":{"population":45435,"area":940}},
+    {"id":"ku430","name":"Loimaa","aliases":[],"also":["Loimaan kaupunki","Loimaan kauppala","Loimijoki"],"familiarity":2,"values":{"population":15124,"area":848}},
+    {"id":"ku433","name":"Loppi","aliases":[],"also":["Lopen kunta","Loppis"],"familiarity":1,"values":{"population":7574,"area":598}},
+    {"id":"ku434","name":"Loviisa","aliases":["Lovisa"],"also":["Loviisan kaupunki"],"familiarity":2,"values":{"population":14196,"area":820}},
+    {"id":"ku435","name":"Luhanka","aliases":[],"also":["Luhangan kunta"],"familiarity":1,"values":{"population":695,"area":215}},
+    {"id":"ku436","name":"Lumijoki","aliases":[],"also":["Lumijoki (kunta)","Lumijoen kunta"],"familiarity":1,"values":{"population":2018,"area":214}},
+    {"id":"ku438","name":"Lumparland","aliases":[],"also":["Lumparlannin kunta","Lumparlandin kunta","Lumparland (kunta)","Lumparlanti"],"familiarity":1,"values":{"population":371,"area":36}},
+    {"id":"ku440","name":"Luoto","aliases":["Larsmo"],"also":["Luoto (kunta)","Larsmon kunta","Luodon kunta"],"familiarity":1,"values":{"population":5955,"area":143}},
+    {"id":"ku441","name":"Luumäki","aliases":[],"also":["Luumäen kunta"],"familiarity":1,"values":{"population":4304,"area":750}},
+    {"id":"ku475","name":"Maalahti","aliases":["Malax"],"also":["Maalahti (kunta)","Maalahden kunta"],"familiarity":1,"values":{"population":5392,"area":522}},
+    {"id":"ku478","name":"Maarianhamina","aliases":["Mariehamn","Marianhamina"],"also":["Maarianhaminan kaupunki","Mariehamn (Finland)"],"familiarity":2,"values":{"population":11957,"area":12}},
+    {"id":"ku480","name":"Marttila","aliases":["S:t Mårtens"],"also":["Marttila (kunta)","Marttilan kunta"],"familiarity":1,"values":{"population":1890,"area":195}},
+    {"id":"ku481","name":"Masku","aliases":[],"also":["Masku (kunta)","Maskun kunta","Masko","Maskun"],"familiarity":2,"values":{"population":9612,"area":175}},
+    {"id":"ku483","name":"Merijärvi","aliases":[],"also":["Merijärven kunta"],"familiarity":1,"values":{"population":1031,"area":230}},
+    {"id":"ku484","name":"Merikarvia","aliases":["Sastmola"],"also":["Merikarvian kunta"],"familiarity":1,"values":{"population":2834,"area":446}},
+    {"id":"ku489","name":"Miehikkälä","aliases":[],"also":["Miehikkälän kunta"],"familiarity":1,"values":{"population":1664,"area":423}},
+    {"id":"ku491","name":"Mikkeli","aliases":["S:t Michel"],"also":["Vatila","Mikkelin kaupunki"],"familiarity":3,"values":{"population":51551,"area":2548}},
+    {"id":"ku494","name":"Muhos","aliases":[],"also":["Muhoksen kunta"],"familiarity":1,"values":{"population":8767,"area":785}},
+    {"id":"ku495","name":"Multia","aliases":[],"also":["Multian kunta","Muldia"],"familiarity":1,"values":{"population":1386,"area":733}},
+    {"id":"ku498","name":"Muonio","aliases":[],"also":["Muonionniskan kunta","Muonionniska","Muonion kunta","Muoná"],"familiarity":1,"values":{"population":2323,"area":1904}},
+    {"id":"ku499","name":"Mustasaari","aliases":["Korsholm"],"also":["Mustasaaren kunta"],"familiarity":2,"values":{"population":19792,"area":850}},
+    {"id":"ku500","name":"Muurame","aliases":[],"also":["Muuramen kunta"],"familiarity":2,"values":{"population":10646,"area":144}},
+    {"id":"ku503","name":"Mynämäki","aliases":["Virmo"],"also":["Mynämäen kunta"],"familiarity":1,"values":{"population":7424,"area":520}},
+    {"id":"ku504","name":"Myrskylä","aliases":["Mörskom"],"also":["Myrskylän kunta"],"familiarity":1,"values":{"population":1692,"area":200}},
+    {"id":"ku505","name":"Mäntsälä","aliases":[],"also":["Mäntsälän kunta"],"familiarity":2,"values":{"population":20861,"area":581}},
+    {"id":"ku508","name":"Mänttä-Vilppula","aliases":[],"also":["Mänttä-Vilppulan kaupunki","Mänttä-Filpula"],"familiarity":2,"values":{"population":9109,"area":535}},
+    {"id":"ku507","name":"Mäntyharju","aliases":[],"also":["Mäntyharjun kunta"],"familiarity":1,"values":{"population":7034,"area":1356}},
+    {"id":"ku529","name":"Naantali","aliases":["Nådendal"],"also":["Naantalin kaupunki"],"familiarity":2,"values":{"population":20390,"area":313}},
+    {"id":"ku531","name":"Nakkila","aliases":[],"also":["Nakkilan kunta","Nackeby","Matomäenkulma"],"familiarity":1,"values":{"population":4890,"area":183}},
+    {"id":"ku535","name":"Nivala","aliases":[],"also":["Suomen Teksas","Nivalan kunta","Nivalan kaupunki","Pidisjärvi","Texas of Finland"],"familiarity":2,"values":{"population":10300,"area":527}},
+    {"id":"ku536","name":"Nokia","aliases":[],"also":["Nokian kaupunki","Nokian kauppala"],"familiarity":3,"values":{"population":36571,"area":288}},
+    {"id":"ku538","name":"Nousiainen","aliases":["Nousis"],"also":["Nousiaisten kunta"],"familiarity":1,"values":{"population":4667,"area":199}},
+    {"id":"ku541","name":"Nurmes","aliases":[],"also":["Nurmeksen kaupunki","Nurmeksen kauppala"],"familiarity":1,"values":{"population":8760,"area":2402}},
+    {"id":"ku543","name":"Nurmijärvi","aliases":[],"also":["Nurmijärven kunta"],"familiarity":3,"values":{"population":45333,"area":362}},
+    {"id":"ku545","name":"Närpiö","aliases":["Närpes"],"also":["Närpiön kunta","Närpiön kaupunki"],"familiarity":2,"values":{"population":9538,"area":978}},
+    {"id":"ku560","name":"Orimattila","aliases":[],"also":["Orimattilan kunta","Orimattilan kaupunki"],"familiarity":2,"values":{"population":15575,"area":785}},
+    {"id":"ku561","name":"Oripää","aliases":[],"also":["Oripään kunta"],"familiarity":1,"values":{"population":1264,"area":118}},
+    {"id":"ku562","name":"Orivesi","aliases":[],"also":["Oriveden kunta","Oriveden kaupunki","Orihvesi"],"familiarity":1,"values":{"population":8858,"area":800}},
+    {"id":"ku563","name":"Oulainen","aliases":[],"also":["Oulaisten kunta","Oulaisten kaupunki"],"familiarity":1,"values":{"population":6832,"area":587}},
+    {"id":"ku564","name":"Oulu","aliases":["Uleåborg"],"also":["Oulun kaupunki","Uloa"],"familiarity":3,"values":{"population":217469,"area":2972}},
+    {"id":"ku309","name":"Outokumpu","aliases":[],"also":["Outokummun kaupunki","Outokummun kauppala","Kuusjärven kunta","Kuusjärvi"],"familiarity":1,"values":{"population":6365,"area":446}},
+    {"id":"ku576","name":"Padasjoki","aliases":[],"also":["Padasjoen kunta","Padasjoen kunnanvaltuusto"],"familiarity":1,"values":{"population":2656,"area":523}},
+    {"id":"ku577","name":"Paimio","aliases":["Pemar"],"also":["Paimion kunta","Paimion kaupunki"],"familiarity":2,"values":{"population":11284,"area":239}},
+    {"id":"ku578","name":"Paltamo","aliases":[],"also":["Paltamon kunta","Paldamo"],"familiarity":1,"values":{"population":2941,"area":919}},
+    {"id":"ku445","name":"Parainen","aliases":["Pargas"],"also":["Pargas stad","Paraisten kaupunki","Merikruunu","Länsi-Turunmaan kaupunki"],"familiarity":2,"values":{"population":14712,"area":885}},
+    {"id":"ku580","name":"Parikkala","aliases":[],"also":["Parikkalan kunta"],"familiarity":1,"values":{"population":4235,"area":592}},
+    {"id":"ku581","name":"Parkano","aliases":[],"also":["Parkanon kunta","Parkanon kaupunki"],"familiarity":1,"values":{"population":6011,"area":853}},
+    {"id":"ku599","name":"Pedersören kunta","aliases":["Pedersöre"],"also":["Pietarsaaren maalaiskunta"],"familiarity":2,"values":{"population":11289,"area":794}},
+    {"id":"ku583","name":"Pelkosenniemi","aliases":[],"also":["Pelkosenniemen kunta"],"familiarity":1,"values":{"population":932,"area":1836}},
+    {"id":"ku854","name":"Pello","aliases":[],"also":["Turtolan kunta","Pellon kunta","Turtola"],"familiarity":1,"values":{"population":3146,"area":1738}},
+    {"id":"ku584","name":"Perho","aliases":[],"also":["Perhon kunta","Perho (kunta)"],"familiarity":1,"values":{"population":2547,"area":748}},
+    {"id":"ku592","name":"Petäjävesi","aliases":[],"also":["Petäjävesi (kunta)","Petäjäveden kunta"],"familiarity":1,"values":{"population":3511,"area":456}},
+    {"id":"ku593","name":"Pieksämäki","aliases":[],"also":["Pieksämän kauppala","Pieksämäen kaupunki","Pieksämäen kauppala"],"familiarity":2,"values":{"population":17124,"area":1569}},
+    {"id":"ku595","name":"Pielavesi","aliases":[],"also":["Pielavesi (kunta)","Pielaveden kunta"],"familiarity":1,"values":{"population":3873,"area":1153}},
+    {"id":"ku598","name":"Pietarsaari","aliases":["Jakobstad"],"also":["Pietarsaaren kaupunki","Jakobstad (Finland)"],"familiarity":2,"values":{"population":19657,"area":88}},
+    {"id":"ku601","name":"Pihtipudas","aliases":[],"also":["Pihtiputaan kunta"],"familiarity":1,"values":{"population":3676,"area":1075}},
+    {"id":"ku604","name":"Pirkkala","aliases":["Birkala"],"also":["Pirkkalan kunta","Etelä-Pirkkala"],"familiarity":2,"values":{"population":21373,"area":81}},
+    {"id":"ku607","name":"Polvijärvi","aliases":[],"also":["Polvijärven kunta"],"familiarity":1,"values":{"population":3942,"area":805}},
+    {"id":"ku608","name":"Pomarkku","aliases":["Påmark"],"also":["Pomarkun kunta"],"familiarity":1,"values":{"population":1893,"area":302}},
+    {"id":"ku609","name":"Pori","aliases":["Björneborg"],"also":["Porin kaupunki"],"familiarity":3,"values":{"population":83010,"area":1157}},
+    {"id":"ku611","name":"Pornainen","aliases":["Borgnäs"],"also":["Porneesi","Pornaisten kunta","Jokilääni","Kirveskoski"],"familiarity":1,"values":{"population":4919,"area":147}},
+    {"id":"ku638","name":"Porvoo","aliases":["Borgå"],"also":["Porvoon kaupunki"],"familiarity":3,"values":{"population":51863,"area":656}},
+    {"id":"ku614","name":"Posio","aliases":[],"also":["Posion kunta"],"familiarity":1,"values":{"population":2826,"area":3039}},
+    {"id":"ku615","name":"Pudasjärvi","aliases":[],"also":["Pudasjärven kunta","Pudasjärven kaupunki"],"familiarity":1,"values":{"population":7168,"area":5639}},
+    {"id":"ku616","name":"Pukkila","aliases":[],"also":["Pukkilan kunta","Buckila"],"familiarity":1,"values":{"population":1720,"area":145}},
+    {"id":"ku619","name":"Punkalaidun","aliases":[],"also":["Punkalaitumen kunta","Pungalaitio"],"familiarity":1,"values":{"population":2546,"area":361}},
+    {"id":"ku620","name":"Puolanka","aliases":[],"also":["Puolangan kunta","Puolango"],"familiarity":1,"values":{"population":2322,"area":2461}},
+    {"id":"ku623","name":"Puumala","aliases":[],"also":["Puumalan kunta"],"familiarity":1,"values":{"population":2081,"area":794}},
+    {"id":"ku624","name":"Pyhtää","aliases":["Pyttis"],"also":["Pyhtään kunta"],"familiarity":1,"values":{"population":5016,"area":325}},
+    {"id":"ku625","name":"Pyhäjoki","aliases":[],"also":["Pyhäjoki (kunta)","Pyhäjoen kunta","Pyhäjoki (Finland)"],"familiarity":1,"values":{"population":2938,"area":545}},
+    {"id":"ku626","name":"Pyhäjärvi","aliases":[],"also":["Pyhäsalmen kaupunki","Pyhäjärvi (Oulun lääni)","Pyhäjärvi (kunta)","Pyhäjärvi (kaupunki)","Pyhäjärven Ol kunta","Pyhäjärven kunta (Oulun lääni)","Pyhäjärven kaupunki","Oulun läänin Pyhäjärvi","Oulun läänin Pyhäjärven kunta","Ol. Pyhäjärvi","Ol. Pyhäjärven kunta","Pyhäjärven kunta","Pyhäjärvi (city)","Pyhäjärvi (municipality)","Pyhäjärvi (town)"],"familiarity":1,"values":{"population":4551,"area":1311}},
+    {"id":"ku630","name":"Pyhäntä","aliases":[],"also":["Pyhännän kunta"],"familiarity":1,"values":{"population":1678,"area":810}},
+    {"id":"ku631","name":"Pyhäranta","aliases":[],"also":["Pyhäranta (kunta)","Pyhärannan kunta","Pyhämaan Rohdainen"],"familiarity":1,"values":{"population":1892,"area":144}},
+    {"id":"ku635","name":"Pälkäne","aliases":[],"also":["Pälkäneen kunta"],"familiarity":1,"values":{"population":6146,"area":561}},
+    {"id":"ku636","name":"Pöytyä","aliases":[],"also":["Pöytyän kunta","Pöytis"],"familiarity":1,"values":{"population":7903,"area":750}},
+    {"id":"ku678","name":"Raahe","aliases":["Brahestad"],"also":["Raahen kaupunki"],"familiarity":2,"values":{"population":23413,"area":1014}},
+    {"id":"ku710","name":"Raasepori","aliases":["Raseborg"],"also":["Raaseporin kaupunki"],"familiarity":2,"values":{"population":26856,"area":1153}},
+    {"id":"ku680","name":"Raisio","aliases":["Reso"],"also":["Raision kunta","Raision kaupunki","Raision kauppala"],"familiarity":2,"values":{"population":26036,"area":49}},
+    {"id":"ku681","name":"Rantasalmi","aliases":[],"also":["Rantasalmen kunta"],"familiarity":1,"values":{"population":3219,"area":560}},
+    {"id":"ku683","name":"Ranua","aliases":[],"also":["Ranuan kunta"],"familiarity":1,"values":{"population":3530,"area":3454}},
+    {"id":"ku684","name":"Rauma","aliases":["Raumo"],"also":["Rauman kaupunki","Rauma (kaupunki)","Rauma, Finland"],"familiarity":3,"values":{"population":38773,"area":496}},
+    {"id":"ku686","name":"Rautalampi","aliases":[],"also":["Rautalammin kunta"],"familiarity":1,"values":{"population":2928,"area":539}},
+    {"id":"ku687","name":"Rautavaara","aliases":[],"also":["Rautavaaran kunta"],"familiarity":1,"values":{"population":1398,"area":1151}},
+    {"id":"ku689","name":"Rautjärvi","aliases":[],"also":["Rautjärven kunta"],"familiarity":1,"values":{"population":2888,"area":351}},
+    {"id":"ku691","name":"Reisjärvi","aliases":[],"also":["Reisjärvi (kunta)","Reisjärven kunta"],"familiarity":1,"values":{"population":2476,"area":474}},
+    {"id":"ku694","name":"Riihimäki","aliases":[],"also":["Riihimäen kaupunki","Riihimäen kauppala"],"familiarity":2,"values":{"population":28555,"area":121}},
+    {"id":"ku697","name":"Ristijärvi","aliases":[],"also":["Ristijärvi (kunta)","Ristijärven kunta"],"familiarity":1,"values":{"population":1158,"area":836}},
+    {"id":"ku698","name":"Rovaniemi","aliases":[],"also":["Ruávinjargâ","Rovaniemen kaupunki","Roavenjárga","Roavvenjarga"],"familiarity":3,"values":{"population":66191,"area":7582}},
+    {"id":"ku700","name":"Ruokolahti","aliases":["Ruokolax"],"also":["Ruokolahden kunta"],"familiarity":1,"values":{"population":4679,"area":942}},
+    {"id":"ku702","name":"Ruovesi","aliases":[],"also":["Ruoveden kunta"],"familiarity":1,"values":{"population":3995,"area":777}},
+    {"id":"ku704","name":"Rusko","aliases":[],"also":["Rusko (kunta)","Ruskon kunta"],"familiarity":1,"values":{"population":6381,"area":127}},
+    {"id":"ku707","name":"Rääkkylä","aliases":[],"also":["Rääkkylä (kunta)","Rääkkylän kunta","Bräkylä"],"familiarity":1,"values":{"population":1830,"area":428}},
+    {"id":"ku729","name":"Saarijärvi","aliases":[],"also":["Saarijärven kunta","Saarijärven kaupunki"],"familiarity":1,"values":{"population":8763,"area":1252}},
+    {"id":"ku732","name":"Salla","aliases":[],"also":["Sallan kunta","Kuolajärven kunta","Kuolajärvi"],"familiarity":1,"values":{"population":3231,"area":5730}},
+    {"id":"ku734","name":"Salo","aliases":[],"also":["Salon kaupunki","Salon kauppala"],"familiarity":3,"values":{"population":50339,"area":1990}},
+    {"id":"ku736","name":"Saltvik","aliases":[],"also":["Saltvikin kunta","Saltvik (kunta)"],"familiarity":1,"values":{"population":1802,"area":152}},
+    {"id":"ku790","name":"Sastamala","aliases":[],"also":["Sastamalan kaupunki"],"familiarity":2,"values":{"population":23332,"area":1429}},
+    {"id":"ku738","name":"Sauvo","aliases":["Sagu"],"also":["Sauvon kunta"],"familiarity":1,"values":{"population":2957,"area":253}},
+    {"id":"ku739","name":"Savitaipale","aliases":[],"also":["Savitaipaleen kunta"],"familiarity":1,"values":{"population":3094,"area":540}},
+    {"id":"ku740","name":"Savonlinna","aliases":["Nyslott"],"also":["Savonlinnan kaupunki"],"familiarity":3,"values":{"population":31008,"area":2223}},
+    {"id":"ku742","name":"Savukoski","aliases":[],"also":["Suovvaguoika","Suovâkuoškâ","Savukosken kunta"],"familiarity":1,"values":{"population":974,"area":6440}},
+    {"id":"ku743","name":"Seinäjoki","aliases":[],"also":["Seinäjoen kaupunki","Seinäjoen kauppala"],"familiarity":3,"values":{"population":67283,"area":1432}},
+    {"id":"ku746","name":"Sievi","aliases":[],"also":["Sievin kunta"],"familiarity":1,"values":{"population":4585,"area":786}},
+    {"id":"ku747","name":"Siikainen","aliases":["Siikais"],"also":["Siikaisten kunta"],"familiarity":1,"values":{"population":1229,"area":463}},
+    {"id":"ku748","name":"Siikajoki","aliases":[],"also":["Siikajoki (kunta)","Siikajoen kunta"],"familiarity":1,"values":{"population":4723,"area":1056}},
+    {"id":"ku791","name":"Siikalatva","aliases":[],"also":["Siikalatvan kunta"],"familiarity":1,"values":{"population":4861,"area":2173}},
+    {"id":"ku749","name":"Siilinjärvi","aliases":[],"also":["Silinjärvi","Siilinjärven kunta"],"familiarity":2,"values":{"population":21348,"area":401}},
+    {"id":"ku751","name":"Simo","aliases":[],"also":["Simon kunta","Simo (kunta)"],"familiarity":1,"values":{"population":2701,"area":1446}},
+    {"id":"ku753","name":"Sipoo","aliases":["Sibbo"],"also":["Sipoon kunta"],"familiarity":2,"values":{"population":23006,"area":340}},
+    {"id":"ku755","name":"Siuntio","aliases":["Sjundeå"],"also":["Siuntion kunta"],"familiarity":1,"values":{"population":6192,"area":242}},
+    {"id":"ku758","name":"Sodankylä","aliases":[],"also":["Sodankylän pappila","Sodankylän kunta","Soađegilli","Suáđigil"],"familiarity":1,"values":{"population":8095,"area":11704}},
+    {"id":"ku759","name":"Soini","aliases":[],"also":["Soinin kunta"],"familiarity":1,"values":{"population":1772,"area":552}},
+    {"id":"ku761","name":"Somero","aliases":[],"also":["Someron kunta","Someron kaupunki"],"familiarity":1,"values":{"population":8339,"area":668}},
+    {"id":"ku762","name":"Sonkajärvi","aliases":[],"also":["Sonkajärvi (kunta)","Sonkajärven kunta"],"familiarity":1,"values":{"population":3521,"area":1466}},
+    {"id":"ku765","name":"Sotkamo","aliases":[],"also":["Sotkamon kunta"],"familiarity":2,"values":{"population":10161,"area":2649}},
+    {"id":"ku766","name":"Sottunga","aliases":[],"also":["Sottungan kunta","Sottunga (kunta)"],"familiarity":1,"values":{"population":101,"area":28}},
+    {"id":"ku768","name":"Sulkava","aliases":[],"also":["Sulkavan kunta"],"familiarity":1,"values":{"population":2310,"area":584}},
+    {"id":"ku771","name":"Sund","aliases":[],"also":["Sund (Ahvenanmaa)","Sundin kunta","Sund (kunta)","Sund, Åland","Sund, Finland"],"familiarity":1,"values":{"population":1018,"area":108}},
+    {"id":"ku777","name":"Suomussalmi","aliases":[],"also":["Suomussalmen kunta","Kianta"],"familiarity":1,"values":{"population":6957,"area":5270}},
+    {"id":"ku778","name":"Suonenjoki","aliases":[],"also":["Suonenjoen kunta","Suonenjoen kaupunki","Suonenjoen kauppala","The Strawberry Town"],"familiarity":1,"values":{"population":6549,"area":714}},
+    {"id":"ku781","name":"Sysmä","aliases":[],"also":["Sysmän pitäjä","Sysmän kunta"],"familiarity":1,"values":{"population":3367,"area":667}},
+    {"id":"ku783","name":"Säkylä","aliases":[],"also":["Säkylän kunta"],"familiarity":1,"values":{"population":6221,"area":407}},
+    {"id":"ku831","name":"Taipalsaari","aliases":[],"also":["Taipalsaaren kunta"],"familiarity":1,"values":{"population":4574,"area":345}},
+    {"id":"ku832","name":"Taivalkoski","aliases":[],"also":["Taivalkosken kunta"],"familiarity":1,"values":{"population":3555,"area":2438}},
+    {"id":"ku833","name":"Taivassalo","aliases":["Tövsala"],"also":["Taivassalon kunta"],"familiarity":1,"values":{"population":1707,"area":142}},
+    {"id":"ku834","name":"Tammela","aliases":[],"also":["Tammelan pitäjä","Tammelan kunta","Tammelan kunnanvaltuusto"],"familiarity":1,"values":{"population":5777,"area":641}},
+    {"id":"ku837","name":"Tampere","aliases":["Tammerfors","Manse"],"also":["Tampereen kaupunki","Tre","Tampere (municipality)"],"familiarity":3,"values":{"population":263337,"area":526}},
+    {"id":"ku844","name":"Tervo","aliases":[],"also":["Tervon kunta"],"familiarity":1,"values":{"population":1388,"area":348}},
+    {"id":"ku845","name":"Tervola","aliases":[],"also":["Tervolan kunta"],"familiarity":1,"values":{"population":2837,"area":1560}},
+    {"id":"ku846","name":"Teuva","aliases":["Östermark"],"also":["Teuvan kunta"],"familiarity":1,"values":{"population":4574,"area":555}},
+    {"id":"ku848","name":"Tohmajärvi","aliases":[],"also":["Tohmajärven kunta"],"familiarity":1,"values":{"population":3869,"area":838}},
+    {"id":"ku849","name":"Toholampi","aliases":[],"also":["Toholampi (kunta)","Toholammin kunta","Toholammen kunta"],"familiarity":1,"values":{"population":2750,"area":609}},
+    {"id":"ku850","name":"Toivakka","aliases":[],"also":["Toivakan kunta"],"familiarity":1,"values":{"population":2307,"area":361}},
+    {"id":"ku851","name":"Tornio","aliases":["Torneå"],"also":["Tornion kaupunki","Duortnus","Torne"],"familiarity":2,"values":{"population":20823,"area":1189}},
+    {"id":"ku853","name":"Turku","aliases":["Åbo"],"also":["Turun kaupunki","Aboa"],"familiarity":3,"values":{"population":209633,"area":246}},
+    {"id":"ku857","name":"Tuusniemi","aliases":[],"also":["Tuusniemen kunta"],"familiarity":1,"values":{"population":2270,"area":543}},
+    {"id":"ku858","name":"Tuusula","aliases":["Tusby"],"also":["Tuusulan kunta"],"familiarity":3,"values":{"population":42479,"area":220}},
+    {"id":"ku859","name":"Tyrnävä","aliases":[],"also":["Tyrnävän kunta"],"familiarity":1,"values":{"population":6470,"area":492}},
+    {"id":"ku886","name":"Ulvila","aliases":["Ulvsby"],"also":["Ulvilan pitäjä","Ulvilan kunta","Ulvilan kaupunki","Ulvila (kunta)","Ulvila (kaupunki)"],"familiarity":2,"values":{"population":12339,"area":401}},
+    {"id":"ku887","name":"Urjala","aliases":[],"also":["Urjalan kunta","Airanne"],"familiarity":1,"values":{"population":4440,"area":476}},
+    {"id":"ku889","name":"Utajärvi","aliases":[],"also":["Utajärven kunta"],"familiarity":1,"values":{"population":2399,"area":1669}},
+    {"id":"ku890","name":"Utsjoki","aliases":[],"also":["Utsjoen kunta","Ucjuuhâ","Uccjokk","Ohcejohka"],"familiarity":1,"values":{"population":1112,"area":5148}},
+    {"id":"ku892","name":"Uurainen","aliases":[],"also":["Uuraisten kunta","Urais"],"familiarity":1,"values":{"population":3651,"area":348}},
+    {"id":"ku893","name":"Uusikaarlepyy","aliases":["Nykarleby"],"also":["Uudenkaarlepyyn kaupunki","Lapuanjoensuu","New Karleby"],"familiarity":1,"values":{"population":7391,"area":733}},
+    {"id":"ku895","name":"Uusikaupunki","aliases":["Nystad"],"also":["Vaasapori","Uudenkaupungin kaupunki","Vasaborg"],"familiarity":2,"values":{"population":14783,"area":504}},
+    {"id":"ku785","name":"Vaala","aliases":[],"also":["Vaalan kunta","Säräisniemi (kunta)","Säräisniemen kunta","Säräisniemi","Säräisniemi (municipality)"],"familiarity":1,"values":{"population":2544,"area":1302}},
+    {"id":"ku905","name":"Vaasa","aliases":["Vasa"],"also":["Vaasan kaupunki","Nikolaistad","Nikolainkaupunki","Mussor","Wasa"],"familiarity":3,"values":{"population":71209,"area":365}},
+    {"id":"ku908","name":"Valkeakoski","aliases":[],"also":["Valkeakosken kunta","Valkeakosken kaupunki"],"familiarity":2,"values":{"population":20762,"area":272}},
+    {"id":"ku092","name":"Vantaa","aliases":["Vanda"],"also":["Vantaan kaupunki","Vantaan kauppala","Helsingin mlk","Helsingin maalaiskunta","Helsingin pitäjä","City of Vantaa","Helsinge","Helsinge kommun","Helsinki Rural Municipality"],"familiarity":3,"values":{"population":252956,"area":238}},
+    {"id":"ku915","name":"Varkaus","aliases":[],"also":["Warkauden kauppala","Varkaus (kaupunki)","Varkauden kaupunki","Varkauden kauppala","Laivalinna","Warkaus"],"familiarity":2,"values":{"population":19433,"area":386}},
+    {"id":"ku918","name":"Vehmaa","aliases":["Vemo"],"also":["Vehmaa (kunta)","Wehmo","Vehmaan kunta"],"familiarity":1,"values":{"population":2263,"area":189}},
+    {"id":"ku921","name":"Vesanto","aliases":[],"also":["Vesannon kunta"],"familiarity":1,"values":{"population":1787,"area":423}},
+    {"id":"ku922","name":"Vesilahti","aliases":[],"also":["Vesilax","Vesilahden kunta"],"familiarity":1,"values":{"population":4532,"area":301}},
+    {"id":"ku924","name":"Veteli","aliases":["Vetil"],"also":["Vetelin kunta"],"familiarity":1,"values":{"population":2912,"area":503}},
+    {"id":"ku925","name":"Vieremä","aliases":[],"also":["Vieremän kunta"],"familiarity":1,"values":{"population":3295,"area":925}},
+    {"id":"ku927","name":"Vihti","aliases":["Vichtis"],"also":["Wihti","Vihdin kunta"],"familiarity":2,"values":{"population":28852,"area":522}},
+    {"id":"ku931","name":"Viitasaari","aliases":[],"also":["Viitasaaren kunta","Viitasaaren kaupunki"],"familiarity":1,"values":{"population":5695,"area":1249}},
+    {"id":"ku934","name":"Vimpeli","aliases":["Vindala"],"also":["Vimpelin kunta"],"familiarity":1,"values":{"population":2554,"area":287}},
+    {"id":"ku935","name":"Virolahti","aliases":["Vederlax"],"also":["Virolahden kunta"],"familiarity":1,"values":{"population":2751,"area":373}},
+    {"id":"ku936","name":"Virrat","aliases":["Virdois"],"also":["Virtain kunta","Virtain kaupunki","Juhannuskunta"],"familiarity":1,"values":{"population":6126,"area":1163}},
+    {"id":"ku941","name":"Vårdö","aliases":[],"also":["Vårdön kunta","Vårdö (kunta)","Vårdö (Ahvenanmaa)"],"familiarity":1,"values":{"population":465,"area":102}},
+    {"id":"ku946","name":"Vöyri","aliases":["Vörå"],"also":["Vöyrin kunta"],"familiarity":1,"values":{"population":6185,"area":782}},
+    {"id":"ku976","name":"Ylitornio","aliases":["Övertorneå"],"also":["Badje-Duortnus","Ylitornion kunta"],"familiarity":1,"values":{"population":3673,"area":2031}},
+    {"id":"ku977","name":"Ylivieska","aliases":[],"also":["Ylivieskan kunta","Ylivieskan kaupunki"],"familiarity":2,"values":{"population":15274,"area":570}},
+    {"id":"ku980","name":"Ylöjärvi","aliases":[],"also":["Ylöjärven kunta","Ylöjärven kaupunki"],"familiarity":3,"values":{"population":33658,"area":1116}},
+    {"id":"ku981","name":"Ypäjä","aliases":[],"also":["Ypäjän kunta","Perttulan kunta","Perttula"],"familiarity":1,"values":{"population":2186,"area":183}},
+    {"id":"ku989","name":"Ähtäri","aliases":["Etseri"],"also":["Ätsäri","Ähtärin kunta","Ähtärin kaupunki"],"familiarity":1,"values":{"population":5121,"area":806}},
+    {"id":"ku992","name":"Äänekoski","aliases":[],"also":["Enekoski","Äänekosken kaupunki","Äänekosken kauppala"],"familiarity":2,"values":{"population":17492,"area":885}}
   ]
 }

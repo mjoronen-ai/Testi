@@ -19,6 +19,12 @@ export const OTHER_FILMS = [
   "Twilight (2008 film)", "Mamma Mia! (film)", "Bohemian Rhapsody (film)", "Deadpool (film)", "Iron Man (2008 film)",
   "Thor (film)", "Batman (1989 film)", "Casino Royale (2006 film)", "Dune (2021 film)", "Dune: Part Two",
   "Wicked (2024 film)", "A Minecraft Movie",
+  // The rest of the series people ask for by name, so that the choice is complete.
+  "Harry Potter and the Order of the Phoenix (film)", "Harry Potter and the Half-Blood Prince (film)",
+  "Harry Potter and the Deathly Hallows – Part 1", "The Hobbit: The Desolation of Smaug",
+  "The Hobbit: The Battle of the Five Armies", "Star Wars: Episode II – Attack of the Clones",
+  "Star Wars: Episode III – Revenge of the Sith", "The Empire Strikes Back", "Return of the Jedi",
+  "Pirates of the Caribbean: The Curse of the Black Pearl", "Pirates of the Caribbean: At World's End",
 ];
 
 /** Finnish name shown in the game (when Wikidata's label is missing or differs) and extra spellings. */
@@ -90,7 +96,73 @@ export const FILM_NAMES: Record<string, { name?: string; aliases?: string[] }> =
   "The Avengers (2012 film)": { name: "The Avengers", aliases: ["Avengers", "Kostajat"] },
   "Interstellar (film)": { name: "Interstellar" },
   "Oppenheimer (film)": { name: "Oppenheimer" },
+  "A Minecraft Movie": { name: "Minecraft-elokuva", aliases: ["Minecraft", "A Minecraft Movie"] },
+  "Harry Potter and the Order of the Phoenix (film)": { name: "Harry Potter ja Feeniksin kilta", aliases: ["Feeniksin kilta"] },
+  "Harry Potter and the Half-Blood Prince (film)": { name: "Harry Potter ja puoliverinen prinssi", aliases: ["Puoliverinen prinssi"] },
+  "Harry Potter and the Deathly Hallows – Part 1": { name: "Harry Potter ja kuoleman varjelukset, osa 1", aliases: ["Kuoleman varjelukset 1", "Kuoleman varjelukset"] },
+  "The Hobbit: An Unexpected Journey": { name: "Hobitti – odottamaton matka", aliases: ["Odottamaton matka"] },
+  "The Hobbit: The Desolation of Smaug": { name: "Hobitti – Smaugin autioittama maa", aliases: ["Smaugin autioittama maa"] },
+  "The Hobbit: The Battle of the Five Armies": { name: "Hobitti – viiden armeijan taistelu", aliases: ["Viiden armeijan taistelu"] },
+  "Star Wars: Episode II – Attack of the Clones": { name: "Star Wars: Kloonien hyökkäys", aliases: ["Kloonien hyökkäys", "Attack of the Clones"] },
+  "Star Wars: Episode III – Revenge of the Sith": { name: "Star Wars: Sithin kosto", aliases: ["Sithin kosto", "Revenge of the Sith"] },
+  "The Empire Strikes Back": { name: "Imperiumin vastaisku", aliases: ["The Empire Strikes Back"] },
+  "Return of the Jedi": { name: "Jedin paluu", aliases: ["Return of the Jedi"] },
+  "Pirates of the Caribbean: The Curse of the Black Pearl": { name: "Pirates of the Caribbean: Mustan helmen kirous", aliases: ["Mustan helmen kirous"] },
+  "Pirates of the Caribbean: At World's End": { name: "Pirates of the Caribbean: Maailman laidalla", aliases: ["Maailman laidalla"] },
 };
+
+/**
+ * Series a player may name as a whole; the game then asks which film. Members are article
+ * titles; those the game has no figure for are dropped.
+ */
+export const SERIES: { name: string; aliases: string[]; titles: string[] }[] = [
+  {
+    name: "Harry Potter", aliases: ["Potter"],
+    titles: [
+      "Harry Potter and the Philosopher's Stone (film)", "Harry Potter and the Chamber of Secrets (film)",
+      "Harry Potter and the Prisoner of Azkaban (film)", "Harry Potter and the Goblet of Fire (film)",
+      "Harry Potter and the Order of the Phoenix (film)", "Harry Potter and the Half-Blood Prince (film)",
+      "Harry Potter and the Deathly Hallows – Part 1", "Harry Potter and the Deathly Hallows – Part 2",
+    ],
+  },
+  {
+    name: "Taru sormusten herrasta",
+    aliases: ["LOTR", "Lord of the Rings", "The Lord of the Rings", "Sormusten herra", "Sormusten herrasta"],
+    titles: [
+      "The Lord of the Rings: The Fellowship of the Ring", "The Lord of the Rings: The Two Towers",
+      "The Lord of the Rings: The Return of the King",
+    ],
+  },
+  {
+    name: "Hobitti", aliases: ["The Hobbit", "Hobbit"],
+    titles: [
+      "The Hobbit: An Unexpected Journey", "The Hobbit: The Desolation of Smaug",
+      "The Hobbit: The Battle of the Five Armies",
+    ],
+  },
+  {
+    name: "Star Wars", aliases: ["Tähtien sodat"],
+    titles: [
+      "Star Wars (film)", "The Empire Strikes Back", "Return of the Jedi", "Star Wars: Episode I – The Phantom Menace",
+      "Star Wars: Episode II – Attack of the Clones", "Star Wars: Episode III – Revenge of the Sith",
+      "Star Wars: The Force Awakens", "Star Wars: The Last Jedi", "Star Wars: The Rise of Skywalker", "Rogue One",
+    ],
+  },
+  {
+    name: "Pirates of the Caribbean", aliases: ["Karibian merirosvot"],
+    titles: [
+      "Pirates of the Caribbean: The Curse of the Black Pearl", "Pirates of the Caribbean: Dead Man's Chest",
+      "Pirates of the Caribbean: At World's End", "Pirates of the Caribbean: On Stranger Tides",
+    ],
+  },
+  { name: "Avengers", aliases: ["Kostajat"], titles: ["The Avengers (2012 film)", "Avengers: Age of Ultron", "Avengers: Infinity War", "Avengers: Endgame"] },
+  { name: "Spider-Man", aliases: ["Spiderman", "Spider Man", "Hämähäkkimies"], titles: ["Spider-Man (2002 film)", "Spider-Man: Far From Home", "Spider-Man: No Way Home", "Spider-Man: Brand New Day"] },
+  { name: "James Bond", aliases: ["Bond", "007"], titles: ["Casino Royale (2006 film)", "Skyfall", "Spectre (2015 film)"] },
+  { name: "Transformers", aliases: [], titles: ["Transformers: Dark of the Moon", "Transformers: Age of Extinction"] },
+  { name: "Fast & Furious", aliases: ["Fast and Furious", "Nopeat ja raivokkaat"], titles: ["Furious 7", "The Fate of the Furious", "F9 (film)"] },
+  { name: "Itse ilkimys", aliases: ["Despicable Me"], titles: ["Despicable Me 2", "Despicable Me 3"] },
+  { name: "Jurassic", aliases: ["Jurassic-elokuva"], titles: ["Jurassic Park", "Jurassic World", "Jurassic World: Fallen Kingdom", "Jurassic World Dominion"] },
+];
 
 /** Films most Finns know well. Everything else is fairly known. */
 export const OBSCURE_FILMS = ["Ne Zha 2", "Toy Story 5", "Avengers: Doomsday", "Avatar: Fire and Ash"];

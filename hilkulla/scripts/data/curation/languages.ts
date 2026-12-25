@@ -32,6 +32,8 @@ export const ALIASES: Record<string, string[]> = {
   ms: ["malaiji", "malaysia"],
   id: ["bahasa indonesia"],
   ht: ["haitin kreoli", "kreoli"],
+  // The only Sami language with enough speakers in the source.
+  se: ["saame", "saamen kieli", "lappi"],
 };
 
 export const WELL_KNOWN = (
@@ -45,8 +47,9 @@ export const FAIRLY_KNOWN = (
 ).split(" ");
 
 export const EXCLUDED = [
-  { name: "latina", aliases: ["latin"], reason: "Latinalle ei ole puhujamäärää aineistossa." },
-  { name: "esperanto", aliases: [], reason: "Esperantolle ei ole puhujamäärää aineistossa." },
-  { name: "klingon", aliases: [], reason: "Klingonille ei ole puhujamäärää aineistossa." },
-  { name: "viittomakieli", aliases: [], reason: "Viittomakieliä ei ole tässä aineistossa." },
+  { name: "latina", aliases: ["latin"], reason: "puuttuu pelistä, koska sille ei ole puhujamäärää." },
+  { name: "esperanto", aliases: [], reason: "puuttuu pelistä, koska sille ei ole puhujamäärää." },
+  { name: "klingon", aliases: ["klingonin kieli"], reason: "puuttuu pelistä, koska sille ei ole puhujamäärää." },
+  { name: "viittomakieli", aliases: ["suomalainen viittomakieli"], reason: "puuttuu pelistä, koska viittomakieliä ei ole aineistossa." },
+  { name: "sanskrit", aliases: [], reason: "puuttuu pelistä, koska sille ei ole puhujamäärää." },
 ];

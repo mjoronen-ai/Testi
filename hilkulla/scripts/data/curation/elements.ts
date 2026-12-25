@@ -41,3 +41,19 @@ export const WELL_KNOWN = (
 export const FAIRLY_KNOWN = (
   "Be B Sc V Mn Ga Ge Se Kr Rb Sr Zr Pd Cd In Sb Te Cs Ba W Bi Po Rn Th Ir Os Mo Nd Am Es"
 ).split(" ");
+
+const alloy = (name: string, ...aliases: string[]) => ({ name, aliases, reason: "on seos, ei alkuaine." });
+const compound = (name: string, ...aliases: string[]) => ({ name, aliases, reason: "on yhdiste, ei alkuaine." });
+
+/** Things people offer as elements. */
+export const NOT_ELEMENTS = [
+  alloy("teräs", "ruostumaton teräs"), alloy("pronssi"), alloy("messinki"), alloy("amalgaami"), alloy("valkokulta"),
+  compound("vesi"), compound("suola", "ruokasuola"), compound("hiilidioksidi"), compound("häkä", "hiilimonoksidi"),
+  compound("ammoniakki"), compound("kvartsi", "hiekka"), compound("ruoste"), compound("kalkki"), compound("sokeri"),
+  compound("alkoholi", "etanoli"), compound("metaani"),
+  { name: "ilma", aliases: [], reason: "on kaasuseos, ei alkuaine." },
+  { name: "lasi", aliases: [], reason: "on seos, ei alkuaine." },
+  { name: "muovi", aliases: [], reason: "on yhdisteitä, ei alkuaine." },
+  { name: "timantti", aliases: ["grafiitti"], reason: "on hiilen muoto, ei oma alkuaineensa." },
+  { name: "otsoni", aliases: [], reason: "on hapen muoto, ei oma alkuaineensa." },
+];

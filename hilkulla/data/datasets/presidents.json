@@ -3,7 +3,7 @@
   "name": "Yhdysvaltain presidentit",
   "category": "history",
   "noun": {
-    "is": "Yhdysvaltain presidentti",
+    "as": "Yhdysvaltain presidenttinä",
     "wanted": "Yhdysvaltain presidenttiä"
   },
   "genericWords": [
@@ -65,7 +65,69 @@
       "zoneFamiliarity": 1
     }
   ],
-  "excluded": [],
+  "groups": [],
+  "excluded": [
+    {
+      "name": "Kamala Harris",
+      "aliases": [],
+      "reason": "ei ole ollut Yhdysvaltain presidentti."
+    },
+    {
+      "name": "Hillary Clinton",
+      "aliases": [],
+      "reason": "ei ole ollut Yhdysvaltain presidentti."
+    },
+    {
+      "name": "Benjamin Franklin",
+      "aliases": [],
+      "reason": "ei ole ollut Yhdysvaltain presidentti."
+    },
+    {
+      "name": "Alexander Hamilton",
+      "aliases": [],
+      "reason": "ei ole ollut Yhdysvaltain presidentti."
+    },
+    {
+      "name": "Martin Luther King",
+      "aliases": [],
+      "reason": "ei ole ollut Yhdysvaltain presidentti."
+    },
+    {
+      "name": "Al Gore",
+      "aliases": [],
+      "reason": "ei ole ollut Yhdysvaltain presidentti."
+    },
+    {
+      "name": "Bernie Sanders",
+      "aliases": [],
+      "reason": "ei ole ollut Yhdysvaltain presidentti."
+    },
+    {
+      "name": "Mitt Romney",
+      "aliases": [],
+      "reason": "ei ole ollut Yhdysvaltain presidentti."
+    },
+    {
+      "name": "John McCain",
+      "aliases": [],
+      "reason": "ei ole ollut Yhdysvaltain presidentti."
+    },
+    {
+      "name": "Robert Kennedy",
+      "aliases": [],
+      "reason": "ei ole ollut Yhdysvaltain presidentti."
+    },
+    {
+      "name": "Arnold Schwarzenegger",
+      "aliases": [],
+      "reason": "ei ole ollut Yhdysvaltain presidentti."
+    },
+    {
+      "name": "Elon Musk",
+      "aliases": [],
+      "reason": "ei ole ollut Yhdysvaltain presidentti."
+    }
+  ],
   "entities": [
     {"id":"george-washington","name":"George Washington","aliases":["Washington"],"familiarity":3,"values":{"inaugurated":1789,"born":1732,"age":57}},
     {"id":"john-adams","name":"John Adams","aliases":["Adams"],"familiarity":2,"values":{"inaugurated":1797,"born":1735,"age":61}},

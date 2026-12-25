@@ -114,6 +114,7 @@ export class Room {
     if (!this.mayAnswer(playerId)) return "rate";
     const reply = G.submit(this.game, this.deps.content, playerId, round, text, Date.now());
     if (reply.kind === "notFound") this.note("tuntematon", text);
+    if (reply.kind === "otherDataset") this.note("toisessa aineistossa", text);
     this.changed();
     return reply;
   }
@@ -141,7 +142,7 @@ export class Room {
     const hits: { id: string; name: string; rank: number }[] = [];
     for (const e of this.deps.content.datasets.get(round.question.dataset)!.dataset.entities) {
       let rank = 9;
-      for (const spelling of [e.name, ...e.aliases]) {
+      for (const spelling of [e.name, ...e.aliases, ...(e.also ?? [])]) {
         const s = fold(normalize(spelling));
         if (s.startsWith(key)) rank = Math.min(rank, 0);
         else if (s.includes(key)) rank = Math.min(rank, 1);

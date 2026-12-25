@@ -1,5 +1,6 @@
 import { ALIASES, EXCLUDED, FAIRLY_KNOWN, MERGE, NAME_OVERRIDES, WELL_KNOWN } from "./curation/languages.ts";
 import { cleanAliases, packageJson, packageVersion, today, writeDataset } from "./lib.ts";
+import { itemsBy, namesOf } from "./wikidata.ts";
 
 interface TerritoryInfo {
   _population: string;
@@ -29,6 +30,14 @@ export async function buildLanguages() {
     }
   }
 
+  // Names from Wikidata, found by ISO 639 code.
+  const codes = [...speakers.keys()];
+  const items = new Map([
+    ...(await itemsBy("P218", codes.filter((c) => c.length === 2), "languages-1")),
+    ...(await itemsBy("P220", codes.filter((c) => c.length === 3), "languages-3")),
+  ]);
+  const wikidata = await namesOf([...new Set(items.values())], "languages");
+
   const entities = [...speakers]
     .filter(([code, n]) => code !== "und" && n >= 10_000 && (NAME_OVERRIDES[code] ?? names[code]))
     .map(([code, n]) => {
@@ -42,6 +51,7 @@ export async function buildLanguages() {
           names[`${code}-alt-variant`],
           names[`${code}-alt-long`],
         ]),
+        extra: wikidata.get(items.get(code) ?? "")?.all ?? [],
         familiarity: WELL_KNOWN.includes(code) ? 3 : FAIRLY_KNOWN.includes(code) ? 2 : 1,
         values: { speakers: Math.round(n) },
       };
@@ -51,7 +61,7 @@ export async function buildLanguages() {
     id: "languages",
     name: "Kielet",
     category: "languages",
-    noun: { is: "kieli", wanted: "kieltä" },
+    noun: { as: "kielenä", wanted: "kieltä" },
     genericWords: ["kieli", "kielen", "kielet", "kieltä"],
     metrics: [
       {

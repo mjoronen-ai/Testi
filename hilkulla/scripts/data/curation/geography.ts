@@ -12,19 +12,28 @@ export interface Selection {
   trust?: Record<string, "wikidata" | "wikipedia">;
   /** Left out on purpose; the reason is told to a player who tries one. */
   excluded?: { name: string; aliases: string[]; reason: string }[];
+  /** Titles for which only the smallest Wikidata figure counts; the others include water. */
+  smallest?: string[];
+  /** A name shared by several places; members are entity ids. */
+  groups?: { name: string; aliases: string[]; members: string[] }[];
 }
+
+const range = (name: string, ...aliases: string[]) => ({ name, aliases, reason: "on vuoristo, ei yksittäinen vuori." });
+const lake = (name: string, ...aliases: string[]) => ({ name, aliases, reason: "on järvi, ei joki." });
+const cluster = (name: string, ...aliases: string[]) => ({ name, aliases, reason: "on saariryhmä, ei yksittäinen saari." });
 
 export const MOUNTAINS: Selection = {
   well: [
     "Mount Everest", "K2", "Mount Kilimanjaro", "Mont Blanc", "Matterhorn", "Mount Fuji", "Mount Olympus",
     "Mount Ararat", "Mount Etna", "Mount Vesuvius", "Halti", "Kebnekaise", "Mount Elbrus", "Aconcagua", "Denali",
-    "Table Mountain",
+    "Table Mountain", "Saana", "Ylläs", "Levi, Finland", "Koli, Finland", "fi:Rukatunturi", "Pallastunturi",
+    "fi:Pyhätunturi",
   ],
   fairly: [
     "Kangchenjunga", "Lhotse", "Makalu", "Annapurna", "Nanga Parbat", "Mount Kenya", "Teide", "Zugspitze",
     "Grossglockner", "Jungfrau", "Eiger", "Monte Rosa", "Triglav", "Galdhøpiggen", "Ben Nevis", "Hekla",
     "Popocatépetl", "Krakatoa", "Mauna Kea", "Mauna Loa", "Mount Kazbek", "Mount Rainier", "Mount St. Helens",
-    "Mount Sinai", "Eyjafjallajökull", "Saana", "Ylläs",
+    "Mount Sinai", "Eyjafjallajökull",
   ],
   obscure: [
     "Cho Oyu", "Dhaulagiri", "Manaslu", "Mount Logan", "Pico de Orizaba", "Mount Damavand", "Mount Kinabalu",
@@ -48,7 +57,27 @@ export const MOUNTAINS: Selection = {
     "Ismoil Somoni Peak": { name: "Pik Ismoil Somoni", aliases: ["Ismoil Somoni", "Pik Kommunizma"] },
     "Jengish Chokusu": { aliases: ["Pik Pobedy", "Pobeda"] },
     "Ras Dashen": { aliases: ["Ras Dashen"] },
+    "Saana": { aliases: ["Saanatunturi"] },
+    "Ylläs": { aliases: ["Yllästunturi"] },
+    "Levi, Finland": { name: "Levi", aliases: ["Levitunturi"] },
+    "Koli, Finland": { name: "Koli", aliases: ["Ukko-Koli"] },
+    "fi:Rukatunturi": { name: "Ruka", aliases: ["Rukatunturi"] },
+    "Pallastunturi": { name: "Pallastunturi", aliases: ["Pallas", "Pallastunturit", "Taivaskero"] },
+    "fi:Pyhätunturi": { name: "Pyhätunturi", aliases: ["Pyhä", "Noitatunturi"] },
   },
+  excluded: [
+    range("Alpit", "Alpit-vuoristo", "Alpin vuoristo"),
+    range("Himalaja", "Himalajan vuoristo", "Himalaya", "Himalajavuoristo"),
+    range("Andit", "Andien vuoristo", "Andes"),
+    range("Kalliovuoret", "Rocky Mountains"),
+    range("Kaukasus", "Kaukasus-vuoristo"),
+    range("Ural", "Uralvuoristo", "Ural-vuoristo"),
+    range("Pyreneet"),
+    range("Atlas", "Atlasvuoristo"),
+    range("Karpaatit"),
+    range("Skandit", "Kölivuoristo", "Köli"),
+    range("Apenniinit"),
+  ],
 };
 
 export const RIVERS: Selection = {
@@ -59,6 +88,7 @@ export const RIVERS: Selection = {
   well: [
     "Nile", "Amazon River", "Mississippi River", "Danube", "Volga", "Rhine", "Seine", "River Thames", "Yangtze",
     "Yellow River", "Ganges", "Neva", "Kemijoki", "Kymijoki", "Oulujoki", "Torne (Finnish and Swedish river)", "Vuoksi",
+    "Tana (Finland–Norway)",
     "Kokemäenjoki", "Aurajoki", "Vantaanjoki", "Indus River", "Euphrates", "Tigris", "Jordan River",
     "Missouri River", "Elbe", "Po (river)", "Loire", "Daugava", "Vistula",
   ],
@@ -66,7 +96,8 @@ export const RIVERS: Selection = {
     "Yenisei", "Ob", "Lena River", "Amur", "Congo River", "Mekong", "Niger River", "Zambezi", "Orinoco",
     "Murray River", "Colorado River", "Rio Grande", "Yukon River", "Dnieper", "Don (river)", "Rhône", "Oder",
     "Tagus", "Tiber", "Ural (river)", "Hudson River", "St. Lawrence River", "Brahmaputra River", "Paraná River",
-    "Ivalojoki", "Muonionjoki", "Iijoki", "Glomma",
+    "Ivalojoki", "Muonionjoki", "Iijoki", "Glomma", "Ounasjoki", "Simojoki", "Kiiminkijoki", "Kalajoki (river)",
+    "Pyhäjoki (river)",
   ],
   obscure: [
     "Mackenzie River", "Columbia River", "Ebro", "Dniester", "Neman", "Senegal River", "Limpopo River",
@@ -89,21 +120,31 @@ export const RIVERS: Selection = {
     "Vistula": { aliases: ["Veiksel", "Wisła"] },
     "Aurajoki": { aliases: ["Aura"] },
     "Vantaanjoki": { aliases: ["Vantaa"] },
+    "Tana (Finland–Norway)": { name: "Teno", aliases: ["Tenojoki", "Tana", "Tanajoki"] },
+    "Colorado River": { aliases: ["Colorado"] },
   },
+  excluded: [
+    lake("Saimaa"), lake("Päijänne"), lake("Näsijärvi"), lake("Inarijärvi", "Inari"), lake("Pielinen"),
+    lake("Oulujärvi"), lake("Baikal", "Baikaljärvi"),
+    { name: "Imatrankoski", aliases: ["Imatra"], reason: "on koski Vuoksessa, ei oma jokensa." },
+  ],
 };
 
 export const ISLANDS: Selection = {
+  smallest: ["Suomenlinna"],
   well: [
     "Greenland", "Madagascar", "Great Britain", "Ireland", "Iceland", "Cuba", "Jamaica", "Cyprus", "Crete",
     "Gotland", "Sicily", "Sardinia", "Corsica", "Mallorca", "Tenerife", "Rhodes", "Saaremaa", "Fasta Åland",
-    "Sri Lanka", "Java", "Borneo", "Sumatra", "Honshu", "New Guinea", "Bali",
+    "Sri Lanka", "Java", "Borneo", "Sumatra", "Honshu", "New Guinea", "Bali", "Madeira Island", "Malta (island)",
+    "Gran Canaria", "Lanzarote", "Fuerteventura",
   ],
   fairly: [
     "Baffin Island", "Victoria Island", "Sulawesi", "South Island", "North Island", "Luzon",
     "Newfoundland (island)", "Mindanao", "Hokkaido", "Hispaniola", "Sakhalin", "Tasmania", "Kyushu",
     "Taiwan (island)", "Timor", "Hainan Island", "Vancouver Island", "Spitsbergen", "Puerto Rico", "Öland",
     "Hiiumaa", "Soisalo", "Funen", "Lesbos", "Easter Island", "Okinawa Island", "Isle of Man", "Long Island",
-    "Hawaiʻi (island)", "Zealand", "Hailuoto",
+    "Hawaiʻi (island)", "Zealand", "Hailuoto", "Ibiza", "Kos", "Corfu", "Santorini", "Zakynthos", "Phuket Island",
+    "Bornholm", "Suomenlinna",
   ],
   obscure: [
     "Ellesmere Island", "Banks Island", "Devon Island", "Alexander Island", "Severny Island", "Berkner Island",
@@ -126,5 +167,21 @@ export const ISLANDS: Selection = {
     "Severny Island": { name: "Novaja Zemljan pohjoissaari", aliases: ["Pohjoissaari", "Severny"] },
     "Yuzhny Island": { name: "Novaja Zemljan eteläsaari", aliases: ["Eteläsaari", "Juzny"] },
     "Spitsbergen": { name: "Spitsbergen", aliases: ["Huippuvuoret", "Länsimaa"] },
+    "Unguja": { aliases: ["Zanzibar", "Sansibar", "Zanzibarin saari"] },
+    "Madeira Island": { name: "Madeira" },
+    "Malta (island)": { name: "Malta" },
+    "Corfu": { name: "Korfu", aliases: ["Corfu", "Kerkyra"] },
+    "Santorini": { name: "Santorini", aliases: ["Thira", "Thíra"] },
+    "Zakynthos": { name: "Zakynthos", aliases: ["Zákynthos"] },
+    "Phuket Island": { name: "Phuket", aliases: ["Phuketin saari"] },
+    "Rhodes": { aliases: ["Rodos"] },
+    "Crete": { aliases: ["Kreetta"] },
   },
+  excluded: [
+    cluster("Kanariansaaret", "Kanarian saaret"), cluster("Baleaarit"), cluster("Azorit"), cluster("Färsaaret"),
+    cluster("Galápagossaaret", "Galapagos"), cluster("Malediivit"), cluster("Seychellit"), cluster("Kykladit"),
+    cluster("Japani"), cluster("Filippiinit"), cluster("Havaijisaaret"),
+    { name: "Australia", aliases: [], reason: "lasketaan mantereeksi, ei saareksi." },
+    { name: "Ahvenanmaan saaristo", aliases: ["Saaristomeri"], reason: "on saaristo, ei yksittäinen saari." },
+  ],
 };

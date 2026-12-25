@@ -147,7 +147,7 @@ describe("realistic typos", () => {
 describe("other datasets and left-out things", () => {
   it("says what a thing is when it belongs elsewhere", () => {
     const r = find("elements", "Tanska");
-    expect(r).toMatchObject({ kind: "otherDataset", datasetId: "countries" });
+    expect(r).toMatchObject({ kind: "otherDataset", found: expect.arrayContaining([expect.objectContaining({ datasetId: "countries" })]) });
   });
 
   it("prefers the question's own dataset", () => {

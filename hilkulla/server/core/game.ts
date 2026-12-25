@@ -12,7 +12,7 @@ import type { Content } from "./content.ts";
 import { recognize, type MatchIndex, type Recognition } from "./match.ts";
 import { createRng, pick } from "./random.ts";
 import { MAX_REJECTIONS, scoreRound, type PlayerScore } from "./scoring.ts";
-import { barKey, drawBar, metricOf, qualifiers, qualify } from "./threshold.ts";
+import { barKey, drawBar, fairBars, metricOf, qualifiers, qualify } from "./threshold.ts";
 
 export const QUESTION_MS = 4000;
 export const EXTEND_MS = 15_000;
@@ -41,7 +41,7 @@ export interface Answer {
   accepted: { entityId: string; value: number; actual: number; elapsedMs: number } | null;
   rejected: { entityId: string; actual: number; elapsedMs: number }[];
   /** Waiting for "did you mean". The time of the first submission is what counts. */
-  pending: { options: string[]; elapsedMs: number; text: string } | null;
+  pending: { options: string[]; series: boolean; elapsedMs: number; text: string } | null;
   out: boolean;
 }
 
@@ -180,7 +180,13 @@ function questionPool(game: Game, content: Content): Question[] {
   const byDifficulty = pool.filter((q) =>
     difficulty === "easy" ? q.difficulty <= 2 : difficulty === "hard" ? q.difficulty >= 2 : true,
   );
-  return byDifficulty.length > 0 ? byDifficulty : pool;
+  if (byDifficulty.length > 0) pool = byDifficulty;
+  // Questions without a single fair bar at this difficulty are left out, unless that leaves
+  // nothing: a game must always have something to ask.
+  const fair = (list: readonly Question[]) =>
+    list.filter((q) => fairBars(content.datasets.get(q.dataset)!.dataset, q, difficulty).length > 0);
+  for (const list of [fair(pool), fair(content.questions)]) if (list.length > 0) return list;
+  return pool;
 }
 
 /**
@@ -354,15 +360,21 @@ export function submit(
       return reply;
     }
     case "ambiguous":
-    case "suggest":
-      answer.pending = { options: found.entityIds, elapsedMs, text };
-      return { kind: "confirm", options: found.entityIds.map((id) => ({ id, name: nameOf(own, id) })) };
+    case "suggest": {
+      const series = found.series ?? false;
+      answer.pending = { options: found.entityIds, series, elapsedMs, text };
+      return { kind: "confirm", series, options: found.entityIds.map((id) => ({ id, name: nameOf(own, id) })) };
+    }
     case "otherDataset": {
-      const other = content.datasets.get(found.datasetId)!;
+      remember(round, playerId, text, elapsedMs);
+      // EU members are all countries, so "a country and an EU country" says nothing extra.
+      const country = found.found.some((f) => f.datasetId === "countries");
+      const hits = found.found.filter((f) => !(country && f.datasetId === "eu-members"));
+      const first = hits[0]!;
       return {
         kind: "otherDataset",
-        name: nameOf(other, found.entityId),
-        is: other.dataset.noun.is,
+        name: nameOf(content.datasets.get(first.datasetId)!, first.entityId),
+        as: hits.map((f) => content.datasets.get(f.datasetId)!.dataset.noun.as),
         wanted: own.dataset.noun.wanted,
       };
     }

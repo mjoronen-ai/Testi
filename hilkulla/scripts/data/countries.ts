@@ -1,6 +1,8 @@
 import {
-  ALIASES, ALSO_OFFICIALLY, BORDER_OVERRIDES, INTERNAL_NEIGHBOURS, NAME_OVERRIDES, OBSCURE, WELL_KNOWN,
+  ALIASES, ALSO_OFFICIALLY, BORDER_OVERRIDES, DEFAULT_REASON, INTERNAL_NEIGHBOURS, NAME_OVERRIDES, NOT_COUNTRIES,
+  OBSCURE, TERRITORY_REASONS, WELL_KNOWN, WIKIDATA_ITEMS,
 } from "./curation/countries.ts";
+import { itemsBy, namesOf } from "./wikidata.ts";
 import {
   cleanAliases, download, familiarityFrom, packageJson, packageVersion, parseCsv, slugify, today, writeDataset,
 } from "./lib.ts";
@@ -39,6 +41,11 @@ export async function buildCountries() {
 
   const letters = (name: string) => [...name.matchAll(/\p{L}/gu)].length;
 
+  // Every Finnish and English name Wikidata has, found by ISO code.
+  const items = await itemsBy("P298", independent.map((c) => c.cca3), "countries");
+  for (const [code, qid] of Object.entries(WIKIDATA_ITEMS)) items.set(code, qid);
+  const wikidata = await namesOf([...new Set(items.values())], "countries");
+
   const entities = independent.map((c) => {
     const code = c.cca3;
     const name = NAME_OVERRIDES[code] ?? cldr[c.cca2];
@@ -71,6 +78,7 @@ export async function buildCountries() {
         cldr[`${c.cca2}-alt-short`],
         c.name.common,
       ]),
+      extra: wikidata.get(items.get(code) ?? "")?.all ?? [],
       familiarity: familiarityFrom(code, WELL_KNOWN, OBSCURE),
       values: {
         area: c.area,
@@ -90,7 +98,7 @@ export async function buildCountries() {
       return {
         name,
         aliases: cleanAliases(name, [c.translations.fin.common, cldr[c.cca2], c.name.common]),
-        reason: "Mukana ovat vain itsenäiset maat.",
+        reason: TERRITORY_REASONS[c.cca3] ?? DEFAULT_REASON,
       };
     });
 
@@ -107,7 +115,7 @@ export async function buildCountries() {
     id: "countries",
     name: "Maat",
     category: "geography",
-    noun: { is: "maa", wanted: "maata" },
+    noun: { as: "maana", wanted: "maata" },
     genericWords: [],
     metrics: [
       {
@@ -125,6 +133,8 @@ export async function buildCountries() {
       },
       {
         id: "borders", unit: "rajanaapuria", unitSingular: "rajanaapuri", scale: "linear", uncertainty: 0, step: 1, source: wc,
+        // Some lesser known country is disputed at almost every count; it gets the benefit of the doubt.
+        zoneFamiliarity: 3,
         definition: "Itsenäiset maat, joiden kanssa on yhteinen maaraja.", showDefinition: true,
       },
       {
@@ -137,6 +147,9 @@ export async function buildCountries() {
       },
     ],
     entities: entities.sort((a, b) => a.name.localeCompare(b.name, "fi")),
-    excluded,
+    excluded: [
+      ...excluded,
+      ...NOT_COUNTRIES.filter((n) => !excluded.some((e) => e.name === n.name)),
+    ],
   });
 }

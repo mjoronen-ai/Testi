@@ -45,11 +45,11 @@ describe("specification examples", () => {
   it("says which other list a known name is on", () => {
     for (const [asked, input, found] of [
       ["islands", "Seine", "rivers"],
-      ["eu-members", "Norja", "countries"],
+      ["rivers", "Norja", "countries"],
       ["municipalities", "Saimaa", null],
     ] as const) {
       const r = find(asked, input);
-      if (found) expect(r).toMatchObject({ kind: "otherDataset", datasetId: found });
+      if (found) expect(r).toMatchObject({ kind: "otherDataset", found: expect.arrayContaining([expect.objectContaining({ datasetId: found })]) });
       else expect(r.kind).toBe("none");
     }
   });

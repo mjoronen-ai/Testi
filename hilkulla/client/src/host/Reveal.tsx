@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useReducer, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState, type CSSProperties } from "react";
 import type { Socket } from "socket.io-client";
 import { formatNumber } from "../../../shared/format.ts";
 import { fi } from "../../../shared/i18n/fi.ts";
-import type { HostCommand, HostView, RevealJump } from "../../../shared/protocol.ts";
+import type { BestAnswer, HostCommand, HostView, RevealJump } from "../../../shared/protocol.ts";
 import { revealTimeline, SUSPENSE_MS } from "../../../shared/reveal.ts";
 import { sounds } from "../audio/sound.ts";
 import { Avatar, type Pose } from "../avatar/Avatar.tsx";
@@ -16,7 +16,8 @@ const MAX_TOGETHER = 5;
 /** Names longer than this are set smaller, and may wrap, so that they stay whole. */
 const LONG_CARD_NAME = 28;
 const LONG_TALLY_NAME = 17;
-const TALLY_HEIGHT = 690;
+/** How many times the result list can tighten before rows have to be left out. */
+const FIT_LEVELS = 3;
 
 /** Milliseconds into the show: the server's figure, then counted locally. */
 function useShowClock(view: HostView): number {
@@ -30,6 +31,23 @@ function useShowClock(view: HostView): number {
   }, [reveal.done, view.paused]);
   if (reveal.done) return Number.POSITIVE_INFINITY;
   return reveal.elapsedMs + (view.paused ? 0 : performance.now() - anchor.at);
+}
+
+/**
+ * Fits the result list into its column by measuring it: tighter rows step by step, and only
+ * then fewer of them. `layout` changes whenever the space or the content does.
+ */
+function useFit(layout: string) {
+  const ref = useRef<HTMLOListElement>(null);
+  const [fit, setFit] = useState({ level: 0, limit: Number.POSITIVE_INFINITY });
+  useLayoutEffect(() => {
+    const list = ref.current;
+    if (!list || list.scrollHeight <= list.clientHeight + 1) return;
+    const rows = list.querySelectorAll(".tally-row").length;
+    setFit(({ level, limit }) =>
+      level < FIT_LEVELS ? { level: level + 1, limit } : { level, limit: Math.max(1, Math.min(limit, rows) - 1) });
+  }, [layout, fit]);
+  return [ref, fit] as const;
 }
 
 /** Plays `sound` once when `key` first becomes non-null. */
@@ -126,9 +144,12 @@ export function Reveal({ view, send, socket }: { view: HostView; send: (c: HostC
   const card = current.jump ?? (current.fallen !== null ? reveal.rejected[current.fallen]! : null);
   const failedCard = current.jump === null;
   const nameClass = (base: string, name: string, limit: number) => (name.length > limit ? `${base} long` : base);
-  // The tally switches to one line per answer when two lines each would not fit.
-  const compact = [...reveal.jumps, ...reveal.rejected]
-    .reduce((height, r) => height + (r.name.length > LONG_TALLY_NAME ? 105 : 88), 0) > TALLY_HEIGHT;
+  const rows = [
+    ...[...landed].reverse().map((j) => ({ ...j, key: j.key, failed: false, points: j.players[0]!.points })),
+    ...dropped.map((r) => ({ ...r, key: `x${r.key}`, failed: true, points: 0 })),
+  ];
+  const [tally, fit] = useFit(`${rows.length} ${outro} ${reveal.done} ${view.unrecognized.length}`);
+  const hidden = Math.max(0, rows.length - fit.limit);
 
   return (
     <div className="screen-host reveal">
@@ -182,23 +203,16 @@ export function Reveal({ view, send, socket }: { view: HostView; send: (c: HostC
       </div>
 
       <aside className="tally">
-        <ol className={`tally-list ${compact ? "compact" : ""}`}>
-          {[...landed].reverse().map((j) => (
-            <li key={j.key} className="tally-row">
-              <span className="tally-diff">{j.difference}</span>
-              <span className={nameClass("tally-name", j.name, LONG_TALLY_NAME)}>{j.name}</span>
-              <span className="tally-points">{formatNumber(j.players[0]!.points)}</span>
-              <span className="tally-who">{names(j.playerIds, 3)}</span>
-            </li>
-          ))}
-          {dropped.map((r) => (
-            <li key={`x${r.key}`} className="tally-row failed">
+        <ol ref={tally} className={`tally-list fit-${fit.level}`}>
+          {rows.slice(0, rows.length - hidden).map((r) => (
+            <li key={r.key} className={`tally-row ${r.failed ? "failed" : ""}`}>
               <span className="tally-diff">{r.difference}</span>
-              <span className={nameClass("tally-name", r.name, LONG_TALLY_NAME)}>✕ {r.name}</span>
-              <span className="tally-points">0</span>
+              <span className={nameClass("tally-name", r.name, LONG_TALLY_NAME)}>{r.failed && "✕ "}{r.name}</span>
+              <span className="tally-points">{formatNumber(r.points)}</span>
               <span className="tally-who">{names(r.playerIds, 3)}</span>
             </li>
           ))}
+          {hidden > 0 && <li className="tally-more">{fi.scoreboard.others(hidden)}</li>}
         </ol>
         {outro && reveal.noAnswer.length > 0 && (
           <p className="tally-none">{fi.reveal.noAnswerList}: {names(reveal.noAnswer, 6)}</p>
@@ -210,14 +224,23 @@ export function Reveal({ view, send, socket }: { view: HostView; send: (c: HostC
         {outro && (
           <>
             <p className="best">
-              {fi.reveal.best}: <strong>{reveal.best.names.join(", ")}</strong>
-              {reveal.best.more > 0 && ` ${fi.reveal.andOthers(reveal.best.more)}`} – {reveal.best.value} ({reveal.best.difference})
+              <Best label={fi.reveal.best} answer={reveal.best} />
+              {reveal.familiar && <Best label={fi.reveal.familiar} answer={reveal.familiar} />}
             </p>
             <p className="source">{fi.reveal.source(reveal.source.name, reveal.source.date)} · {reveal.definition}</p>
           </>
         )}
       </footer>
     </div>
+  );
+}
+
+function Best({ label, answer }: { label: string; answer: BestAnswer }) {
+  return (
+    <span className="best-answer">
+      {label}: <strong>{answer.names.join(", ")}</strong>
+      {answer.more > 0 && ` ${fi.reveal.andOthers(answer.more)}`} – {answer.value} ({answer.difference})
+    </span>
   );
 }
 

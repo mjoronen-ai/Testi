@@ -42,6 +42,8 @@ export const EntitySchema = z.object({
   id: slug,
   name: z.string().min(1),
   aliases: z.array(z.string().min(1)),
+  /** Further spellings from the sources. Accepted when written exactly, never suggested for a typo. */
+  also: z.array(z.string().min(1)).optional(),
   familiarity: z.union([z.literal(1), z.literal(2), z.literal(3)]),
   values: z.record(z.string(), ValueSchema),
   /** Per-metric [low, high] when reputable sources or definitions disagree about this entity. */
@@ -53,12 +55,18 @@ export const DatasetSchema = z.object({
   /** Plural, e.g. "Maat". */
   name: z.string().min(1),
   category: slug,
-  /** "maa" and "maata": used in "Seine on joki, nyt haetaan saarta." */
-  noun: z.object({ is: z.string().min(1), wanted: z.string().min(1) }),
+  /** "jokena" and "saarta": used in "Madeira löytyy pelistä vain jokena, nyt haetaan saarta." */
+  noun: z.object({ as: z.string().min(1), wanted: z.string().min(1) }),
   /** Trailing words that carry no information: "ruotsin kieli", "Ararat-vuori". */
   genericWords: z.array(z.string()).default([]),
   metrics: z.array(MetricSchema).min(1),
   entities: z.array(EntitySchema).min(10),
+  /** A series or a shared name: writing it lets the player choose among the members. */
+  groups: z
+    .array(
+      z.object({ name: z.string().min(1), aliases: z.array(z.string()), members: z.array(slug).min(2), series: z.boolean().optional() }),
+    )
+    .default([]),
   /** Things people will reasonably try but which the dataset leaves out on purpose. */
   excluded: z
     .array(z.object({ name: z.string(), aliases: z.array(z.string()), reason: z.string() }))

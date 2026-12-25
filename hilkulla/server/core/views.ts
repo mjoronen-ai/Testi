@@ -4,7 +4,7 @@
  */
 import { formatDifference, formatThreshold, formatValue } from "../../shared/format.ts";
 import type {
-  HostView, PlayerView, QuestionView, RevealAttempt, RevealJump, RevealView, Standing,
+  BestAnswer, HostView, PlayerView, QuestionView, RevealAttempt, RevealJump, RevealView, Standing,
 } from "../../shared/protocol.ts";
 import { awards } from "./awards.ts";
 import type { Content } from "./content.ts";
@@ -138,12 +138,23 @@ export function revealView(game: Game, content: Content, now: number): RevealVie
 
   const truly = qualifiers(dataset, metric, direction, bar).filter((x) => !x.q.benefit);
   const pool = truly.length > 0 ? truly : qualifiers(dataset, metric, direction, bar);
-  const bestValue = direction === "min"
-    ? Math.min(...pool.map((x) => x.q.scored))
-    : Math.max(...pool.map((x) => x.q.scored));
-  const best = pool
-    .filter((x) => x.q.scored === bestValue)
-    .sort((a, b) => b.entity.familiarity - a.entity.familiarity || a.entity.name.localeCompare(b.entity.name, "fi"));
+  const bestOf = (list: typeof pool) => {
+    const scored = list.map((x) => x.q.scored);
+    const value = direction === "min" ? Math.min(...scored) : Math.max(...scored);
+    return list
+      .filter((x) => x.q.scored === value)
+      .sort((a, b) => b.entity.familiarity - a.entity.familiarity || a.entity.name.localeCompare(b.entity.name, "fi"));
+  };
+  const describe = (list: typeof pool): BestAnswer => ({
+    names: list.slice(0, 3).map((x) => x.entity.name),
+    more: Math.max(0, list.length - 3),
+    value: formatValue(list[0]!.q.actual, metric),
+    difference: formatDifference(list[0]!.q.actual, bar, metric),
+  });
+  const best = bestOf(pool);
+  const known = pool.filter((x) => x.entity.familiarity === 3);
+  // Nothing more to tell if the best possible answer is itself a familiar one.
+  const familiar = best[0]!.entity.familiarity < 3 && known.length > 0 ? bestOf(known) : null;
 
   return {
     rejected: [...rejected]
@@ -151,12 +162,8 @@ export function revealView(game: Game, content: Content, now: number): RevealVie
       .map(([entityId, g]) => attempt(entityId, g.actual, g.ids)),
     jumps,
     noAnswer,
-    best: {
-      names: best.slice(0, 3).map((x) => x.entity.name),
-      more: Math.max(0, best.length - 3),
-      value: formatValue(best[0]!.q.actual, metric),
-      difference: formatDifference(best[0]!.q.actual, bar, metric),
-    },
+    best: describe(best),
+    familiar: familiar ? describe(familiar) : null,
     source: { name: metric.source.name, url: metric.source.url, date: metric.source.date },
     definition: metric.definition,
     elapsedMs: Math.max(0, (game.pausedMs !== null ? game.pausedAt : now) - round.revealStartedAt),
@@ -193,7 +200,7 @@ export function hostView(game: Game, content: Content, room: RoomInfo): HostView
             .map((u) => ({ id: u.id, playerId: u.playerId, text: u.text }))
         : [],
     standings: game.phase === "scoreboard" || game.phase === "podium" ? standings(game) : [],
-    awards: game.phase === "podium" ? awards(game) : [],
+    awards: game.phase === "podium" ? awards(game, content) : [],
   };
 }
 
@@ -213,6 +220,7 @@ export function playerView(game: Game, content: Content, playerId: string, room:
       accepted: a?.accepted ? entityOf(content, round, a.accepted.entityId).name : null,
       rejected: (a?.rejected ?? []).map((r) => entityOf(content, round, r.entityId).name),
       options: (a?.pending?.options ?? []).map((id) => ({ id, name: entityOf(content, round, id).name })),
+      series: a?.pending?.series ?? false,
       attemptsLeft: MAX_REJECTIONS - (a?.rejected.length ?? 0),
       lastCall: game.lastCall,
     };
@@ -250,6 +258,6 @@ export function playerView(game: Game, content: Content, playerId: string, room:
     question: game.phase === "lobby" || game.phase === "podium" ? null : questionView(game, content),
     answer,
     result,
-    awards: game.phase === "podium" ? awards(game).filter((a) => a.playerId === playerId) : [],
+    awards: game.phase === "podium" ? awards(game, content).filter((a) => a.playerId === playerId) : [],
   };
 }

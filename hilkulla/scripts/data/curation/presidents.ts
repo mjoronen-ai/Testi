@@ -49,3 +49,9 @@ export const PRESIDENTS: Record<number, { name: string; aliases: string[]; famil
   300008: { name: "Joe Biden", aliases: ["Biden", "Joseph Biden"], familiarity: 3 },
   412733: { name: "Donald Trump", aliases: ["Trump"], familiarity: 3 },
 };
+
+/** Names people offer who never held the office. */
+export const NOT_PRESIDENTS = [
+  "Kamala Harris", "Hillary Clinton", "Benjamin Franklin", "Alexander Hamilton", "Martin Luther King", "Al Gore",
+  "Bernie Sanders", "Mitt Romney", "John McCain", "Robert Kennedy", "Arnold Schwarzenegger", "Elon Musk",
+].map((name) => ({ name, aliases: [] as string[], reason: "ei ole ollut Yhdysvaltain presidentti." }));

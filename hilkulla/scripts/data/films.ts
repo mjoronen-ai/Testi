@@ -1,6 +1,6 @@
-import { FILM_NAMES, OBSCURE_FILMS, OTHER_FILMS } from "./curation/films.ts";
+import { FILM_NAMES, OBSCURE_FILMS, OTHER_FILMS, SERIES } from "./curation/films.ts";
 import { cleanAliases, slugify, today, writeDataset } from "./lib.ts";
-import { byTitle } from "./wikidata.ts";
+import { byTitle, namesOf } from "./wikidata.ts";
 import { article, plainWikitext, stripComments } from "./wikipedia.ts";
 
 const LIST = "List of highest-grossing films";
@@ -55,6 +55,7 @@ export async function buildFilms() {
   if (missing.length) console.warn(`films without a readable gross, left out: ${missing.join("; ")}`);
 
   const items = await byTitle([...gross.keys()], "films");
+  const wikidata = await namesOf(items.map((i) => i.qid), "films");
   const entities = items.map((item) => {
     const [low, high] = gross.get(item.title)!;
     const curated = FILM_NAMES[item.title];
@@ -65,7 +66,8 @@ export async function buildFilms() {
     return {
       id: slugify(item.title),
       name,
-      aliases: cleanAliases(name, [...(curated?.aliases ?? []), ...(remake ? [] : [plainTitle, item.fi, item.en, ...item.aliases])]),
+      aliases: cleanAliases(name, [...(curated?.aliases ?? []), ...(remake ? [] : [plainTitle, item.fi, item.en])]),
+      extra: remake ? [] : [...item.aliases, ...(wikidata.get(item.qid)?.all ?? [])],
       familiarity: OBSCURE_FILMS.includes(item.title) ? 2 : 3,
       values: { gross: Math.round((low + high) / 2) },
       ...(low !== high ? { ranges: { gross: [low, high] } } : {}),
@@ -81,7 +83,7 @@ export async function buildFilms() {
     id: "films",
     name: "Elokuvat",
     category: "entertainment",
-    noun: { is: "elokuva", wanted: "elokuvaa" },
+    noun: { as: "elokuvana", wanted: "elokuvaa" },
     genericWords: ["elokuva", "leffa"],
     metrics: [
       {
@@ -90,5 +92,16 @@ export async function buildFilms() {
       },
     ],
     entities,
-  });
+    groups: SERIES.flatMap(({ titles, ...group }) => {
+      const members = titles.map(slugify).filter((id) => entities.some((e) => e.id === id));
+      return members.length >= 2 ? [{ ...group, members, series: true }] : [];
+    }),
+  }, shortTitles);
+}
+
+/** "Avengers: Endgame" → "Endgame", "The Lion King" → "Lion King". */
+function shortTitles(title: string): string[] {
+  const bare = (t: string) => t.replace(/^(The|A) /, "");
+  const subtitle = /(?:: | – )(.+)$/.exec(title)?.[1];
+  return [bare(title), ...(subtitle ? [subtitle, bare(subtitle)] : [])].filter((t) => t !== title && t.length >= 4);
 }

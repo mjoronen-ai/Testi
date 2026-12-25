@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { randomAvatar } from "../../shared/avatar.ts";
-import { awards } from "../../server/core/awards.ts";
+import { awards, deal } from "../../server/core/awards.ts";
+import type { Award, AwardId } from "../../shared/protocol.ts";
 import * as G from "../../server/core/game.ts";
 import { createRng } from "../../server/core/random.ts";
 import { loadContent } from "../../server/src/data-loader.ts";
@@ -214,8 +215,43 @@ describe("honourable mentions", () => {
     say(game, "c", "Japani", t0 + 3000);
     G.next(game, content, t0 + 9500);
     G.next(game, content, t0 + 9500);
-    const list = awards(game);
+    const list = awards(game, content);
     const who = Object.fromEntries(list.map((x) => [x.id, x.playerId]));
     expect(who).toMatchObject({ skim: "a", fastest: "b", perfect: "a", knocker: "c" });
+  });
+
+  it("notices who dared to name something rarer", () => {
+    const { game, t0 } = setup();
+    // Kazakhstan clears the bar but is not something everybody thinks of.
+    say(game, "b", "Kazakstan", t0 + 1000);
+    say(game, "a", "Saksa", t0 + 2000);
+    G.next(game, content, t0 + 9500);
+    G.next(game, content, t0 + 9500);
+    G.next(game, content, t0 + 9500);
+    expect(awards(game, content).find((a) => a.id === "bold")).toMatchObject({ playerId: "b", detail: "1 ×" });
+  });
+
+  const ranking = (id: AwardId, ...players: string[]) => ({
+    id,
+    candidates: players.map((playerId) => ({ playerId, detail: "" })),
+  });
+  const winners = (list: Award[]) => Object.fromEntries(list.map((a) => [a.id, a.playerId]));
+
+  it("spreads the awards so that one player does not take them all", () => {
+    const list = deal([
+      ranking("skim", "x", "a", "b"),
+      ranking("fastest", "x", "c", "a"),
+      ranking("perfect", "x"),
+      ranking("bold", "x", "d"),
+      ranking("knocker", "x", "b"),
+    ]);
+    expect(new Set(list.map((a) => a.playerId)).size).toBe(5);
+    // The only one with a perfect answer keeps that award.
+    expect(winners(list).perfect).toBe("x");
+  });
+
+  it("leaves the best in place when spreading would not help", () => {
+    const list = deal([ranking("skim", "x", "y"), ranking("fastest", "y", "x"), ranking("perfect")]);
+    expect(winners(list)).toEqual({ skim: "x", fastest: "y" });
   });
 });

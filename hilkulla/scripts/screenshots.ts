@@ -259,6 +259,17 @@ async function longNames(browser: Browser) {
     await next(host);
     await phone.getByLabel("Vastauksesi").waitFor();
     for (const [i, bot] of bots.entries()) await bot.submit(round.answers[i + 1]!);
+    if (round.id === "film-classic") {
+      // The longest choice list there is, and the message for a name from another list.
+      await answer(phone, "Saimaa");
+      await answer(phone, "Norja");
+      await phone.getByRole("alert").waitFor();
+      await shot(phone, "33-phone-other-list");
+      await answer(phone, "Star Wars");
+      await phone.getByText("Mikä osa?").waitFor();
+      await shot(phone, "34-phone-series");
+      await phone.getByRole("button", { name: "Ei, kirjoitan uudelleen" }).click();
+    }
     await answer(phone, round.answers[0]!);
     await host.locator(".reveal").waitFor();
     await next(host);
